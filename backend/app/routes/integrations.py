@@ -437,7 +437,7 @@ def customer360_application(application_id: int, db: Session = Depends(get_db),
                             tenant_id: int = Depends(get_current_tenant_id),
                             _user=Depends(require_permission("customer360.view"))):
     _require_application(db, application_id, tenant_id)
-    return build_profile(db, application_id=application_id)
+    return build_profile(db, application_id=application_id, tenant_id=tenant_id)
 
 
 @customer360_router.get("/entities/{entity_ref}")

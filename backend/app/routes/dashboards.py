@@ -37,9 +37,10 @@ def operations(
 @router.get("/admin")
 def admin(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("users.manage")),
 ):
-    return dashboards.admin_dashboard(db)
+    return dashboards.admin_dashboard(db, tenant_id=tenant_id)
 
 
 @router.get("/analyst")

@@ -25,6 +25,33 @@ def authn_audit() -> Dict[str, object]:
     """Audit every authentication control against configured policy."""
     s = get_settings()
     findings: List[dict] = []
+    # Runtime review findings remain visible until dedicated regression tests
+    # demonstrate all server-derived and service-layer scopes.
+    findings.append(_finding("TENANT-MIDDLEWARE", "high",
+                             "Server-derived tenant context",
+                             "The tenant middleware previously accepted caller-controlled tenant headers.",
+                             "Derive tenant identity only from the authenticated JWT and verified membership.",
+                             "middleware"))
+    findings.append(_finding("TENANT-EXPORT", "high",
+                             "Portfolio and compliance report scoping",
+                             "Portfolio and monitoring-report queries previously omitted tenant filters.",
+                             "Require tenant_id in report builders and join monitoring alerts through tenant-owned applications.",
+                             "reports"))
+    findings.append(_finding("TENANT-JOBS", "high",
+                             "Background-job object scoping",
+                             "Job get, cancel, and replay operations were previously addressable by global ID.",
+                             "Scope job reads and mutations by the authenticated tenant.",
+                             "jobs"))
+    findings.append(_finding("TENANT-REALTIME", "high",
+                             "Unauthenticated realtime tenant stream",
+                             "The WebSocket route previously accepted a caller-selected tenant ID.",
+                             "Authenticate WebSocket connections and derive tenant from JWT membership.",
+                             "realtime"))
+    findings.append(_finding("TENANT-DASHBOARD", "medium",
+                             "Compliance monitoring aggregate",
+                             "Open monitoring-alert counts were not joined to tenant-owned applications.",
+                             "Filter monitoring alerts by Application.tenant_id.",
+                             "dashboard"))
     checks: List[dict] = []
 
     def check(name: str, ok: bool, detail: str) -> None:

@@ -100,6 +100,7 @@ def submit_decision(
         db,
         action=f"approval.{action}",
         actor=actor,
+        tenant_id=application.tenant_id,
         entity_type="application",
         entity_id=application.id,
         previous_value={"status": from_status},

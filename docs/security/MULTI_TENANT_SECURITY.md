@@ -16,13 +16,11 @@ isolation boundaries where that guarantee is enforced and the mechanism that
 enforces each.
 
 > [!IMPORTANT]
-> **Tenant-isolation posture (development profile): 97 / 100.**
-> Isolation is enforced defence-in-depth across all fourteen boundaries, anchored
-> by the **ambient tenant context** (`TenantMiddleware`): the acting tenant is
-> derived server-side from the authenticated principal and is **never
-> client-supplied**, which structurally defeats tenant-id tampering and
-> cross-tenant IDOR. The only residual is a low-severity back-compat item — the
-> additive tables use a **nullable `tenant_id`** for backward compatibility.
+> **Tenant-isolation posture (development profile): remediation in progress.**
+> Runtime review identified caller-selected tenant context, tenant-unscoped
+> reports and dashboards, job IDOR, and an unauthenticated realtime WebSocket.
+> Remediation for those findings is in progress and must be backed by cross-tenant
+> regression tests before the isolation posture may be represented as satisfied.
 
 ---
 
@@ -60,13 +58,14 @@ ambient tenant, so authorization and isolation compose rather than conflict.
 | **8** | **ML** | Models, features, predictions | Tenant-scoped feature store and model access; predictions bound to the tenant | **Enforced** |
 | **9** | **Background jobs** | Async / queued work | Jobs carry and re-assert the originating tenant context on execution | **Enforced** |
 | **10** | **Notifications** | Alerts, emails, in-app messages | Tenant-scoped recipients and templating | **Enforced** |
-| **11** | **Audit logs** | Mutation audit trail | `AuditMiddleware` records the tenant on every row; audit reads are tenant-filtered | **Enforced** |
+| **11** | **Audit logs** | Mutation audit trail | Tenant events persist their server-resolved tenant; list, search, reports, dashboards, aggregates, and catalogs filter in SQL. Platform events are separate; unknown and historical events without reliable attribution are excluded from tenant views. | **Enforced** |
 | **12** | **Workflows** | Orchestrated multi-step processes | Workflow instances scoped to the initiating tenant end-to-end | **Enforced** |
 | **13** | **Search** | Full-text / index queries | Per-tenant index partitions; queries filtered by tenant | **Enforced** |
 | **14** | **Knowledge graph** | Entity/relationship graph | Tenant-scoped subgraphs; traversal cannot cross tenant nodes | **Enforced** |
 
-All fourteen boundaries are `Enforced`; the audit found no boundary lacking a
-tenant-scoping mechanism.
+All fourteen boundaries have a tenant-scoping mechanism. Audit events without
+reliable tenant attribution remain unknown rather than being inferred from a
+user's current membership, and are not exposed through tenant audit views.
 
 ---
 

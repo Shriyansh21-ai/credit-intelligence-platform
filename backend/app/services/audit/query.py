@@ -38,6 +38,7 @@ def _serialize(row: AuditLog) -> Dict[str, Any]:
 def search_audit(
     db: Session,
     *,
+    tenant_id: int,
     user_id: Optional[int] = None,
     user_email: Optional[str] = None,
     action: Optional[str] = None,
@@ -51,7 +52,10 @@ def search_audit(
     page_size: int = 50,
 ) -> Dict[str, Any]:
     """Return ``{items, total, page, page_size, pages}`` newest-first."""
-    query = db.query(AuditLog)
+    query = db.query(AuditLog).filter(
+        AuditLog.scope == "tenant",
+        AuditLog.tenant_id == tenant_id,
+    )
 
     if user_id is not None:
         query = query.filter(AuditLog.user_id == user_id)
@@ -99,19 +103,23 @@ def search_audit(
     }
 
 
-def audit_stats(db: Session) -> Dict[str, Any]:
-    """Aggregate counts for the audit dashboard header."""
-    total = db.query(func.count(AuditLog.id)).scalar() or 0
+def audit_stats(db: Session, *, tenant_id: int) -> Dict[str, Any]:
+    """Aggregate counts for one tenant's audit dashboard."""
+    tenant_rows = db.query(AuditLog).filter(
+        AuditLog.scope == "tenant",
+        AuditLog.tenant_id == tenant_id,
+    )
+    total = tenant_rows.with_entities(func.count(AuditLog.id)).scalar() or 0
 
     by_action = (
-        db.query(AuditLog.action, func.count(AuditLog.id))
+        tenant_rows.with_entities(AuditLog.action, func.count(AuditLog.id))
         .group_by(AuditLog.action)
         .order_by(func.count(AuditLog.id).desc())
         .limit(20)
         .all()
     )
     by_status = (
-        db.query(AuditLog.status, func.count(AuditLog.id))
+        tenant_rows.with_entities(AuditLog.status, func.count(AuditLog.id))
         .group_by(AuditLog.status)
         .all()
     )
@@ -122,6 +130,12 @@ def audit_stats(db: Session) -> Dict[str, Any]:
     }
 
 
-def list_actions(db: Session) -> List[str]:
-    rows = db.query(AuditLog.action).distinct().order_by(AuditLog.action).all()
+def list_actions(db: Session, *, tenant_id: int) -> List[str]:
+    rows = (
+        db.query(AuditLog.action)
+        .filter(AuditLog.scope == "tenant", AuditLog.tenant_id == tenant_id)
+        .distinct()
+        .order_by(AuditLog.action)
+        .all()
+    )
     return [r[0] for r in rows]

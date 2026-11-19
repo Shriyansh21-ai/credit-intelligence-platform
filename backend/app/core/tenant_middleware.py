@@ -34,50 +34,40 @@ class TenantMiddleware(BaseHTTPMiddleware):
                 tenant_context.reset_context(token)
 
     def _resolve(self, request: Request):
-        headers = request.headers
-        tenant_id = None
-        org_id = None
-
-        raw_tid = headers.get("x-tenant-id")
-        if raw_tid and raw_tid.isdigit():
-            tenant_id = int(raw_tid)
-        raw_oid = headers.get("x-organization-id")
-        if raw_oid and raw_oid.isdigit():
-            org_id = int(raw_oid)
-
-        if tenant_id is None:
-            tenant_id, org_id = self._resolve_from_db(request, org_id)
-
-        if tenant_id is None:
+        authorization = request.headers.get("authorization")
+        if not authorization or not authorization.lower().startswith("bearer "):
             return None
-        return tenant_context.TenantContext(
-            tenant_id=tenant_id, organization_id=org_id,
-            is_superadmin=headers.get("x-platform-admin") == "1",
-        )
-
-    def _resolve_from_db(self, request: Request, org_id):
-        """Slow path: resolve tenant/org slugs or a custom domain via the DB."""
-        headers = request.headers
-        org_slug = headers.get("x-organization")
-        tenant_slug = headers.get("x-tenant")
-        host = headers.get("host", "").split(":")[0]
-        if not (org_slug and tenant_slug) and not host:
-            return None, org_id
-
         from backend.app.db.database import SessionLocal
-        from backend.app.services.saas import tenancy as tenancy_svc
+        from backend.app.core.security import ALGORITHM, SECRET_KEY
+        from backend.app.models.user import User
+        from backend.app.services.rbac import user_role_names
+        from backend.app.services.saas.provisioning import resolve_user_tenant
+        from jose import jwt
 
         db = SessionLocal()
         try:
-            tenant = None
-            if org_slug and tenant_slug:
-                tenant = tenancy_svc.get_tenant_by_slug(db, org_slug, tenant_slug)
-            if tenant is None and host:
-                tenant = tenancy_svc.resolve_tenant_by_domain(db, host)
+            payload = jwt.decode(
+                authorization.split(" ", 1)[1],
+                SECRET_KEY,
+                algorithms=[ALGORITHM],
+            )
+            email = payload.get("sub")
+            if not email:
+                return None
+            user = db.query(User).filter(User.email == email).first()
+            if user is None:
+                return None
+            tenant = resolve_user_tenant(db, user)
             if tenant is None:
-                return None, org_id
-            return tenant.id, tenant.organization_id
+                return None
+            roles = set(user_role_names(db, user))
+            return tenant_context.TenantContext(
+                tenant_id=tenant.id,
+                organization_id=tenant.organization_id,
+                user_id=user.id,
+                is_superadmin="platform_admin" in roles,
+            )
         except Exception:
-            return None, org_id
+            return None
         finally:
             db.close()

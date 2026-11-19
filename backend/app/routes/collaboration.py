@@ -66,6 +66,7 @@ def add_note(
         db,
         application_id=application_id,
         actor=actor,
+        tenant_id=tenant_id,
         body=payload.body,
         parent_id=payload.parent_id,
         mentions=payload.mentions,

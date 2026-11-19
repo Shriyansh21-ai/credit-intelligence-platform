@@ -29,7 +29,14 @@ def run_all(
     actor: User = Depends(require_permission("config.manage")),
 ):
     results = jobs.run_all_jobs(db)
-    audit.record_safe(db, action="jobs.run_all", actor=actor, entity_type="jobs", meta={"count": len(results)})
+    audit.record_safe(
+        db,
+        action="jobs.run_all",
+        actor=actor,
+        scope="platform",
+        entity_type="jobs",
+        meta={"count": len(results)},
+    )
     return {"results": results}
 
 
@@ -43,5 +50,12 @@ def run_one(
         result = jobs.run_job(db, name)
     except KeyError as exc:
         raise HTTPException(status_code=http_status.HTTP_404_NOT_FOUND, detail=str(exc))
-    audit.record_safe(db, action="jobs.run", actor=actor, entity_type="jobs", meta={"job": name})
+    audit.record_safe(
+        db,
+        action="jobs.run",
+        actor=actor,
+        scope="platform",
+        entity_type="jobs",
+        meta={"job": name},
+    )
     return result

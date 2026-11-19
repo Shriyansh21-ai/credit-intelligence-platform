@@ -86,7 +86,7 @@ def operations_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     }
 
 
-def admin_dashboard(db: Session) -> Dict[str, Any]:
+def admin_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     return {
         "totals": {
             "users": db.query(func.count(User.id)).scalar() or 0,
@@ -94,7 +94,7 @@ def admin_dashboard(db: Session) -> Dict[str, Any]:
             "config_keys": db.query(func.count(SystemConfig.id)).scalar() or 0,
             "applications": db.query(func.count(Application.id)).scalar() or 0,
         },
-        "audit": audit_stats(db),
+        "audit": audit_stats(db, tenant_id=tenant_id),
         "status_breakdown": _status_counts(db),
     }
 
@@ -193,17 +193,32 @@ def portfolio_dashboard(db: Session) -> Dict[str, Any]:
 
 def compliance_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     open_cov = covenants.count_alerts(db, tenant_id=tenant_id, status="open")
-    open_mon = db.query(func.count(MonitoringAlert.id)).filter(MonitoringAlert.status == "open").scalar() or 0
+    open_mon = (
+        db.query(func.count(MonitoringAlert.id))
+        .join(Application, MonitoringAlert.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id, MonitoringAlert.status == "open")
+        .scalar()
+        or 0
+    )
     recent_audit = (
-        db.query(AuditLog).order_by(AuditLog.timestamp.desc()).limit(15).all()
+        db.query(AuditLog)
+        .filter(AuditLog.scope == "tenant", AuditLog.tenant_id == tenant_id)
+        .order_by(AuditLog.timestamp.desc())
+        .limit(15)
+        .all()
     )
     return {
         "totals": {
             "open_covenant_alerts": open_cov,
             "open_monitoring_alerts": open_mon,
-            "audit_events": db.query(func.count(AuditLog.id)).scalar() or 0,
+            "audit_events": (
+                db.query(func.count(AuditLog.id))
+                .filter(AuditLog.scope == "tenant", AuditLog.tenant_id == tenant_id)
+                .scalar()
+                or 0
+            ),
         },
-        "audit": audit_stats(db),
+        "audit": audit_stats(db, tenant_id=tenant_id),
         "recent_audit": [
             {
                 "timestamp": r.timestamp.isoformat() if r.timestamp else None,

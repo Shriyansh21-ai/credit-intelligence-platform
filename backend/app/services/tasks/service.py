@@ -43,6 +43,7 @@ def create_task(
     owner_id: Optional[int] = None,
     priority: str = "medium",
     due_date: Optional[datetime] = None,
+    tenant_id: Optional[int] = None,
 ) -> Task:
     task = Task(
         application_id=application_id,
@@ -60,7 +61,8 @@ def create_task(
     db.refresh(task)
 
     audit.record_safe(
-        db, action="task.create", actor=actor, entity_type="task", entity_id=task.id,
+        db, action="task.create", actor=actor, tenant_id=tenant_id,
+        entity_type="task", entity_id=task.id,
         new_value={"title": title, "owner_id": owner_id, "application_id": application_id},
     )
     if owner_id:
@@ -79,6 +81,7 @@ def update_task(
     *,
     actor: Any,
     updates: Dict[str, Any],
+    tenant_id: Optional[int] = None,
 ) -> Task:
     """Apply field updates; fire notifications on (re)assignment and completion."""
     before = serialize_task(task)
@@ -97,7 +100,8 @@ def update_task(
     db.refresh(task)
 
     audit.record_safe(
-        db, action="task.update", actor=actor, entity_type="task", entity_id=task.id,
+        db, action="task.update", actor=actor, tenant_id=tenant_id,
+        entity_type="task", entity_id=task.id,
         previous_value=before, new_value=serialize_task(task),
     )
 

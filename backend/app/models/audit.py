@@ -7,15 +7,36 @@ Rows are never updated or deleted by application code.
 
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, Integer, JSON, String, Text
+from sqlalchemy import CheckConstraint, Column, DateTime, ForeignKey, Integer, JSON, String, Text
 
 from backend.app.db.database import Base
+from backend.app.models import tenancy as _tenancy_model  # noqa: F401
 
 
 class AuditLog(Base):
     __tablename__ = "audit_logs"
+    __table_args__ = (
+        CheckConstraint(
+            "scope IN ('tenant', 'platform', 'unknown')",
+            name="ck_audit_logs_scope_values",
+        ),
+        CheckConstraint(
+            "(scope = 'tenant' AND tenant_id IS NOT NULL) OR "
+            "(scope IN ('platform', 'unknown') AND tenant_id IS NULL)",
+            name="ck_audit_logs_scope_tenant",
+        ),
+    )
 
     id = Column(Integer, primary_key=True, index=True)
+
+    # Unknown is the safe default for legacy and context-free events.
+    scope = Column(String(16), nullable=False, default="unknown", server_default="unknown", index=True)
+    tenant_id = Column(
+        Integer,
+        ForeignKey("tenants.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
 
     # Actor. Nullable because some events (e.g. failed login) have no known user.
     user_id = Column(Integer, nullable=True, index=True)

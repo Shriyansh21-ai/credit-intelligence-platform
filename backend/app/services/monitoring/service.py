@@ -133,6 +133,11 @@ def add_record(
             db,
             action="monitoring.deterioration",
             actor=actor,
+            tenant_id=(
+                db.query(Application.tenant_id)
+                .filter(Application.id == application_id)
+                .scalar()
+            ),
             entity_type="application",
             entity_id=application_id,
             new_value={"alerts": [a.category for a in alerts]},

@@ -841,6 +841,8 @@ def create_company_covenant(
     db.flush()
     db.add(
         AuditLog(
+            scope="tenant",
+            tenant_id=tenant_id,
             user_id=actor_id,
             timestamp=_now(),
             action="portfolio_risk.covenant_created",
@@ -889,6 +891,8 @@ def update_company_covenant(
         raise PortfolioRiskError("At least one covenant setting must be updated.")
     db.add(
         AuditLog(
+            scope="tenant",
+            tenant_id=tenant_id,
             user_id=actor_id,
             timestamp=_now(),
             action="portfolio_risk.covenant_updated",
@@ -1054,6 +1058,8 @@ def acknowledge_company_covenant_evaluation(
     evaluation.acknowledgement_reason = reason
     db.add(
         AuditLog(
+            scope="tenant",
+            tenant_id=tenant_id,
             user_id=actor_id,
             timestamp=_now(),
             action="portfolio_risk.covenant_evaluation_acknowledged",

@@ -86,6 +86,7 @@ def generate(
 
     audit.record_safe(
         db, action="report.generate", actor=user,
+        tenant_id=tenant_id,
         entity_type="report", entity_id=application_id,
         meta={"report_type": report_type, "format": format},
     )

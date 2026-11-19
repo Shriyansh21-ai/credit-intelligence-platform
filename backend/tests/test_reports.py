@@ -22,7 +22,7 @@ from backend.app.models.enterprise_assessment import EnterpriseAssessment
 from backend.app.models.application import Application  # noqa: F401
 from backend.app.models.user import User
 from backend.app.routes import reports as report_routes
-from backend.app.services import lifecycle, reports
+from backend.app.services import audit, lifecycle, reports
 from backend.app.services.rbac import sync_rbac
 from backend.app.services.rbac.seeding import assign_role
 from backend.tests.tenant_test_utils import ensure_test_membership
@@ -88,10 +88,14 @@ class ReportServiceTest(unittest.TestCase):
 
     def test_portfolio_and_audit_no_app(self):
         db = self.Session()
-        self._app(db)
-        pr = reports.generate_report(db, report_type="portfolio_report", fmt="json")
+        app = self._app(db)
+        pr = reports.generate_report(
+            db, report_type="portfolio_report", fmt="json", tenant_id=app.tenant_id
+        )
         self.assertEqual(pr["document"]["type"], "portfolio_report")
-        ar = reports.generate_report(db, report_type="audit_report", fmt="json")
+        ar = reports.generate_report(
+            db, report_type="audit_report", fmt="json", tenant_id=app.tenant_id
+        )
         self.assertEqual(ar["document"]["type"], "audit_report")
         db.close()
 
@@ -99,6 +103,24 @@ class ReportServiceTest(unittest.TestCase):
         db = self.Session()
         with self.assertRaises(reports.service.ReportError):
             reports.generate_report(db, report_type="credit_memo", fmt="json")
+        db.close()
+
+    def test_audit_report_is_tenant_scoped(self):
+        db = self.Session()
+        tenant_a = ensure_test_membership(db, 1, "tenant-a@x.com")
+        tenant_b = ensure_test_membership(db, 2, "tenant-b@x.com")
+        audit.record(db, tenant_id=tenant_a, action="tenant-a.visible")
+        audit.record(db, tenant_id=tenant_b, action="tenant-b.hidden")
+        audit.record(db, action="historical.unknown", scope="unknown")
+
+        report = reports.generate_report(
+            db, report_type="audit_report", fmt="json", tenant_id=tenant_a
+        )["document"]
+        rows = report["sections"][0]["rows"]
+        actions = {row[2] for row in rows}
+        self.assertIn("tenant-a.visible", actions)
+        self.assertNotIn("tenant-b.hidden", actions)
+        self.assertNotIn("historical.unknown", actions)
         db.close()
 
 

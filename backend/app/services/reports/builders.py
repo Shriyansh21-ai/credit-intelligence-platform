@@ -252,8 +252,8 @@ def build_committee_pack(
                 "For committee review", sections, meta={"application_id": application_id})
 
 
-def build_portfolio_report(db: Session) -> Dict[str, Any]:
-    apps = db.query(Application).all()
+def build_portfolio_report(db: Session, *, tenant_id: int) -> Dict[str, Any]:
+    apps = db.query(Application).filter(Application.tenant_id == tenant_id).all()
     by_status: Dict[str, int] = {}
     total_exposure = 0.0
     for a in apps:
@@ -278,8 +278,17 @@ def build_portfolio_report(db: Session) -> Dict[str, Any]:
     return _doc("portfolio_report", "Portfolio Report", "All applications", sections)
 
 
-def build_compliance_report(db: Session, application_id: Optional[int] = None) -> Dict[str, Any]:
-    mon_q = db.query(MonitoringAlert)
+def build_compliance_report(
+    db: Session,
+    *,
+    tenant_id: int,
+    application_id: Optional[int] = None,
+) -> Dict[str, Any]:
+    mon_q = (
+        db.query(MonitoringAlert)
+        .join(Application, MonitoringAlert.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id)
+    )
     if application_id is not None:
         mon_q = mon_q.filter(MonitoringAlert.application_id == application_id)
     alerts = mon_q.order_by(MonitoringAlert.created_at.desc()).limit(100).all()
@@ -294,9 +303,12 @@ def build_compliance_report(db: Session, application_id: Optional[int] = None) -
                 f"Application {application_id}" if application_id else "Platform-wide", sections)
 
 
-def build_audit_report(db: Session, *, entity_type: Optional[str] = None,
+def build_audit_report(db: Session, *, tenant_id: int, entity_type: Optional[str] = None,
                        entity_id: Optional[int] = None, limit: int = 200) -> Dict[str, Any]:
-    q = db.query(AuditLog)
+    q = db.query(AuditLog).filter(
+        AuditLog.scope == "tenant",
+        AuditLog.tenant_id == tenant_id,
+    )
     if entity_type:
         q = q.filter(AuditLog.entity_type == entity_type)
     if entity_id is not None:
@@ -311,4 +323,6 @@ def build_audit_report(db: Session, *, entity_type: Optional[str] = None,
                  for r in rows] or [["-", "-", "-", "-", "None"]],
     }]
     return _doc("audit_report", "Audit Report",
-                f"{entity_type}:{entity_id}" if entity_type else "Platform-wide", sections)
+                f"Tenant {tenant_id} - {entity_type}:{entity_id}"
+                if entity_type
+                else f"Tenant {tenant_id}", sections)

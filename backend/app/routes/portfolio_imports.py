@@ -44,6 +44,7 @@ def _audit(db: Session, user: User, request, action: str, record: PortfolioImpor
         db,
         action=action,
         actor=user,
+        tenant_id=record.tenant_id,
         entity_type="portfolio_import",
         entity_id=record.id,
         request=request,

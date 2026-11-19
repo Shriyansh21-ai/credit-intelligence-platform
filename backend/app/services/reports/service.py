@@ -48,11 +48,21 @@ def _build(db: Session, report_type: str, *, application_id: Optional[int],
         builder = getattr(builders, f"build_{report_type}")
         return builder(db, application_id, tenant_id)
     if report_type == "portfolio_report":
-        return builders.build_portfolio_report(db)
+        if tenant_id is None:
+            raise ReportError("portfolio_report requires tenant_id")
+        return builders.build_portfolio_report(db, tenant_id=tenant_id)
     if report_type == "compliance_report":
-        return builders.build_compliance_report(db, application_id=application_id)
+        if tenant_id is None:
+            raise ReportError("compliance_report requires tenant_id")
+        return builders.build_compliance_report(
+            db, tenant_id=tenant_id, application_id=application_id
+        )
     if report_type == "audit_report":
-        return builders.build_audit_report(db, entity_type=entity_type, entity_id=entity_id)
+        if tenant_id is None:
+            raise ReportError("audit_report requires tenant_id")
+        return builders.build_audit_report(
+            db, tenant_id=tenant_id, entity_type=entity_type, entity_id=entity_id
+        )
     raise ReportError(f"Unknown report type: {report_type}")
 
 

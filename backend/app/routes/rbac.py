@@ -117,6 +117,7 @@ def add_user_role(
     audit.record(
         db,
         actor=actor,
+        scope="platform",
         action="rbac.assign_role",
         entity_type="user",
         entity_id=target.id,
@@ -156,6 +157,7 @@ def set_user_roles(
     audit.record(
         db,
         actor=actor,
+        scope="platform",
         action="rbac.set_roles",
         entity_type="user",
         entity_id=target.id,

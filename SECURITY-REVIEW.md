@@ -91,4 +91,23 @@ An additional isolated run including `test_lifecycle.py` failed during SQLAlchem
 
 ## Git worktree
 
-Initial and final status: `main...origin/main [ahead 1]`, clean worktree. No source files or migrations were changed during validation.
+## Remediation status
+
+The tenant-attribution and isolation follow-up produced source changes for:
+
+- Server-derived tenant context in `TenantMiddleware`; caller-controlled tenant and platform-admin headers are no longer trusted.
+- Tenant-scoped portfolio, compliance, and audit report queries.
+- Tenant-scoped open-monitoring-alert dashboard counts.
+- Tenant-scoped background-job list, get, cancel, replay, and execution operations.
+- Authenticated realtime HTTP and WebSocket tenant derivation.
+- Tenant-attribution migration and audit query/report coverage for audit events.
+
+Focused validation completed:
+
+| Check | Result |
+|---|---|
+| Report and audit suites | 20 passed |
+| SaaS jobs and API suites | 35 passed |
+| Python compile check | Passed |
+
+The implementation is not yet complete for every SaaS route that accepts a tenant ID in a path or query. Cross-tenant regression coverage and PostgreSQL migration validation remain required before the tenant-isolation posture can be marked satisfied.

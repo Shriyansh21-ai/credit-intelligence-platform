@@ -15,6 +15,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from backend.app.core.dependencies import get_current_tenant_id
 from backend.app.db.database import get_db
 from backend.app.models.user import User
 from backend.app.services import audit
@@ -47,10 +48,12 @@ def get_audit(
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=500),
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("audit.view")),
 ):
     return audit.search_audit(
         db,
+        tenant_id=tenant_id,
         user_id=user_id,
         user_email=user_email,
         action=action,
@@ -68,14 +71,16 @@ def get_audit(
 @router.get("/stats")
 def get_audit_stats(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("audit.view")),
 ):
-    return audit.audit_stats(db)
+    return audit.audit_stats(db, tenant_id=tenant_id)
 
 
 @router.get("/actions")
 def get_audit_actions(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("audit.view")),
 ):
-    return {"actions": list_actions(db)}
+    return {"actions": list_actions(db, tenant_id=tenant_id)}

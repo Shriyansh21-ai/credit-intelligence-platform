@@ -131,8 +131,11 @@ def enqueue(db: Session, job_type: str, payload: Optional[Dict] = None, *,
     return job
 
 
-def get_job(db: Session, job_id: int) -> Optional[BackgroundJob]:
-    return db.query(BackgroundJob).get(job_id)
+def get_job(db: Session, job_id: int, *, tenant_id: Optional[int] = None) -> Optional[BackgroundJob]:
+    q = db.query(BackgroundJob).filter(BackgroundJob.id == job_id)
+    if tenant_id is not None:
+        q = q.filter(BackgroundJob.tenant_id == tenant_id)
+    return q.first()
 
 
 def list_jobs(db: Session, *, tenant_id: Optional[int] = None,
@@ -148,8 +151,11 @@ def list_jobs(db: Session, *, tenant_id: Optional[int] = None,
     return q.order_by(BackgroundJob.id.desc()).limit(limit).all()
 
 
-def cancel_job(db: Session, job_id: int) -> BackgroundJob:
-    job = db.query(BackgroundJob).get(job_id)
+def cancel_job(db: Session, job_id: int, *, tenant_id: Optional[int] = None) -> BackgroundJob:
+    q = db.query(BackgroundJob).filter(BackgroundJob.id == job_id)
+    if tenant_id is not None:
+        q = q.filter(BackgroundJob.tenant_id == tenant_id)
+    job = q.first()
     if job is None:
         raise ValueError("job not found")
     if job.status in ("queued", "retrying"):
@@ -163,12 +169,19 @@ def cancel_job(db: Session, job_id: int) -> BackgroundJob:
 # ===========================================================================
 # Execution (worker loop)
 # ===========================================================================
-def _claim_next(db: Session, queue: Optional[str] = None) -> Optional[BackgroundJob]:
+def _claim_next(
+    db: Session,
+    queue: Optional[str] = None,
+    *,
+    tenant_id: Optional[int] = None,
+) -> Optional[BackgroundJob]:
     now = datetime.utcnow()
     q = db.query(BackgroundJob).filter(
         BackgroundJob.status.in_(["queued", "retrying"]),
         BackgroundJob.available_at <= now,
     )
+    if tenant_id is not None:
+        q = q.filter(BackgroundJob.tenant_id == tenant_id)
     if queue:
         q = q.filter(BackgroundJob.queue == queue)
     return q.order_by(asc(BackgroundJob.priority),
@@ -218,28 +231,42 @@ def _fail(db: Session, job: BackgroundJob, error: str) -> BackgroundJob:
     return job
 
 
-def run_next(db: Session, queue: Optional[str] = None) -> Optional[BackgroundJob]:
-    job = _claim_next(db, queue)
+def run_next(
+    db: Session,
+    queue: Optional[str] = None,
+    *,
+    tenant_id: Optional[int] = None,
+) -> Optional[BackgroundJob]:
+    job = _claim_next(db, queue, tenant_id=tenant_id)
     if job is None:
         return None
     return _run_job(db, job)
 
 
-def run_pending(db: Session, *, queue: Optional[str] = None, max_jobs: int = 100) -> List[BackgroundJob]:
+def run_pending(
+    db: Session,
+    *,
+    queue: Optional[str] = None,
+    tenant_id: Optional[int] = None,
+    max_jobs: int = 100,
+) -> List[BackgroundJob]:
     """Drain the ready queue (respecting backoff availability). Returns the jobs
     processed this pass. Retrying jobs whose backoff has not elapsed are skipped."""
     processed: List[BackgroundJob] = []
     for _ in range(max_jobs):
-        job = run_next(db, queue)
+        job = run_next(db, queue, tenant_id=tenant_id)
         if job is None:
             break
         processed.append(job)
     return processed
 
 
-def requeue_dead(db: Session, job_id: int) -> BackgroundJob:
+def requeue_dead(db: Session, job_id: int, *, tenant_id: Optional[int] = None) -> BackgroundJob:
     """Manually replay a dead-letter job (admin action)."""
-    job = db.query(BackgroundJob).get(job_id)
+    q = db.query(BackgroundJob).filter(BackgroundJob.id == job_id)
+    if tenant_id is not None:
+        q = q.filter(BackgroundJob.tenant_id == tenant_id)
+    job = q.first()
     if job is None:
         raise ValueError("job not found")
     if job.status != "dead":

@@ -8,11 +8,16 @@ can be used on hot paths (e.g. middleware) without risk.
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Optional
 
 from sqlalchemy.orm import Session
 
 from backend.app.models.audit import AuditLog
+
+
+logger = logging.getLogger(__name__)
+_AUDIT_SCOPES = {"tenant", "platform", "unknown"}
 
 
 def _jsonable(value: Any) -> Any:
@@ -70,15 +75,32 @@ def record(
     meta: Any = None,
     user_id: Optional[int] = None,
     user_email: Optional[str] = None,
+    tenant_id: Optional[int] = None,
+    scope: Optional[str] = None,
 ) -> AuditLog:
-    """Persist a single audit record and return it."""
+    """Persist an event with trusted scope.
+
+    Pass ``tenant_id`` from server-side tenant context for tenant work, or
+    ``scope="platform"`` only for verified platform operations. Calls without
+    either remain unknown, including context-free background and middleware
+    events; actor membership is never used to infer historical ownership.
+    """
     ctx_ip, ctx_ua, ctx_method, ctx_path = _client_context(request)
+
+    if scope is None:
+        scope = "tenant" if tenant_id is not None else "unknown"
+    if scope not in _AUDIT_SCOPES:
+        raise ValueError(f"Invalid audit scope: {scope!r}")
+    if (scope == "tenant") != (tenant_id is not None):
+        raise ValueError("Tenant-scoped audit events require exactly one tenant_id.")
 
     if actor is not None:
         user_id = user_id if user_id is not None else getattr(actor, "id", None)
         user_email = user_email if user_email is not None else getattr(actor, "email", None)
 
     entry = AuditLog(
+        scope=scope,
+        tenant_id=tenant_id,
         user_id=user_id,
         user_email=user_email,
         ip_address=ip or ctx_ip,
@@ -105,8 +127,9 @@ def record_safe(db: Session, **kwargs: Any) -> Optional[AuditLog]:
     try:
         return record(db, **kwargs)
     except Exception:
+        logger.exception("Best-effort audit recording failed")
         try:
             db.rollback()
         except Exception:
-            pass
+            logger.exception("Audit recording rollback failed")
         return None

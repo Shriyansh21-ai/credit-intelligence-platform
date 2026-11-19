@@ -32,6 +32,7 @@ def build_profile(
     db: Session,
     *,
     application_id: Optional[int] = None,
+    tenant_id: Optional[int] = None,
     entity_ref: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Build the Customer 360 profile for an application and/or entity reference."""
@@ -59,7 +60,7 @@ def build_profile(
         "monitoring": _safe(db, lambda: _load_monitoring(db, application_id), []),
         "tasks": _safe(db, lambda: _load_tasks(db, application_id), []),
         "approvals": _safe(db, lambda: _load_approvals(db, application_id), []),
-        "audit": _safe(db, lambda: _load_audit(db, application_id), []),
+        "audit": _safe(db, lambda: _load_audit(db, application_id, tenant_id), []),
     }
     sections["relationship_network"] = _safe(db, lambda: _relationship_network(sections), {})
     sections["timeline"] = _safe(db, lambda: _timeline(sections), [])
@@ -208,12 +209,19 @@ def _load_approvals(db: Session, application_id: Optional[int]) -> List[Dict[str
              "created_at": d.created_at.isoformat() if d.created_at else None} for d in rows]
 
 
-def _load_audit(db: Session, application_id: Optional[int]) -> List[Dict[str, Any]]:
-    if application_id is None:
+def _load_audit(
+    db: Session, application_id: Optional[int], tenant_id: Optional[int]
+) -> List[Dict[str, Any]]:
+    if application_id is None or tenant_id is None:
         return []
     from backend.app.models.audit import AuditLog
     rows = (db.query(AuditLog)
-            .filter(AuditLog.entity_type == "application", AuditLog.entity_id == application_id)
+            .filter(
+                AuditLog.scope == "tenant",
+                AuditLog.tenant_id == tenant_id,
+                AuditLog.entity_type == "application",
+                AuditLog.entity_id == application_id,
+            )
             .order_by(AuditLog.id.desc()).limit(25).all())
     return [{"id": r.id, "action": r.action,
              "created_at": r.created_at.isoformat() if getattr(r, "created_at", None) else None} for r in rows]

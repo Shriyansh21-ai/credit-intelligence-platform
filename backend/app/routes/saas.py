@@ -27,7 +27,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect
 from sqlalchemy.orm import Session
 
-from backend.app.core.dependencies import get_current_user
+from backend.app.core.dependencies import get_current_tenant_id, get_current_user
 from backend.app.db.database import get_db
 from backend.app.models.user import User
 from backend.app.schemas.saas import (
@@ -402,8 +402,9 @@ jobs_router = APIRouter(prefix="/api/saas/jobs", tags=["SaaS: Background Jobs"])
 
 
 @jobs_router.get("")
-def list_jobs(tenant_id: Optional[int] = None, status: Optional[str] = None,
+def list_jobs(status: Optional[str] = None,
               queue: Optional[str] = None, db: Session = Depends(get_db),
+              tenant_id: int = Depends(get_current_tenant_id),
               _u=Depends(require_permission("bgjobs.view"))):
     return [{"id": j.id, "job_type": j.job_type, "status": j.status, "queue": j.queue,
              "attempts": j.attempts, "progress": j.progress}
@@ -416,7 +417,8 @@ def job_types(_u=Depends(require_permission("bgjobs.view"))):
 
 
 @jobs_router.post("")
-def enqueue(body: JobEnqueue, tenant_id: Optional[int] = None, db: Session = Depends(get_db),
+def enqueue(body: JobEnqueue, db: Session = Depends(get_db),
+            tenant_id: int = Depends(get_current_tenant_id),
             _u=Depends(require_permission("bgjobs.manage"))):
     job = jobs_svc.enqueue(db, body.job_type, body.payload, tenant_id=tenant_id,
                            queue=body.queue, priority=body.priority,
@@ -427,8 +429,9 @@ def enqueue(body: JobEnqueue, tenant_id: Optional[int] = None, db: Session = Dep
 
 @jobs_router.get("/{job_id}")
 def get_job(job_id: int, db: Session = Depends(get_db),
+            tenant_id: int = Depends(get_current_tenant_id),
             _u=Depends(require_permission("bgjobs.view"))):
-    j = jobs_svc.get_job(db, job_id)
+    j = jobs_svc.get_job(db, job_id, tenant_id=tenant_id)
     if j is None:
         raise HTTPException(status_code=404, detail="job not found")
     return {"id": j.id, "job_type": j.job_type, "status": j.status, "progress": j.progress,
@@ -437,9 +440,10 @@ def get_job(job_id: int, db: Session = Depends(get_db),
 
 @jobs_router.post("/{job_id}/cancel")
 def cancel_job(job_id: int, db: Session = Depends(get_db),
+               tenant_id: int = Depends(get_current_tenant_id),
                _u=Depends(require_permission("bgjobs.manage"))):
     try:
-        j = jobs_svc.cancel_job(db, job_id)
+        j = jobs_svc.cancel_job(db, job_id, tenant_id=tenant_id)
     except ValueError as e:
         _bad_request(e)
     return {"id": j.id, "status": j.status}
@@ -447,13 +451,15 @@ def cancel_job(job_id: int, db: Session = Depends(get_db),
 
 @jobs_router.post("/run")
 def run_pending(queue: Optional[str] = None, db: Session = Depends(get_db),
+                tenant_id: int = Depends(get_current_tenant_id),
                 _u=Depends(require_permission("bgjobs.manage"))):
-    processed = jobs_svc.run_pending(db, queue=queue)
+    processed = jobs_svc.run_pending(db, queue=queue, tenant_id=tenant_id)
     return {"processed": [{"id": j.id, "status": j.status} for j in processed]}
 
 
 @jobs_router.get("/dlq/list")
-def dead_letters(tenant_id: Optional[int] = None, db: Session = Depends(get_db),
+def dead_letters(db: Session = Depends(get_db),
+                 tenant_id: int = Depends(get_current_tenant_id),
                  _u=Depends(require_permission("bgjobs.view"))):
     return [{"id": j.id, "job_type": j.job_type, "error": j.error}
             for j in jobs_svc.dead_letters(db, tenant_id=tenant_id)]
@@ -461,17 +467,18 @@ def dead_letters(tenant_id: Optional[int] = None, db: Session = Depends(get_db),
 
 @jobs_router.post("/dlq/{job_id}/requeue")
 def requeue(job_id: int, db: Session = Depends(get_db),
+            tenant_id: int = Depends(get_current_tenant_id),
             _u=Depends(require_permission("bgjobs.manage"))):
     try:
-        j = jobs_svc.requeue_dead(db, job_id)
+        j = jobs_svc.requeue_dead(db, job_id, tenant_id=tenant_id)
     except ValueError as e:
         _bad_request(e)
     return {"id": j.id, "status": j.status}
 
 
 @jobs_router.post("/schedules")
-def create_schedule(body: ScheduleCreate, tenant_id: Optional[int] = None,
-                    db: Session = Depends(get_db),
+def create_schedule(body: ScheduleCreate, db: Session = Depends(get_db),
+                    tenant_id: int = Depends(get_current_tenant_id),
                     _u=Depends(require_permission("bgjobs.manage"))):
     s = jobs_svc.create_schedule(db, body.name, body.job_type, body.interval_seconds,
                                  tenant_id=tenant_id, queue=body.queue, payload=body.payload)
@@ -541,8 +548,10 @@ realtime_router = APIRouter(prefix="/api/saas/realtime", tags=["SaaS: Real-time"
 
 
 @realtime_router.get("/activity")
-def activity(tenant_id: Optional[int] = None, channel: Optional[str] = None, limit: int = 50,
-             db: Session = Depends(get_db), _u=Depends(require_permission("realtime.view"))):
+def activity(channel: Optional[str] = None, limit: int = 50,
+             db: Session = Depends(get_db),
+             tenant_id: int = Depends(get_current_tenant_id),
+             _u=Depends(require_permission("realtime.view"))):
     return [{"id": e.id, "channel": e.channel, "event_type": e.event_type,
              "actor": e.actor, "subject": e.subject, "payload": e.payload,
              "created_at": e.created_at.isoformat() if e.created_at else None}
@@ -550,21 +559,50 @@ def activity(tenant_id: Optional[int] = None, channel: Optional[str] = None, lim
 
 
 @realtime_router.post("/presence")
-def presence(status: str = "online", tenant_id: Optional[int] = None,
-             db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def presence(status: str = "online",
+             db: Session = Depends(get_db),
+             tenant_id: int = Depends(get_current_tenant_id),
+             user: User = Depends(get_current_user)):
     rec = realtime_svc.mark_presence(db, tenant_id, user.id, status=status)
     return {"user_id": rec.user_id, "status": rec.status}
 
 
 @realtime_router.get("/presence")
-def online(tenant_id: Optional[int] = None, db: Session = Depends(get_db),
+def online(db: Session = Depends(get_db),
+           tenant_id: int = Depends(get_current_tenant_id),
            _u=Depends(require_permission("realtime.view"))):
     return [{"user_id": p.user_id, "status": p.status} for p in realtime_svc.online_users(db, tenant_id)]
 
 
 @realtime_router.websocket("/ws")
-async def realtime_ws(websocket: WebSocket, tenant_id: Optional[int] = Query(None),
-                      channel: str = Query("global")):
+async def realtime_ws(websocket: WebSocket,
+                      channel: str = Query("global"),
+                      token: Optional[str] = Query(None)):
+    from jose import jwt
+    from backend.app.core.security import ALGORITHM, SECRET_KEY
+    from backend.app.db.database import SessionLocal
+    from backend.app.services.saas.provisioning import resolve_user_tenant
+
+    authorization = websocket.headers.get("authorization")
+    supplied = authorization.split(" ", 1)[1] if authorization and authorization.lower().startswith("bearer ") else token
+    if not supplied:
+        await websocket.close(code=4401)
+        return
+    db = SessionLocal()
+    try:
+        payload = jwt.decode(supplied, SECRET_KEY, algorithms=[ALGORITHM])
+        email = payload.get("sub")
+        user = db.query(User).filter(User.email == email).first() if email else None
+        tenant = resolve_user_tenant(db, user) if user else None
+        if tenant is None:
+            await websocket.close(code=4401)
+            return
+        tenant_id = tenant.id
+    except Exception:
+        await websocket.close(code=4401)
+        return
+    finally:
+        db.close()
     await websocket.accept()
     conn = realtime_svc.hub.connect(tenant_id=tenant_id, channels={channel})
     # Replay recent buffer on connect.
@@ -800,7 +838,8 @@ def admin_suspend(org_id: int, suspend: bool = True, db: Session = Depends(get_d
     except ValueError as e:
         _bad_request(e)
     audit.record_safe(db, action="saas.org.suspend", actor=actor,
-                      entity_type="organization", entity_id=org_id, meta={"suspend": suspend})
+                      scope="platform", entity_type="organization", entity_id=org_id,
+                      meta={"suspend": suspend})
     return {"id": org.id, "status": org.status}
 
 

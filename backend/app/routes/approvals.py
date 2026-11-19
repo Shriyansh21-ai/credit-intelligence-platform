@@ -64,6 +64,7 @@ def update_workflow(
         db,
         action="approval.configure",
         actor=actor,
+        scope="platform",
         entity_type="approval_workflow",
         entity_id=wf.id,
         previous_value=before,

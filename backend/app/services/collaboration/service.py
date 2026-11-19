@@ -35,12 +35,23 @@ def resolve_mentions(
     return sorted(ids)
 
 
+def _application_tenant_id(db: Session, application_id: Optional[int]) -> Optional[int]:
+    if application_id is None:
+        return None
+    return (
+        db.query(Application.tenant_id)
+        .filter(Application.id == application_id)
+        .scalar()
+    )
+
+
 def create_note(
     db: Session,
     *,
     application_id: int,
     actor: Any,
     body: str,
+    tenant_id: Optional[int] = None,
     parent_id: Optional[int] = None,
     mentions: Optional[List[int]] = None,
 ) -> Note:
@@ -63,6 +74,7 @@ def create_note(
 
     audit.record_safe(
         db, action="collaboration.note", actor=actor,
+        tenant_id=tenant_id,
         entity_type="application", entity_id=application_id,
         new_value={"note_id": note.id, "parent_id": parent_id},
     )
@@ -88,6 +100,7 @@ def edit_note(db: Session, note: Note, *, actor: Any, body: str) -> Note:
     db.refresh(note)
     audit.record_safe(
         db, action="collaboration.edit", actor=actor,
+        tenant_id=_application_tenant_id(db, note.application_id),
         entity_type="note", entity_id=note.id,
     )
     return note
@@ -98,6 +111,7 @@ def delete_note(db: Session, note: Note, *, actor: Any) -> None:
     db.commit()
     audit.record_safe(
         db, action="collaboration.delete", actor=actor,
+        tenant_id=_application_tenant_id(db, note.application_id),
         entity_type="note", entity_id=note.id,
     )
 

@@ -72,6 +72,7 @@ def create_task(
         owner_id=payload.owner_id,
         priority=payload.priority,
         due_date=payload.due_date,
+        tenant_id=tenant_id,
     )
     return tasks.serialize_task(task)
 
@@ -125,7 +126,7 @@ def update_task(
 ):
     task = _get_task(db, task_id, tenant_id)
     updates = payload.model_dump(exclude_unset=True)
-    tasks.update_task(db, task, actor=actor, updates=updates)
+    tasks.update_task(db, task, actor=actor, updates=updates, tenant_id=tenant_id)
     return tasks.serialize_task(task)
 
 

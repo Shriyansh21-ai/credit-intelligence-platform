@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.db.database import get_db
 
-from backend.app.core.dependencies import get_current_user
+from backend.app.core.dependencies import get_current_tenant_id, get_current_user
 
 from backend.app.models.user import User
 
@@ -90,10 +90,12 @@ def signup(
     # Provision the user's organization + default tenant + owner membership so
     # every account has an isolated home tenant (best-effort; never blocks
     # signup if the tenancy schema is unavailable).
+    tenant_id = None
     try:
         from backend.app.services.saas.provisioning import resolve_user_tenant
 
-        resolve_user_tenant(db, user)
+        tenant = resolve_user_tenant(db, user)
+        tenant_id = tenant.id if tenant is not None else None
     except Exception:
         db.rollback()
 
@@ -101,6 +103,7 @@ def signup(
         db,
         action="auth.signup",
         actor=user,
+        tenant_id=tenant_id,
         entity_type="user",
         entity_id=user.id,
         request=http_request,
@@ -209,6 +212,7 @@ def update_my_profile(
     request: ProfileUpdate,
     http_request: Request = None,
     user: User = Depends(get_current_user),
+    tenant_id: int = Depends(get_current_tenant_id),
     db: Session = Depends(get_db),
 ):
     """Update the signed-in user's editable profile fields and persist to the
@@ -248,6 +252,7 @@ def update_my_profile(
         db,
         action="profile.update",
         actor=user,
+        tenant_id=tenant_id,
         entity_type="user",
         entity_id=user.id,
         previous_value=before,

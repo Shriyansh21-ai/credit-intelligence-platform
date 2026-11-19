@@ -81,6 +81,8 @@ def _audit(
 ) -> None:
     db.add(
         AuditLog(
+            scope="tenant",
+            tenant_id=case.tenant_id,
             user_id=actor.id,
             user_email=actor.email,
             timestamp=_now(),
@@ -805,6 +807,8 @@ def case_detail(db: Session, tenant_id: int, case_id: int) -> dict[str, Any]:
         .filter(
             AuditLog.entity_type == "credit_review_case",
             AuditLog.entity_id == case.id,
+            AuditLog.scope == "tenant",
+            AuditLog.tenant_id == tenant_id,
             AuditLog.action.like("credit_review.%"),
         )
         .order_by(AuditLog.timestamp.asc(), AuditLog.id.asc())
