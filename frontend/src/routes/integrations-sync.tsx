@@ -35,16 +35,24 @@ function SyncPage() {
           <div className="grid gap-3 md:grid-cols-4">
             <label className="text-sm">
               <span className="mb-1 block text-muted-foreground">Sync type</span>
-              <select value={syncType} onChange={(e) => setSyncType(e.target.value)}
-                className="w-full rounded-md border border-border bg-background px-3 py-2">
+              <select
+                value={syncType}
+                onChange={(e) => setSyncType(e.target.value)}
+                className="w-full rounded-md border border-border bg-background px-3 py-2"
+              >
                 <option value="full">Full</option>
                 <option value="incremental">Incremental</option>
               </select>
             </label>
             <label className="text-sm md:col-span-3">
-              <span className="mb-1 block text-muted-foreground">Entity references (comma-separated)</span>
-              <input value={entityRefs} onChange={(e) => setEntityRefs(e.target.value)}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 font-mono" />
+              <span className="mb-1 block text-muted-foreground">
+                Entity references (comma-separated)
+              </span>
+              <input
+                value={entityRefs}
+                onChange={(e) => setEntityRefs(e.target.value)}
+                className="w-full rounded-md border border-border bg-background px-3 py-2 font-mono"
+              />
             </label>
           </div>
           <button
@@ -52,20 +60,35 @@ function SyncPage() {
               run.mutate({
                 sync_type: syncType,
                 connectors: ["gst", "mca", "bureau", "erp", "payments"],
-                entity_refs: entityRefs.split(",").map((s) => s.trim()).filter(Boolean),
+                entity_refs: entityRefs
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
               })
             }
             disabled={run.isPending}
-            className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50">
+            className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
+          >
             {run.isPending ? "Syncing…" : "Run sync"}
           </button>
           {run.data && (
             <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <MetricCard label="Processed" value={String(run.data.stats?.processed ?? 0)} tone="text-emerald-500" />
+              <MetricCard
+                label="Processed"
+                value={String(run.data.stats?.processed ?? 0)}
+                tone="text-emerald-500"
+              />
               <MetricCard label="Skipped" value={String(run.data.stats?.skipped ?? 0)} />
-              <MetricCard label="Conflicts" value={String(run.data.stats?.conflicts ?? 0)} tone="text-amber-500" />
-              <MetricCard label="Failed" value={String(run.data.stats?.failed ?? 0)}
-                tone={run.data.stats?.failed ? "text-red-500" : undefined} />
+              <MetricCard
+                label="Conflicts"
+                value={String(run.data.stats?.conflicts ?? 0)}
+                tone="text-amber-500"
+              />
+              <MetricCard
+                label="Failed"
+                value={String(run.data.stats?.failed ?? 0)}
+                tone={run.data.stats?.failed ? "text-red-500" : undefined}
+              />
             </div>
           )}
         </SectionCard>
@@ -96,7 +119,11 @@ function SyncPage() {
                     </tr>
                   ))}
                   {(jobs.data?.jobs ?? []).length === 0 && (
-                    <tr><td colSpan={6} className="py-4 text-center text-muted-foreground">No sync jobs yet.</td></tr>
+                    <tr>
+                      <td colSpan={6} className="py-4 text-center text-muted-foreground">
+                        No sync jobs yet.
+                      </td>
+                    </tr>
                   )}
                 </tbody>
               </table>

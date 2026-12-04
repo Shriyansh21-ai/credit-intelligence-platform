@@ -20,7 +20,8 @@ export const alm = (b: any) => apiPost<any>("/api/fin/treasury/alm", b);
 export const lcr = (b: any) => apiPost<any>("/api/fin/treasury/lcr", b);
 export const nsfr = (b: any) => apiPost<any>("/api/fin/treasury/nsfr", b);
 export const cashForecast = (b: any) => apiPost<any>("/api/fin/treasury/cash-forecast", b);
-export const fundingOptimization = (b: any) => apiPost<any>("/api/fin/treasury/funding-optimization", b);
+export const fundingOptimization = (b: any) =>
+  apiPost<any>("/api/fin/treasury/funding-optimization", b);
 export const treasuryKpis = () => apiGet<any>("/api/fin/treasury/kpis");
 export const treasuryDashboard = () => apiGet<any>("/api/fin/treasury/dashboard");
 
@@ -29,14 +30,19 @@ export const listPortfolios = () => apiGet<any[]>("/api/fin/portfolio");
 export const createPortfolio = (b: any) => apiPost<any>("/api/fin/portfolio", b);
 export const addPosition = (b: any) => apiPost<any>("/api/fin/portfolio/positions", b);
 export const syncPortfolio = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/sync`, {});
-export const portfolioSummary = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/summary`, {});
-export const portfolioConcentration = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/concentration`, {});
+export const portfolioSummary = (id: number) =>
+  apiPost<any>(`/api/fin/portfolio/${id}/summary`, {});
+export const portfolioConcentration = (id: number) =>
+  apiPost<any>(`/api/fin/portfolio/${id}/concentration`, {});
 export const portfolioLoss = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/loss`, {});
 export const portfolioRaroc = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/raroc`, {});
-export const portfolioSimulate = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/simulate`, {});
-export const portfolioOptimize = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/optimize`, {});
+export const portfolioSimulate = (id: number) =>
+  apiPost<any>(`/api/fin/portfolio/${id}/simulate`, {});
+export const portfolioOptimize = (id: number) =>
+  apiPost<any>(`/api/fin/portfolio/${id}/optimize`, {});
 export const portfolioEws = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/ews`, {});
-export const portfolioInsights = (id: number) => apiPost<any>(`/api/fin/portfolio/${id}/insights`, {});
+export const portfolioInsights = (id: number) =>
+  apiPost<any>(`/api/fin/portfolio/${id}/insights`, {});
 
 // --- M3 Regulatory ---
 export const regEcl = (b: any) => apiPost<any>("/api/fin/regulatory/ecl", b);
@@ -71,7 +77,8 @@ export const marketDashboard = () => apiGet<any>("/api/fin/market/dashboard");
 // --- M7 Alt-Data ---
 export const altSignalTypes = () => apiGet<any>("/api/fin/altdata/signal-types");
 export const altIngest = (b: any) => apiPost<any>("/api/fin/altdata/signals", b);
-export const altSignals = (subject: string) => apiGet<any>(`/api/fin/altdata/signals?subject_ref=${encodeURIComponent(subject)}`);
+export const altSignals = (subject: string) =>
+  apiGet<any>(`/api/fin/altdata/signals?subject_ref=${encodeURIComponent(subject)}`);
 export const altComposite = (b: any) => apiPost<any>("/api/fin/altdata/composite", b);
 
 // --- M8 Forecasting ---

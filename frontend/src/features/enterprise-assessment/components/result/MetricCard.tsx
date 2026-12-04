@@ -20,7 +20,14 @@ interface MetricCardProps {
 }
 
 /** Premium KPI card for the enterprise result header. */
-export function MetricCard({ label, value, sub, badge, tone = "neutral", icon: Icon }: MetricCardProps) {
+export function MetricCard({
+  label,
+  value,
+  sub,
+  badge,
+  tone = "neutral",
+  icon: Icon,
+}: MetricCardProps) {
   const styles = toneStyles[tone];
   return (
     <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5 shadow-card">
@@ -29,12 +36,20 @@ export function MetricCard({ label, value, sub, badge, tone = "neutral", icon: I
           <Icon className="h-4.5 w-4.5" />
         </div>
         {badge && (
-          <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", styles.badge)}>{badge}</span>
+          <span
+            className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", styles.badge)}
+          >
+            {badge}
+          </span>
         )}
       </div>
       <div className="mt-5">
-        <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</div>
-        <div className={cn("mt-1 text-2xl font-semibold tracking-tight", styles.value)}>{value}</div>
+        <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          {label}
+        </div>
+        <div className={cn("mt-1 text-2xl font-semibold tracking-tight", styles.value)}>
+          {value}
+        </div>
         {sub && <div className="mt-0.5 text-xs text-muted-foreground">{sub}</div>}
       </div>
     </div>

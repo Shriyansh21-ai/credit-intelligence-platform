@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, titleCase,
-  useFabricCatalog, useFabricStats,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  titleCase,
+  useFabricCatalog,
+  useFabricStats,
 } from "@/features/banking-os";
 
 export const Route = createFileRoute("/data-fabric")({ component: DataFabricPage });
@@ -32,20 +37,33 @@ function DataFabricPage() {
             <MetricCard label="Datasets" value={String(s?.datasets ?? 0)} />
             <MetricCard label="Lineage edges" value={String(s?.lineage_edges ?? 0)} />
             <MetricCard label="Contracts" value={String(s?.contracts ?? 0)} />
-            <MetricCard label="Avg quality" value={s?.avg_quality != null ? `${Math.round(s.avg_quality * 100)}%` : "—"} tone="text-emerald-500" />
+            <MetricCard
+              label="Avg quality"
+              value={s?.avg_quality != null ? `${Math.round(s.avg_quality * 100)}%` : "—"}
+              tone="text-emerald-500"
+            />
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
             <SectionCard title="Catalog">
               <div className="space-y-2 text-sm">
-                {datasets.length === 0 && <p className="text-muted-foreground">No datasets registered.</p>}
+                {datasets.length === 0 && (
+                  <p className="text-muted-foreground">No datasets registered.</p>
+                )}
                 {datasets.map((d: any) => (
-                  <div key={d.id} className="flex items-center justify-between rounded-md border border-border/60 p-2">
+                  <div
+                    key={d.id}
+                    className="flex items-center justify-between rounded-md border border-border/60 p-2"
+                  >
                     <div>
                       <div className="font-medium text-foreground">{d.name}</div>
-                      <div className="text-xs text-muted-foreground">{titleCase(d.domain ?? "—")} · {d.owner ?? "unowned"}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {titleCase(d.domain ?? "—")} · {d.owner ?? "unowned"}
+                      </div>
                     </div>
-                    <span className={`text-[11px] uppercase ${classTone[d.classification] ?? ""}`}>{d.classification}</span>
+                    <span className={`text-[11px] uppercase ${classTone[d.classification] ?? ""}`}>
+                      {d.classification}
+                    </span>
                   </div>
                 ))}
               </div>

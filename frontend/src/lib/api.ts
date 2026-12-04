@@ -1,7 +1,6 @@
 import { getDemoResponse } from "@/lib/demo";
 
-const API_BASE =
-  (import.meta.env.VITE_API_URL as string | undefined) || "http://127.0.0.1:8000";
+const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) || "http://127.0.0.1:8000";
 
 // =====================================
 // Auth Helpers
@@ -88,7 +87,7 @@ export async function getDashboard(): Promise<DashboardData> {
   const response = await fetch(`${API_BASE}/dashboard/overview`, {
     headers: getAuthHeaders(),
   });
-  
+
   if (!response.ok) {
     if (response.status === 401) {
       localStorage.removeItem("token");
@@ -96,7 +95,7 @@ export async function getDashboard(): Promise<DashboardData> {
     }
     throw new Error("Failed to fetch dashboard data");
   }
-  
+
   return response.json();
 }
 
@@ -126,11 +125,11 @@ export async function getRiskHistory(): Promise<RiskHistoryResponse> {
   const response = await fetch(`${API_BASE}/risk-history`, {
     headers: getAuthHeaders(),
   });
-  
+
   if (!response.ok) {
     throw new Error("Failed to fetch risk history");
   }
-  
+
   return response.json();
 }
 
@@ -162,11 +161,11 @@ export async function getFraudHistory(): Promise<FraudHistoryResponse> {
   const response = await fetch(`${API_BASE}/fraud-history`, {
     headers: getAuthHeaders(),
   });
-  
+
   if (!response.ok) {
     throw new Error("Failed to fetch fraud history");
   }
-  
+
   return response.json();
 }
 
@@ -181,11 +180,11 @@ export async function getFraudSummary() {
   const response = await fetch(`${API_BASE}/fraud-summary`, {
     headers: getAuthHeaders(),
   });
-  
+
   if (!response.ok) {
     throw new Error("Failed to fetch fraud summary");
   }
-  
+
   return response.json();
 }
 
@@ -200,11 +199,11 @@ export async function getPortfolioSummary() {
   const response = await fetch(`${API_BASE}/portfolio-summary`, {
     headers: getAuthHeaders(),
   });
-  
+
   if (!response.ok) {
     throw new Error("Failed to fetch portfolio summary");
   }
-  
+
   return response.json();
 }
 
@@ -265,7 +264,7 @@ export async function runPrediction(data: PredictionRequest): Promise<Prediction
     headers: getAuthHeaders(),
     body: JSON.stringify(payload),
   });
-  
+
   if (!response.ok) {
     throw new Error("Failed to run prediction");
   }
@@ -273,7 +272,9 @@ export async function runPrediction(data: PredictionRequest): Promise<Prediction
   return res.data ?? res;
 }
 
-export async function generateAnalystReport(data: PredictionRequest): Promise<AnalystReportResponse["data"]> {
+export async function generateAnalystReport(
+  data: PredictionRequest,
+): Promise<AnalystReportResponse["data"]> {
   checkAuth();
   const payload = {
     report_type: "personal",
@@ -320,7 +321,9 @@ export interface FinancialStatementExtractionResponse {
   ocr_used: boolean;
 }
 
-export async function uploadFinancialStatement(file: File): Promise<FinancialStatementExtractionResponse> {
+export async function uploadFinancialStatement(
+  file: File,
+): Promise<FinancialStatementExtractionResponse> {
   checkAuth();
   const formData = new FormData();
   formData.append("file", file);
@@ -365,7 +368,7 @@ export async function runFraudCheck(data: FraudCheckRequest): Promise<FraudCheck
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
   });
-  
+
   if (!response.ok) {
     throw new Error("Failed to run fraud check");
   }

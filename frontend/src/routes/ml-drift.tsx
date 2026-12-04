@@ -22,15 +22,24 @@ function MLDriftPage() {
       title="Drift Dashboard"
       description="Population Stability Index and feature-drift detection against each model's training reference. Breaches recommend retraining."
     >
-      <StateWrap loading={isLoading} error={(error as Error)?.message ?? null}
+      <StateWrap
+        loading={isLoading}
+        error={(error as Error)?.message ?? null}
         empty={!isLoading && !reports.length}
-        emptyMessage="No drift reports yet. Run drift detection against a model.">
+        emptyMessage="No drift reports yet. Run drift detection against a model."
+      >
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             <MetricCard label="Drift Runs" value={reports.length} />
-            <MetricCard label="Breaches" value={breached.length}
-              tone={breached.length ? "text-red-500" : "text-emerald-500"} />
-            <MetricCard label="Models Monitored" value={new Set(reports.map((r) => r.model_key)).size} />
+            <MetricCard
+              label="Breaches"
+              value={breached.length}
+              tone={breached.length ? "text-red-500" : "text-emerald-500"}
+            />
+            <MetricCard
+              label="Models Monitored"
+              value={new Set(reports.map((r) => r.model_key)).size}
+            />
           </div>
 
           <SectionCard title="Drift reports" description="Most recent first.">
@@ -53,7 +62,9 @@ function MLDriftPage() {
                       <td className="py-2 pr-3 text-foreground">{r.model_key ?? "-"}</td>
                       <td className="py-2 pr-3">{r.report_type}</td>
                       <td className="py-2 pr-3 font-mono">{num(r.psi_overall, 3)}</td>
-                      <td className="py-2 pr-3">{r.n_drifted}/{r.n_features}</td>
+                      <td className="py-2 pr-3">
+                        {r.n_drifted}/{r.n_features}
+                      </td>
                       <td className="py-2 pr-3">{num((r.missing_feature_rate ?? 0) * 100, 1)}%</td>
                       <td className="py-2 pr-3">
                         <span className={r.breached ? "text-red-500" : "text-emerald-500"}>

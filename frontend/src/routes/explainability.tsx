@@ -46,21 +46,33 @@ function ExplainabilityPage() {
             <SectionCard title="Summary" description={`Method: ${e.method}`}>
               <p className="text-sm text-foreground">{e.summary}</p>
               <div className="mt-3 flex gap-6 text-xs text-muted-foreground">
-                <span>Base rate: <b className="text-foreground">{pct(e.base_probability, 2)}</b></span>
-                <span>This borrower: <b className="text-foreground">{pct(e.probability_of_default, 2)}</b></span>
-                <span>Grade: <b className="text-foreground">{e.risk_grade}</b></span>
+                <span>
+                  Base rate: <b className="text-foreground">{pct(e.base_probability, 2)}</b>
+                </span>
+                <span>
+                  This borrower:{" "}
+                  <b className="text-foreground">{pct(e.probability_of_default, 2)}</b>
+                </span>
+                <span>
+                  Grade: <b className="text-foreground">{e.risk_grade}</b>
+                </span>
               </div>
             </SectionCard>
 
-            <SectionCard title="Risk waterfall"
-              description="How each driver moves the probability of default from the base rate to the final estimate.">
+            <SectionCard
+              title="Risk waterfall"
+              description="How each driver moves the probability of default from the base rate to the final estimate."
+            >
               <ul className="space-y-2">
                 {e.waterfall.map((step, i) => (
                   <li key={i} className="flex items-center justify-between gap-3 text-sm">
                     <span className="text-foreground">{step.label}</span>
                     <div className="flex items-center gap-4">
-                      <span className={`font-mono text-xs ${step.impact_pp > 0 ? "text-red-500" : step.impact_pp < 0 ? "text-emerald-500" : "text-muted-foreground"}`}>
-                        {step.impact_pp > 0 ? "+" : ""}{step.impact_pp.toFixed(2)}%
+                      <span
+                        className={`font-mono text-xs ${step.impact_pp > 0 ? "text-red-500" : step.impact_pp < 0 ? "text-emerald-500" : "text-muted-foreground"}`}
+                      >
+                        {step.impact_pp > 0 ? "+" : ""}
+                        {step.impact_pp.toFixed(2)}%
                       </span>
                       <span className="w-16 text-right font-mono text-muted-foreground">
                         {pct(step.cumulative_pd, 2)}
@@ -75,27 +87,43 @@ function ExplainabilityPage() {
               <SectionCard title="Top positive contributors" description="Increase risk">
                 <div className="space-y-3">
                   {e.top_positive_contributors.map((c) => (
-                    <Bar key={c.feature} label={c.label} display={`+${Math.abs(c.impact_pp).toFixed(1)}%`}
-                      fraction={Math.min(1, Math.abs(c.impact_pp) / 20)} tone="bg-red-500" />
+                    <Bar
+                      key={c.feature}
+                      label={c.label}
+                      display={`+${Math.abs(c.impact_pp).toFixed(1)}%`}
+                      fraction={Math.min(1, Math.abs(c.impact_pp) / 20)}
+                      tone="bg-red-500"
+                    />
                   ))}
                 </div>
               </SectionCard>
               <SectionCard title="Top negative contributors" description="Reduce risk">
                 <div className="space-y-3">
                   {e.top_negative_contributors.map((c) => (
-                    <Bar key={c.feature} label={c.label} display={`−${Math.abs(c.impact_pp).toFixed(1)}%`}
-                      fraction={Math.min(1, Math.abs(c.impact_pp) / 20)} tone="bg-emerald-500" />
+                    <Bar
+                      key={c.feature}
+                      label={c.label}
+                      display={`−${Math.abs(c.impact_pp).toFixed(1)}%`}
+                      fraction={Math.min(1, Math.abs(c.impact_pp) / 20)}
+                      tone="bg-emerald-500"
+                    />
                   ))}
                 </div>
               </SectionCard>
             </div>
 
-            <SectionCard title="Global feature importance"
-              description="Model-level influence of each driver, independent of this borrower.">
+            <SectionCard
+              title="Global feature importance"
+              description="Model-level influence of each driver, independent of this borrower."
+            >
               <div className="space-y-3">
                 {e.global_importance.map((g) => (
-                  <Bar key={g.feature} label={g.label} display={pct(g.importance, 1)}
-                    fraction={g.importance / maxImportance} />
+                  <Bar
+                    key={g.feature}
+                    label={g.label}
+                    display={pct(g.importance, 1)}
+                    fraction={g.importance / maxImportance}
+                  />
                 ))}
               </div>
             </SectionCard>

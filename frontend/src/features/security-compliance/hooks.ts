@@ -52,7 +52,11 @@ export const useMlSecurity = () =>
 
 // Compliance
 export const useComplianceMatrix = () =>
-  useQuery({ queryKey: ["sec", "compliance", "matrix"], queryFn: api.getComplianceMatrix, ...opts });
+  useQuery({
+    queryKey: ["sec", "compliance", "matrix"],
+    queryFn: api.getComplianceMatrix,
+    ...opts,
+  });
 export const useGapAnalysis = () =>
   useQuery({ queryKey: ["sec", "compliance", "gaps"], queryFn: api.getGapAnalysis, ...opts });
 export const useAssessFramework = () => {
@@ -67,13 +71,21 @@ export const useAssessFramework = () => {
 export const usePrivacy = () =>
   useQuery({ queryKey: ["sec", "privacy"], queryFn: api.getPrivacy, ...opts });
 export const usePrivacyRequests = (status?: string) =>
-  useQuery({ queryKey: ["sec", "privacy", "requests", status], queryFn: () => api.listPrivacyRequests(status), ...opts });
+  useQuery({
+    queryKey: ["sec", "privacy", "requests", status],
+    queryFn: () => api.listPrivacyRequests(status),
+    ...opts,
+  });
 
 // Scans & findings
 export const useScans = () =>
   useQuery({ queryKey: ["sec", "scans"], queryFn: api.listScans, ...opts });
 export const useFindings = (status?: string) =>
-  useQuery({ queryKey: ["sec", "findings", status], queryFn: () => api.listFindings(status), ...opts });
+  useQuery({
+    queryKey: ["sec", "findings", status],
+    queryFn: () => api.listFindings(status),
+    ...opts,
+  });
 export const useRunScan = () => {
   const qc = useQueryClient();
   return useMutation({

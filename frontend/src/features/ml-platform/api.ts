@@ -41,13 +41,13 @@ export const rollbackModel = (modelKey: string) =>
 export const getServingHistory = (limit = 50) =>
   apiGet<{ predictions: PredictionLog[] }>(`/api/ml/serving/history?limit=${limit}`);
 export const getMonitoringSummary = (modelId?: number) =>
-  apiGet<MonitoringSummary>(
-    `/api/ml/monitoring/summary${modelId ? `?model_id=${modelId}` : ""}`,
-  );
+  apiGet<MonitoringSummary>(`/api/ml/monitoring/summary${modelId ? `?model_id=${modelId}` : ""}`);
 export const getUsage = () =>
-  apiGet<{ total_predictions: number; by_model: Record<string, number>; by_inference_type: Record<string, number> }>(
-    "/api/ml/monitoring/usage",
-  );
+  apiGet<{
+    total_predictions: number;
+    by_model: Record<string, number>;
+    by_inference_type: Record<string, number>;
+  }>("/api/ml/monitoring/usage");
 export const evaluatePerformance = (modelId: number) =>
   apiPost<PerformanceRecord>(`/api/ml/monitoring/performance/${modelId}/evaluate`, {});
 export const getPerformanceTrend = (modelId: number) =>
@@ -63,6 +63,11 @@ export const getStressScenarios = () =>
 
 // -- Feature store (M1) -----------------------------------------------------
 export const getFeatureCatalog = () =>
-  apiGet<{ feature_set_version: string; feature_count: number; categories: Record<string, Array<{ feature_name: string; category: string; description: string; unit: string }>> }>(
-    "/api/ml/feature-store/catalog",
-  );
+  apiGet<{
+    feature_set_version: string;
+    feature_count: number;
+    categories: Record<
+      string,
+      Array<{ feature_name: string; category: string; description: string; unit: string }>
+    >;
+  }>("/api/ml/feature-store/catalog");

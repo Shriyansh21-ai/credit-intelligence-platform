@@ -10,7 +10,9 @@ import {
   useCompliance,
 } from "@/features/operations";
 
-export const Route = createFileRoute("/compliance-dashboard")({ component: ComplianceDashboardPage });
+export const Route = createFileRoute("/compliance-dashboard")({
+  component: ComplianceDashboardPage,
+});
 
 function ComplianceDashboardPage() {
   const { data, isLoading, error } = useCompliance();
@@ -29,10 +31,16 @@ function ComplianceDashboardPage() {
         {data && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-              <MetricCard label="Open Covenant Alerts" value={data.totals.open_covenant_alerts}
-                tone={data.totals.open_covenant_alerts ? "text-red-500" : undefined} />
-              <MetricCard label="Open Monitoring Alerts" value={data.totals.open_monitoring_alerts}
-                tone={data.totals.open_monitoring_alerts ? "text-amber-500" : undefined} />
+              <MetricCard
+                label="Open Covenant Alerts"
+                value={data.totals.open_covenant_alerts}
+                tone={data.totals.open_covenant_alerts ? "text-red-500" : undefined}
+              />
+              <MetricCard
+                label="Open Monitoring Alerts"
+                value={data.totals.open_monitoring_alerts}
+                tone={data.totals.open_monitoring_alerts ? "text-amber-500" : undefined}
+              />
               <MetricCard label="Audit Events" value={data.totals.audit_events} />
             </div>
 
@@ -66,11 +74,7 @@ function ComplianceDashboardPage() {
                         <td className="py-2 pr-3">{titleCase(r.action)}</td>
                         <td className="py-2">
                           <span
-                            className={
-                              r.status === "failure"
-                                ? "text-red-500"
-                                : "text-emerald-500"
-                            }
+                            className={r.status === "failure" ? "text-red-500" : "text-emerald-500"}
                           >
                             {titleCase(r.status)}
                           </span>

@@ -13,7 +13,15 @@ interface DocumentListProps {
   onDelete: (id: number) => void;
 }
 
-export function DocumentList({ documents, activeId, busyId, loading, onSelect, onExtract, onDelete }: DocumentListProps) {
+export function DocumentList({
+  documents,
+  activeId,
+  busyId,
+  loading,
+  onSelect,
+  onExtract,
+  onDelete,
+}: DocumentListProps) {
   return (
     <div className="space-y-2.5">
       <h3 className="px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -25,7 +33,9 @@ export function DocumentList({ documents, activeId, busyId, loading, onSelect, o
       ) : documents.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-secondary/20 px-4 py-8 text-center">
           <FolderOpen className="h-6 w-6 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">No documents yet. Upload a statement to begin.</p>
+          <p className="text-sm text-muted-foreground">
+            No documents yet. Upload a statement to begin.
+          </p>
         </div>
       ) : (
         documents.map((doc) => (

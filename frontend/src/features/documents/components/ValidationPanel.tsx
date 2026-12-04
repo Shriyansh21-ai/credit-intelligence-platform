@@ -16,13 +16,19 @@ export function ValidationPanel({ issues }: { issues: ValidationIssue[] }) {
   return (
     <div className="space-y-1.5">
       {errors.map((issue, i) => (
-        <div key={`e${i}`} className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+        <div
+          key={`e${i}`}
+          className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+        >
           <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{issue.message}</span>
         </div>
       ))}
       {warnings.map((issue, i) => (
-        <div key={`w${i}`} className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning">
+        <div
+          key={`w${i}`}
+          className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning"
+        >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{issue.message}</span>
         </div>

@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy.orm import Session
 
 from backend.app.models.application import Application, ApplicationStatusHistory
+from backend.app.models.enterprise_assessment import EnterpriseAssessment
 from backend.app.models.tenancy import Tenant, TenantMembership
 from backend.app.services import audit, notifications
 from backend.app.services.lifecycle.state_machine import (
@@ -71,6 +72,37 @@ def _require_tenant_membership(db: Session, actor: Any, tenant_id: Optional[int]
     return tenant_id
 
 
+def require_assessment_for_tenant(
+    db: Session,
+    *,
+    assessment_id: Optional[int],
+    tenant_id: int,
+) -> None:
+    """Fail closed unless an assessment belongs to a user in the application tenant."""
+    if assessment_id is None:
+        return
+    assessment = (
+        db.query(EnterpriseAssessment)
+        .filter(EnterpriseAssessment.id == assessment_id)
+        .first()
+    )
+    if assessment is None:
+        raise ApplicationOwnershipError("Assessment not found")
+    membership = (
+        db.query(TenantMembership.id)
+        .join(Tenant, Tenant.id == TenantMembership.tenant_id)
+        .filter(
+            TenantMembership.user_id == assessment.user_id,
+            TenantMembership.tenant_id == tenant_id,
+            TenantMembership.status == "active",
+            Tenant.status == "active",
+        )
+        .first()
+    )
+    if membership is None:
+        raise ApplicationOwnershipError("Assessment belongs to another tenant")
+
+
 def create_application(
     db: Session,
     *,
@@ -89,6 +121,7 @@ def create_application(
 ) -> Application:
     """Create a Draft application and record the opening history entry."""
     tenant_id = _require_tenant_membership(db, actor, tenant_id)
+    require_assessment_for_tenant(db, assessment_id=assessment_id, tenant_id=tenant_id)
     actor_id, actor_email = _actor_ids(actor)
     app = Application(
         user_id=actor_id,

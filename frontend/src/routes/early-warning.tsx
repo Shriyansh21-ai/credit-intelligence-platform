@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { OpsLayout, SectionCard, StateWrap, useEvaluateEws } from "@/features/autonomous-intelligence";
+import {
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  useEvaluateEws,
+} from "@/features/autonomous-intelligence";
 
 export const Route = createFileRoute("/early-warning")({ component: EarlyWarningPage });
 
 const BAND: Record<string, string> = {
-  red: "bg-red-500/15 text-red-500", amber: "bg-amber-500/15 text-amber-500",
+  red: "bg-red-500/15 text-red-500",
+  amber: "bg-amber-500/15 text-amber-500",
   green: "bg-emerald-500/15 text-emerald-500",
 };
 
@@ -25,13 +31,22 @@ function EarlyWarningPage() {
           <div className="flex items-end gap-3">
             <label className="text-sm flex-1 max-w-md">
               <span className="mb-1 block text-muted-foreground">Company reference</span>
-              <input value={company} onChange={(e) => setCompany(e.target.value)}
-                className="w-full rounded-md border border-border bg-background px-3 py-2" />
+              <input
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                className="w-full rounded-md border border-border bg-background px-3 py-2"
+              />
             </label>
             <button
-              onClick={() => evaluate.mutate({ company_ref: company, persist: true,
-                context: { director_changes: 1, sector_index_change: -0.15 } })}
-              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">
+              onClick={() =>
+                evaluate.mutate({
+                  company_ref: company,
+                  persist: true,
+                  context: { director_changes: 1, sector_index_change: -0.15 },
+                })
+              }
+              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
               {evaluate.isPending ? "Evaluating…" : "Run EWS"}
             </button>
           </div>
@@ -62,7 +77,9 @@ function EarlyWarningPage() {
                       <div className="mt-1 text-xs text-primary">→ {s.recommended_action}</div>
                     </li>
                   ))}
-                  {r.signal_count === 0 && <li className="text-sm text-muted-foreground">No signals detected.</li>}
+                  {r.signal_count === 0 && (
+                    <li className="text-sm text-muted-foreground">No signals detected.</li>
+                  )}
                 </ul>
               </SectionCard>
             </>

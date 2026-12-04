@@ -178,9 +178,17 @@ export interface StressResult {
   optimistic_case: StressCase;
   expected_case: StressCase;
   worst_case: StressCase;
-  scenarios: Array<{ name: string; label: string; description: string; cases: Record<string, StressCase> }>;
+  scenarios: Array<{
+    name: string;
+    label: string;
+    description: string;
+    cases: Record<string, StressCase>;
+  }>;
   comparison: {
-    by_case: Record<string, Array<{ case: string; value: number | string | Record<string, number | null> }>>;
+    by_case: Record<
+      string,
+      Array<{ case: string; value: number | string | Record<string, number | null> }>
+    >;
     by_scenario: Array<{
       scenario: string;
       label: string;
@@ -212,7 +220,11 @@ export interface CreditMemo {
     monitoring_frequency: string;
     loan_recommendation: string;
   };
-  alerts_summary: { alert_count: number; highest_severity: string | null; by_severity: Record<string, number> };
+  alerts_summary: {
+    alert_count: number;
+    highest_severity: string | null;
+    by_severity: Record<string, number>;
+  };
   analyst_notes: string[];
   final_recommendation: string;
 }

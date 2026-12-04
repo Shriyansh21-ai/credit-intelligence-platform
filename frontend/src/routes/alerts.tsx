@@ -44,16 +44,22 @@ function AlertsPage() {
                 label={`${s[0].toUpperCase()}${s.slice(1)}`}
                 value={counts[s]}
                 tone={
-                  s === "critical" ? "text-red-500"
-                    : s === "high" ? "text-orange-500"
-                    : s === "medium" ? "text-amber-500"
-                    : "text-sky-500"
+                  s === "critical"
+                    ? "text-red-500"
+                    : s === "high"
+                      ? "text-orange-500"
+                      : s === "medium"
+                        ? "text-amber-500"
+                        : "text-sky-500"
                 }
               />
             ))}
           </div>
 
-          <SectionCard title="Active alerts" description={`${alerts.length} alert(s), highest priority first.`}>
+          <SectionCard
+            title="Active alerts"
+            description={`${alerts.length} alert(s), highest priority first.`}
+          >
             <ul className="space-y-3">
               {alerts.map((a, i) => (
                 <li key={i} className="rounded-lg border border-border p-4">

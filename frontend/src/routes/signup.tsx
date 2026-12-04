@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { API_BASE } from "@/lib/http";
 
-export const Route = createFileRoute('/signup')({
+export const Route = createFileRoute("/signup")({
   component: SignupPage,
 });
 
@@ -40,9 +40,9 @@ function SignupPage() {
       if (data.success) {
         // Store JWT token
         localStorage.setItem("token", data.access_token);
-        
+
         alert("Account created successfully");
-        
+
         // Redirect to dashboard
         window.location.href = "/";
       } else {
@@ -104,7 +104,10 @@ function SignupPage() {
           Sign Up
         </button>
         <p className="text-sm text-muted-foreground">
-          Already have an account? <a href="/login" className="text-primary underline">Log in</a>
+          Already have an account?{" "}
+          <a href="/login" className="text-primary underline">
+            Log in
+          </a>
         </p>
       </div>
     </div>

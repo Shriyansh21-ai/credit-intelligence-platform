@@ -2,8 +2,7 @@
 
 export function fmtCurrency(value: number | null | undefined): string {
   if (value == null) return "-";
-  if (Math.abs(value) >= 1_000_000_0)
-    return `₹${(value / 1_000_000_0).toFixed(2)} Cr`;
+  if (Math.abs(value) >= 1_000_000_0) return `₹${(value / 1_000_000_0).toFixed(2)} Cr`;
   if (Math.abs(value) >= 100_000) return `₹${(value / 100_000).toFixed(2)} L`;
   return `₹${value.toLocaleString("en-IN")}`;
 }
@@ -15,9 +14,7 @@ export function fmtNumber(value: number | null | undefined): string {
 
 export function titleCase(text: string | null | undefined): string {
   if (!text) return "-";
-  return text
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return text.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 /** A small, stable categorical palette (aligned with the app's chart usage). */

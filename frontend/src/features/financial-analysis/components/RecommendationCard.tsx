@@ -18,7 +18,12 @@ export function RecommendationCard({ recommendation }: { recommendation: Recomme
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <h4 className="text-sm font-semibold text-foreground">{recommendation.title}</h4>
-            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide", cls.badge)}>
+            <span
+              className={cn(
+                "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
+                cls.badge,
+              )}
+            >
               {recommendation.priority} priority
             </span>
           </div>

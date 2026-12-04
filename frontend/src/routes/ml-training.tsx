@@ -74,18 +74,31 @@ function MLTrainingPage() {
           {report && (
             <>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <MetricCard label="ROC-AUC" value={pct(report.metrics.roc_auc as number, 1)} tone="text-emerald-500" />
-                <MetricCard label="KS Statistic" value={num(report.metrics.ks_statistic as number, 3)} />
+                <MetricCard
+                  label="ROC-AUC"
+                  value={pct(report.metrics.roc_auc as number, 1)}
+                  tone="text-emerald-500"
+                />
+                <MetricCard
+                  label="KS Statistic"
+                  value={num(report.metrics.ks_statistic as number, 3)}
+                />
                 <MetricCard label="Gini" value={num(report.metrics.gini as number, 3)} />
-                <MetricCard label="CV Mean (AUC)" value={pct(report.cross_validation.mean, 1)}
-                  sub={`±${num(report.cross_validation.std, 3)}`} />
+                <MetricCard
+                  label="CV Mean (AUC)"
+                  value={pct(report.cross_validation.mean, 1)}
+                  sub={`±${num(report.cross_validation.std, 3)}`}
+                />
               </div>
               <div className="grid gap-6 lg:grid-cols-2">
                 <SectionCard title="Top feature importances">
                   <CountBarChart
                     data={Object.entries(report.feature_importances)
                       .slice(0, 10)
-                      .map(([label, value]) => ({ label: titleCase(label), value: Number((value * 100).toFixed(2)) }))}
+                      .map(([label, value]) => ({
+                        label: titleCase(label),
+                        value: Number((value * 100).toFixed(2)),
+                      }))}
                   />
                 </SectionCard>
                 <SectionCard title="Training summary">
@@ -93,7 +106,10 @@ function MLTrainingPage() {
                     <Row k="Algorithm" v={titleCase(report.algorithm)} />
                     <Row k="Training rows" v={String(report.n_train)} />
                     <Row k="Test rows" v={String(report.n_test)} />
-                    <Row k="Dataset" v={`${report.dataset.name} · ${report.dataset.content_hash}`} />
+                    <Row
+                      k="Dataset"
+                      v={`${report.dataset.name} · ${report.dataset.content_hash}`}
+                    />
                     <Row k="Positive rate" v={pct(report.dataset.positive_rate)} />
                     <Row k="Brier score" v={num(report.metrics.brier_score as number, 4)} />
                     <Row k="Training time" v={`${report.training_time_seconds.toFixed(2)} s`} />

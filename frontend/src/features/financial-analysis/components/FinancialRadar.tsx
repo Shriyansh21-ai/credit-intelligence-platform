@@ -28,9 +28,7 @@ export function FinancialRadar({ health }: { health: Record<string, HealthScore>
   return (
     <div className="rounded-xl border border-border bg-card p-5 shadow-card">
       <h3 className="text-sm font-semibold tracking-tight text-foreground">Health Profile</h3>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Seven dimensions on a 0–100 scale.
-      </p>
+      <p className="mt-1 text-xs text-muted-foreground">Seven dimensions on a 0–100 scale.</p>
       <div className="mt-3 h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data} outerRadius="72%">

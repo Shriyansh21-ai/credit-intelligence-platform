@@ -16,7 +16,7 @@ import { getDashboard, type DashboardData } from "@/lib/api";
 import { API_BASE } from "@/lib/http";
 import { kpiSparklines, KPI_COMPARE_LABEL } from "@/lib/dashboard-data";
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Dashboard · AI Credit Intelligence" },
@@ -83,10 +83,17 @@ function DashboardPage() {
             setDashboardData((prev) => {
               if (!prev) return prev;
               const updated = { ...prev } as any;
-              updated.recent_predictions = [msg.data, ...(updated.recent_predictions || [])].slice(0, 10);
+              updated.recent_predictions = [msg.data, ...(updated.recent_predictions || [])].slice(
+                0,
+                10,
+              );
               // update summary counts if present
-              if (updated.portfolio_summary && typeof updated.portfolio_summary.total_predictions === "number") {
-                updated.portfolio_summary.total_predictions = (updated.portfolio_summary.total_predictions || 0) + 1;
+              if (
+                updated.portfolio_summary &&
+                typeof updated.portfolio_summary.total_predictions === "number"
+              ) {
+                updated.portfolio_summary.total_predictions =
+                  (updated.portfolio_summary.total_predictions || 0) + 1;
               }
               return updated;
             });
@@ -101,7 +108,9 @@ function DashboardPage() {
     return () => {
       try {
         ws?.close();
-      } catch (e) {}
+      } catch {
+        // Ignore cleanup failures from an already closed or unavailable socket.
+      }
     };
   }, []);
 
@@ -113,7 +122,9 @@ function DashboardPage() {
     {
       key: "score",
       label: "Average Credit Score",
-      value: dashboardData ? String(Math.round(dashboardData.portfolio_summary.average_credit_score)) : "—",
+      value: dashboardData
+        ? String(Math.round(dashboardData.portfolio_summary.average_credit_score))
+        : "—",
       delta: 2.4,
       trend: "up" as const,
       icon: "Gauge",
@@ -121,7 +132,9 @@ function DashboardPage() {
     {
       key: "approval",
       label: "Approval Rate",
-      value: dashboardData ? `${(dashboardData.portfolio_summary.approval_rate * 100).toFixed(1)}%` : "—",
+      value: dashboardData
+        ? `${(dashboardData.portfolio_summary.approval_rate * 100).toFixed(1)}%`
+        : "—",
       delta: 4.1,
       trend: "up" as const,
       icon: "CheckCircle2",
@@ -129,7 +142,9 @@ function DashboardPage() {
     {
       key: "predictions",
       label: "Total Predictions",
-      value: dashboardData ? dashboardData.portfolio_summary.total_predictions.toLocaleString() : "—",
+      value: dashboardData
+        ? dashboardData.portfolio_summary.total_predictions.toLocaleString()
+        : "—",
       delta: 12.7,
       trend: "up" as const,
       icon: "Activity",
@@ -137,7 +152,7 @@ function DashboardPage() {
     {
       key: "fraud",
       label: "Fraud Rate",
-      value: dashboardData ? `${(dashboardData.fraud_summary.fraud_rate).toFixed(2)}%` : "—",
+      value: dashboardData ? `${dashboardData.fraud_summary.fraud_rate.toFixed(2)}%` : "—",
       delta: -0.08,
       trend: "down" as const,
       icon: "ShieldAlert",
@@ -145,7 +160,9 @@ function DashboardPage() {
     {
       key: "enterprise_score",
       label: "Average Enterprise Score",
-      value: dashboardData ? String(Math.round(dashboardData.enterprise_summary.average_enterprise_score)) : "—",
+      value: dashboardData
+        ? String(Math.round(dashboardData.enterprise_summary.average_enterprise_score))
+        : "—",
       delta: 3.1,
       trend: "up" as const,
       icon: "Gauge",
@@ -153,7 +170,9 @@ function DashboardPage() {
     {
       key: "enterprise_assessments",
       label: "Enterprise Assessments",
-      value: dashboardData ? dashboardData.enterprise_summary.total_enterprise_assessments.toLocaleString() : "—",
+      value: dashboardData
+        ? dashboardData.enterprise_summary.total_enterprise_assessments.toLocaleString()
+        : "—",
       delta: 8.3,
       trend: "up" as const,
       icon: "Briefcase",
@@ -161,7 +180,9 @@ function DashboardPage() {
     {
       key: "high_risk_accounts",
       label: "High Risk Accounts",
-      value: dashboardData ? dashboardData.enterprise_summary.high_risk_accounts.toLocaleString() : "—",
+      value: dashboardData
+        ? dashboardData.enterprise_summary.high_risk_accounts.toLocaleString()
+        : "—",
       delta: -4.2,
       trend: "down" as const,
       icon: "AlertTriangle",

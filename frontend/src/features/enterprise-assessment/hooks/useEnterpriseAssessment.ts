@@ -30,7 +30,9 @@ export function useEnterpriseAssessment() {
       setResult(response);
       if (typeof window !== "undefined") {
         window.requestAnimationFrame(() =>
-          document.getElementById("assessment-result")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+          document
+            .getElementById("assessment-result")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" }),
         );
       }
     } catch (err) {

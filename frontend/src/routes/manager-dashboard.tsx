@@ -32,8 +32,11 @@ function ManagerDashboardPage() {
         {data && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-2">
-              <MetricCard label="Pending Approvals" value={data.totals.pending_approvals}
-                tone="text-amber-500" />
+              <MetricCard
+                label="Pending Approvals"
+                value={data.totals.pending_approvals}
+                tone="text-amber-500"
+              />
               <MetricCard label="Total Exposure" value={fmtCurrency(data.totals.total_exposure)} />
             </div>
 
@@ -54,7 +57,10 @@ function ManagerDashboardPage() {
               </SectionCard>
             </div>
 
-            <SectionCard title="Awaiting decision" description="Applications currently in an approval stage.">
+            <SectionCard
+              title="Awaiting decision"
+              description="Applications currently in an approval stage."
+            >
               <ApplicationsTable rows={data.pending_applications} />
             </SectionCard>
           </div>

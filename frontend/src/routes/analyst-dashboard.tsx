@@ -24,8 +24,11 @@ function AnalystDashboardPage() {
         {data && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-              <MetricCard label="My Open Tasks" value={data.totals.my_open_tasks}
-                tone={data.totals.my_open_tasks ? "text-amber-500" : undefined} />
+              <MetricCard
+                label="My Open Tasks"
+                value={data.totals.my_open_tasks}
+                tone={data.totals.my_open_tasks ? "text-amber-500" : undefined}
+              />
               <MetricCard label="My Applications" value={data.totals.my_applications} />
               <MetricCard label="Unread Notifications" value={data.totals.unread_notifications} />
             </div>

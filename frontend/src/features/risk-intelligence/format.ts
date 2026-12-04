@@ -26,4 +26,3 @@ export function num(value: number | null | undefined, digits = 2): string {
 export function titleCase(s: string): string {
   return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
-

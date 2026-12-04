@@ -21,22 +21,32 @@ export const setConnectorMode = (key: string, provider_mode: string) =>
 // -- Observability (M13) ----------------------------------------------------
 export const getOverview = () => apiGet<Overview>("/api/integrations/observability/overview");
 export const getMetrics = () =>
-  apiGet<{ providers: unknown[]; totals: Record<string, number> }>("/api/integrations/observability/metrics");
-export const getHealth = () => apiGet<{ health: HealthReport[] }>("/api/integrations/observability/health");
+  apiGet<{ providers: unknown[]; totals: Record<string, number> }>(
+    "/api/integrations/observability/metrics",
+  );
+export const getHealth = () =>
+  apiGet<{ health: HealthReport[] }>("/api/integrations/observability/health");
 export const getCallLogs = (limit = 100) =>
-  apiGet<{ calls: Array<Record<string, unknown>> }>(`/api/integrations/observability/call-logs?limit=${limit}`);
+  apiGet<{ calls: Array<Record<string, unknown>> }>(
+    `/api/integrations/observability/call-logs?limit=${limit}`,
+  );
 
 // -- Data import + snapshots (M2/M3/M6/M7/M8) -------------------------------
 export const importData = (connectorKey: string, body: Record<string, unknown>) =>
   apiPost<{ response: Record<string, unknown>; snapshot: Snapshot | null }>(
-    `/api/integrations/data/${connectorKey}/import`, body);
+    `/api/integrations/data/${connectorKey}/import`,
+    body,
+  );
 export const importBundle = (connectorKey: string, body: Record<string, unknown>) =>
   apiPost<Record<string, unknown>>(`/api/integrations/data/${connectorKey}/import`, body);
 export const getSnapshot = (connectorKey: string, entityRef: string, dataset = "default") =>
-  apiGet<Snapshot>(`/api/integrations/data/${connectorKey}/${encodeURIComponent(entityRef)}?dataset=${dataset}`);
+  apiGet<Snapshot>(
+    `/api/integrations/data/${connectorKey}/${encodeURIComponent(entityRef)}?dataset=${dataset}`,
+  );
 export const getSnapshotHistory = (connectorKey: string, entityRef: string, dataset = "default") =>
   apiGet<{ versions: Snapshot[] }>(
-    `/api/integrations/data/${connectorKey}/${encodeURIComponent(entityRef)}/history?dataset=${dataset}`);
+    `/api/integrations/data/${connectorKey}/${encodeURIComponent(entityRef)}/history?dataset=${dataset}`,
+  );
 
 // -- Account Aggregator (M4/M5) ---------------------------------------------
 export const createConsent = (body: Record<string, unknown>) =>
@@ -48,7 +58,9 @@ export const importStatement = (body: Record<string, unknown>) =>
 export const analyzeStatement = (id: number) =>
   apiPost<Record<string, unknown>>(`/api/integrations/aa/statements/${id}/analyze`, {});
 export const entityAnalytics = (entityRef: string) =>
-  apiGet<Record<string, unknown>>(`/api/integrations/aa/entities/${encodeURIComponent(entityRef)}/analytics`);
+  apiGet<Record<string, unknown>>(
+    `/api/integrations/aa/entities/${encodeURIComponent(entityRef)}/analytics`,
+  );
 
 // -- Synchronization (M11) --------------------------------------------------
 export const runSync = (body: Record<string, unknown>) =>
@@ -59,8 +71,9 @@ export const getDeadLetters = () =>
 
 // -- Collateral (M9) --------------------------------------------------------
 export const getCollateralTypes = () =>
-  apiGet<{ types: Array<{ type: string; display: string; default_haircut: number; liquidity: string }> }>(
-    "/api/collateral/types");
+  apiGet<{
+    types: Array<{ type: string; display: string; default_haircut: number; liquidity: string }>;
+  }>("/api/collateral/types");
 export const createCollateral = (body: Record<string, unknown>) =>
   apiPost<Record<string, unknown>>("/api/collateral", body);
 export const revalueCollateral = (id: number, body: Record<string, unknown>) =>
@@ -74,7 +87,8 @@ export const getCustomer360 = (entityRef: string) =>
 
 // -- Open API platform (M12) ------------------------------------------------
 export const getApiKeys = () => apiGet<{ keys: ApiKey[] }>("/api/platform/keys");
-export const createApiKey = (body: Record<string, unknown>) => apiPost<ApiKey>("/api/platform/keys", body);
+export const createApiKey = (body: Record<string, unknown>) =>
+  apiPost<ApiKey>("/api/platform/keys", body);
 export const revokeApiKey = (id: number) => apiDelete(`/api/platform/keys/${id}`);
 export const getWebhooks = () =>
   apiGet<{ subscriptions: WebhookSubscription[] }>("/api/platform/webhooks");
@@ -82,5 +96,9 @@ export const getWebhookEvents = () => apiGet<{ events: string[] }>("/api/platfor
 export const createWebhook = (body: Record<string, unknown>) =>
   apiPost<WebhookSubscription>("/api/platform/webhooks", body);
 export const getApiUsage = () =>
-  apiGet<{ total_calls: number; by_endpoint: Record<string, number>; by_status: Record<string, number>; avg_latency_ms: number }>(
-    "/api/platform/usage");
+  apiGet<{
+    total_calls: number;
+    by_endpoint: Record<string, number>;
+    by_status: Record<string, number>;
+    avg_latency_ms: number;
+  }>("/api/platform/usage");

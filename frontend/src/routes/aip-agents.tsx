@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { OpsLayout, SectionCard, StateWrap, useAgentRoster, useAgentRuns, useRunAgents } from "@/features/ai-platform";
+import {
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  useAgentRoster,
+  useAgentRuns,
+  useRunAgents,
+} from "@/features/ai-platform";
 
 export const Route = createFileRoute("/aip-agents")({ component: AgentsPage });
 
@@ -21,22 +28,50 @@ function AgentsPage() {
       <div className="space-y-4">
         <SectionCard title="Run a committee">
           <div className="space-y-2">
-            <input className="w-full rounded border bg-background px-3 py-2 text-sm" placeholder="goal" value={goal} onChange={(e) => setGoal(e.target.value)} />
-            <input className="w-full rounded border bg-background px-3 py-2 text-sm" placeholder="company ref (optional)" value={company} onChange={(e) => setCompany(e.target.value)} />
-            <button className="rounded bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50" disabled={run.isPending}
-              onClick={() => run.mutate({ goal, company_ref: company || undefined }, { onSuccess: (r) => setResult(r) })}>Run agents</button>
+            <input
+              className="w-full rounded border bg-background px-3 py-2 text-sm"
+              placeholder="goal"
+              value={goal}
+              onChange={(e) => setGoal(e.target.value)}
+            />
+            <input
+              className="w-full rounded border bg-background px-3 py-2 text-sm"
+              placeholder="company ref (optional)"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+            />
+            <button
+              className="rounded bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50"
+              disabled={run.isPending}
+              onClick={() =>
+                run.mutate(
+                  { goal, company_ref: company || undefined },
+                  { onSuccess: (r) => setResult(r) },
+                )
+              }
+            >
+              Run agents
+            </button>
           </div>
           {result && (
             <div className="mt-3 space-y-2 text-sm">
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-primary/20 px-2 py-0.5 text-xs font-semibold">{result.decision}</span>
-                <span className="text-xs text-muted-foreground">confidence {result.confidence}</span>
+                <span className="rounded-full bg-primary/20 px-2 py-0.5 text-xs font-semibold">
+                  {result.decision}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  confidence {result.confidence}
+                </span>
               </div>
-              <div className="rounded bg-muted p-3 whitespace-pre-wrap">{result.executive_summary}</div>
+              <div className="rounded bg-muted p-3 whitespace-pre-wrap">
+                {result.executive_summary}
+              </div>
               <div className="grid gap-2 md:grid-cols-2">
                 {(result.contributions ?? []).map((c: any) => (
                   <div key={c.role} className="rounded border border-border p-2 text-xs">
-                    <div className="font-semibold">{c.title} · <span className="text-muted-foreground">{c.signal}</span></div>
+                    <div className="font-semibold">
+                      {c.title} · <span className="text-muted-foreground">{c.signal}</span>
+                    </div>
                     <div className="mt-1 whitespace-pre-wrap">{c.recommendation}</div>
                   </div>
                 ))}
@@ -49,7 +84,11 @@ function AgentsPage() {
           <SectionCard title="Agent roster">
             <StateWrap loading={roster.isLoading}>
               <ul className="grid grid-cols-2 gap-1 text-xs">
-                {((roster.data as any)?.roles ?? []).map((a: any) => <li key={a.role} className="rounded bg-muted px-2 py-1">{a.title}</li>)}
+                {((roster.data as any)?.roles ?? []).map((a: any) => (
+                  <li key={a.role} className="rounded bg-muted px-2 py-1">
+                    {a.title}
+                  </li>
+                ))}
               </ul>
             </StateWrap>
           </SectionCard>
@@ -57,8 +96,12 @@ function AgentsPage() {
             <StateWrap loading={runs.isLoading} empty={!(runs.data as any)?.runs?.length}>
               <ul className="space-y-1 text-xs">
                 {((runs.data as any)?.runs ?? []).map((r: any) => (
-                  <li key={r.run_id} className="flex justify-between border-b border-border/50 py-1">
-                    <span className="truncate">{r.goal}</span><span>{r.decision}</span>
+                  <li
+                    key={r.run_id}
+                    className="flex justify-between border-b border-border/50 py-1"
+                  >
+                    <span className="truncate">{r.goal}</span>
+                    <span>{r.decision}</span>
                   </li>
                 ))}
               </ul>

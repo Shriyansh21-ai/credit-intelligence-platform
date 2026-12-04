@@ -175,11 +175,20 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setCollapsed = useCallback((v: boolean) => setPrefs((p) => ({ ...p, collapsed: v })), []);
-  const toggleCollapsed = useCallback(() => setPrefs((p) => ({ ...p, collapsed: !p.collapsed })), []);
+  const toggleCollapsed = useCallback(
+    () => setPrefs((p) => ({ ...p, collapsed: !p.collapsed })),
+    [],
+  );
   const setHidden = useCallback((v: boolean) => setPrefs((p) => ({ ...p, hidden: v })), []);
   const toggleHidden = useCallback(() => setPrefs((p) => ({ ...p, hidden: !p.hidden })), []);
-  const setWidth = useCallback((v: number) => setPrefs((p) => ({ ...p, width: clampWidth(v) })), []);
-  const setWorkspace = useCallback((w: WorkspaceId) => setPrefs((p) => ({ ...p, workspace: w })), []);
+  const setWidth = useCallback(
+    (v: number) => setPrefs((p) => ({ ...p, width: clampWidth(v) })),
+    [],
+  );
+  const setWorkspace = useCallback(
+    (w: WorkspaceId) => setPrefs((p) => ({ ...p, workspace: w })),
+    [],
+  );
 
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
@@ -227,7 +236,13 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         return;
       }
       // "/" — focus search (open palette) when not already typing somewhere.
-      if (key === "/" && !mod && !e.altKey && !isTypingTarget(e.target) && !paletteOpenRef.current) {
+      if (
+        key === "/" &&
+        !mod &&
+        !e.altKey &&
+        !isTypingTarget(e.target) &&
+        !paletteOpenRef.current
+      ) {
         e.preventDefault();
         setPaletteOpen(true);
         return;

@@ -42,8 +42,7 @@ function ScenarioPage() {
   const [adjustments, setAdjustments] = useState<Array<{ factor: string; value: number }>>([]);
 
   const mutation = useMutation<ScenarioResult, Error>({
-    mutationFn: () =>
-      riApi.runScenario({ assessment_id: assessmentId as number, adjustments }),
+    mutationFn: () => riApi.runScenario({ assessment_id: assessmentId as number, adjustments }),
   });
 
   function addAdjustment() {
@@ -60,8 +59,10 @@ function ScenarioPage() {
     >
       <StateWrap loading={idLoading} error={idError} empty={!assessmentId && !idLoading}>
         <div className="space-y-6">
-          <SectionCard title="Build a scenario"
-            description="Combine one or more adjustments, then run the simulation.">
+          <SectionCard
+            title="Build a scenario"
+            description="Combine one or more adjustments, then run the simulation."
+          >
             <div className="flex flex-wrap items-end gap-3">
               <label className="flex flex-col gap-1 text-xs text-muted-foreground">
                 Factor
@@ -105,9 +106,14 @@ function ScenarioPage() {
             {adjustments.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
                 {adjustments.map((a, i) => (
-                  <span key={i} className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs text-foreground">
+                  <span
+                    key={i}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs text-foreground"
+                  >
                     {a.factor} = {a.value}
-                    <button onClick={() => setAdjustments((prev) => prev.filter((_, idx) => idx !== i))}>
+                    <button
+                      onClick={() => setAdjustments((prev) => prev.filter((_, idx) => idx !== i))}
+                    >
                       <X className="h-3 w-3 text-muted-foreground" />
                     </button>
                   </span>
@@ -126,8 +132,18 @@ function ScenarioPage() {
   );
 }
 
-function Row({ label, base, scen, fmt, invert }: {
-  label: string; base: number; scen: number; fmt: (n: number) => string; invert?: boolean;
+function Row({
+  label,
+  base,
+  scen,
+  fmt,
+  invert,
+}: {
+  label: string;
+  base: number;
+  scen: number;
+  fmt: (n: number) => string;
+  invert?: boolean;
 }) {
   const d = scen - base;
   const good = invert ? d < 0 : d > 0;
@@ -136,8 +152,14 @@ function Row({ label, base, scen, fmt, invert }: {
       <td className="py-2 text-sm text-foreground">{label}</td>
       <td className="py-2 text-right font-mono text-sm text-muted-foreground">{fmt(base)}</td>
       <td className="py-2 text-right font-mono text-sm text-foreground">{fmt(scen)}</td>
-      <td className={cn("py-2 text-right font-mono text-sm", d === 0 ? "text-muted-foreground" : good ? "text-emerald-500" : "text-red-500")}>
-        {d > 0 ? "+" : ""}{fmt(d)}
+      <td
+        className={cn(
+          "py-2 text-right font-mono text-sm",
+          d === 0 ? "text-muted-foreground" : good ? "text-emerald-500" : "text-red-500",
+        )}
+      >
+        {d > 0 ? "+" : ""}
+        {fmt(d)}
       </td>
     </tr>
   );
@@ -149,37 +171,85 @@ function ScenarioComparison({ result }: { result: ScenarioResult }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <MetricCard label="Score (scenario)" value={s.enterprise_credit_score}
+        <MetricCard
+          label="Score (scenario)"
+          value={s.enterprise_credit_score}
           tone={scoreTone(s.enterprise_credit_score)}
-          sub={`was ${b.enterprise_credit_score}`} />
-        <MetricCard label="PD (scenario)" value={pct(s.probability_of_default, 2)}
-          sub={`was ${pct(b.probability_of_default, 2)}`} />
-        <MetricCard label="Expected loss" value={pct(s.expected_loss, 2)}
-          sub={`was ${pct(b.expected_loss, 2)}`} />
-        <MetricCard label="Decision" value={s.decision}
+          sub={`was ${b.enterprise_credit_score}`}
+        />
+        <MetricCard
+          label="PD (scenario)"
+          value={pct(s.probability_of_default, 2)}
+          sub={`was ${pct(b.probability_of_default, 2)}`}
+        />
+        <MetricCard
+          label="Expected loss"
+          value={pct(s.expected_loss, 2)}
+          sub={`was ${pct(b.expected_loss, 2)}`}
+        />
+        <MetricCard
+          label="Decision"
+          value={s.decision}
           tone={s.decision === b.decision ? "text-foreground" : "text-amber-500"}
-          sub={s.decision === b.decision ? "unchanged" : `was ${b.decision}`} />
+          sub={s.decision === b.decision ? "unchanged" : `was ${b.decision}`}
+        />
       </div>
 
       <SectionCard title="Baseline vs scenario">
-        <div className="overflow-x-auto"><table className="w-full">
-          <thead>
-            <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
-              <th className="text-left font-medium">Metric</th>
-              <th className="text-right font-medium">Baseline</th>
-              <th className="text-right font-medium">Scenario</th>
-              <th className="text-right font-medium">Δ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <Row label="Credit score" base={b.enterprise_credit_score} scen={s.enterprise_credit_score} fmt={(n) => n.toFixed(0)} />
-            <Row label="Probability of default" base={b.probability_of_default} scen={s.probability_of_default} fmt={(n) => pct(n, 2)} invert />
-            <Row label="Loss given default" base={b.loss_given_default} scen={s.loss_given_default} fmt={(n) => pct(n, 1)} invert />
-            <Row label="Expected loss" base={b.expected_loss} scen={s.expected_loss} fmt={(n) => pct(n, 2)} invert />
-            <Row label="Recommended loan" base={b.recommended_loan_amount} scen={s.recommended_loan_amount} fmt={money} />
-            <Row label="Interest rate" base={b.recommended_interest_rate} scen={s.recommended_interest_rate} fmt={(n) => `${n.toFixed(1)}%`} invert />
-          </tbody>
-        </table></div>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <th className="text-left font-medium">Metric</th>
+                <th className="text-right font-medium">Baseline</th>
+                <th className="text-right font-medium">Scenario</th>
+                <th className="text-right font-medium">Δ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <Row
+                label="Credit score"
+                base={b.enterprise_credit_score}
+                scen={s.enterprise_credit_score}
+                fmt={(n) => n.toFixed(0)}
+              />
+              <Row
+                label="Probability of default"
+                base={b.probability_of_default}
+                scen={s.probability_of_default}
+                fmt={(n) => pct(n, 2)}
+                invert
+              />
+              <Row
+                label="Loss given default"
+                base={b.loss_given_default}
+                scen={s.loss_given_default}
+                fmt={(n) => pct(n, 1)}
+                invert
+              />
+              <Row
+                label="Expected loss"
+                base={b.expected_loss}
+                scen={s.expected_loss}
+                fmt={(n) => pct(n, 2)}
+                invert
+              />
+              <Row
+                label="Recommended loan"
+                base={b.recommended_loan_amount}
+                scen={s.recommended_loan_amount}
+                fmt={money}
+              />
+              <Row
+                label="Interest rate"
+                base={b.recommended_interest_rate}
+                scen={s.recommended_interest_rate}
+                fmt={(n) => `${n.toFixed(1)}%`}
+                invert
+              />
+            </tbody>
+          </table>
+        </div>
       </SectionCard>
     </div>
   );

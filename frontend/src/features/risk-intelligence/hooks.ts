@@ -14,14 +14,14 @@ export function useAssessmentId(explicit?: number) {
   return {
     assessmentId: resolved ?? undefined,
     loading: explicit === undefined && latest.isLoading,
-    error: explicit === undefined && latest.isError
-      ? (latest.error as Error)?.message ?? "No assessment found"
-      : null,
+    error:
+      explicit === undefined && latest.isError
+        ? ((latest.error as Error)?.message ?? "No assessment found")
+        : null,
   };
 }
 
-export const useModels = () =>
-  useQuery({ queryKey: ["ri", "models"], queryFn: api.listModels });
+export const useModels = () => useQuery({ queryKey: ["ri", "models"], queryFn: api.listModels });
 
 export const useFeatures = (id?: number) =>
   useQuery({

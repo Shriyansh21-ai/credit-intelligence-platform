@@ -12,11 +12,17 @@ const opts = { staleTime: 30_000 } as const;
 export const usePolicyDomains = () =>
   useQuery({ queryKey: ["os", "policy", "domains"], queryFn: api.getPolicyDomains, ...opts });
 export const usePolicies = (domain?: string) =>
-  useQuery({ queryKey: ["os", "policy", "list", domain], queryFn: () => api.listPolicies(domain), ...opts });
+  useQuery({
+    queryKey: ["os", "policy", "list", domain],
+    queryFn: () => api.listPolicies(domain),
+    ...opts,
+  });
 export const usePolicyPlayground = () =>
   useMutation({ mutationFn: (body: api.Json) => api.policyPlayground(body) });
 export const useEvaluatePolicy = () =>
-  useMutation({ mutationFn: (v: { key: string; body: api.Json }) => api.evaluatePolicy(v.key, v.body) });
+  useMutation({
+    mutationFn: (v: { key: string; body: api.Json }) => api.evaluatePolicy(v.key, v.body),
+  });
 export const useCreatePolicy = () => {
   const qc = useQueryClient();
   return useMutation({
@@ -31,7 +37,11 @@ export const useCommittees = () =>
 export const useMeetings = () =>
   useQuery({ queryKey: ["os", "committee", "meetings"], queryFn: api.listMeetings, ...opts });
 export const useCommitteeAnalytics = () =>
-  useQuery({ queryKey: ["os", "committee", "analytics"], queryFn: api.committeeAnalytics, ...opts });
+  useQuery({
+    queryKey: ["os", "committee", "analytics"],
+    queryFn: api.committeeAnalytics,
+    ...opts,
+  });
 
 // M2 Search
 export const useSearch = () => useMutation({ mutationFn: (body: api.Json) => api.search(body) });
@@ -48,7 +58,8 @@ export const useProviders = () =>
   useQuery({ queryKey: ["os", "llm", "providers"], queryFn: api.listProviders, ...opts });
 export const useLLMAnalytics = () =>
   useQuery({ queryKey: ["os", "llm", "analytics"], queryFn: api.llmAnalytics, ...opts });
-export const useRouteLLM = () => useMutation({ mutationFn: (body: api.Json) => api.routeLLM(body) });
+export const useRouteLLM = () =>
+  useMutation({ mutationFn: (body: api.Json) => api.routeLLM(body) });
 
 // M14 Data Fabric
 export const useFabricCatalog = () =>
@@ -96,4 +107,8 @@ export const useUbo = () => useMutation({ mutationFn: (ref: string) => api.getUb
 
 // M10 Exec
 export const useExecDashboard = (persona: string) =>
-  useQuery({ queryKey: ["os", "exec", persona], queryFn: () => api.execDashboard(persona), ...opts });
+  useQuery({
+    queryKey: ["os", "exec", persona],
+    queryFn: () => api.execDashboard(persona),
+    ...opts,
+  });

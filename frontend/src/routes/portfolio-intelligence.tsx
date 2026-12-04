@@ -57,22 +57,38 @@ function PortfolioPage() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <MetricCard label="Clients" value={p.summary.client_count} />
               <MetricCard label="Total exposure" value={money(p.summary.total_exposure)} />
-              <MetricCard label="Expected loss" value={money(p.summary.expected_loss)}
-                sub={`${pct(p.summary.expected_loss_rate, 2)} of exposure`} />
+              <MetricCard
+                label="Expected loss"
+                value={money(p.summary.expected_loss)}
+                sub={`${pct(p.summary.expected_loss_rate, 2)} of exposure`}
+              />
               <MetricCard label="Unexpected loss" value={money(p.summary.unexpected_loss)} />
-              <MetricCard label="Portfolio PD"
-                value={pct(p.summary.portfolio_default_probability, 2)} />
-              <MetricCard label="Weighted score" value={p.summary.weighted_average_score}
-                sub={p.summary.portfolio_health.status} />
-              <MetricCard label="Industry HHI" value={p.concentration.industry_hhi.toFixed(3)}
-                sub={titleCase(p.concentration.assessment)} />
-              <MetricCard label="Top industry"
-                value={pct(p.concentration.top_industry_share, 0)} sub="of exposure" />
+              <MetricCard
+                label="Portfolio PD"
+                value={pct(p.summary.portfolio_default_probability, 2)}
+              />
+              <MetricCard
+                label="Weighted score"
+                value={p.summary.weighted_average_score}
+                sub={p.summary.portfolio_health.status}
+              />
+              <MetricCard
+                label="Industry HHI"
+                value={p.concentration.industry_hhi.toFixed(3)}
+                sub={titleCase(p.concentration.assessment)}
+              />
+              <MetricCard
+                label="Top industry"
+                value={pct(p.concentration.top_industry_share, 0)}
+                sub="of exposure"
+              />
             </div>
 
             {industry && (
-              <button onClick={() => setIndustry(undefined)}
-                className="rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground hover:bg-accent/10">
+              <button
+                onClick={() => setIndustry(undefined)}
+                className="rounded-md border border-input bg-background px-3 py-1.5 text-xs text-foreground hover:bg-accent/10"
+              >
                 Clear filter: {industry} ✕
               </button>
             )}
@@ -89,32 +105,44 @@ function PortfolioPage() {
               </SectionCard>
             </div>
 
-            <SectionCard title="Top risk clients"
-              description="Largest contributors to portfolio expected loss.">
-              <div className="overflow-x-auto"><table className="w-full">
-                <thead>
-                  <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                    <th className="text-left font-medium">Client</th>
-                    <th className="text-left font-medium">Industry</th>
-                    <th className="text-right font-medium">Rating</th>
-                    <th className="text-right font-medium">PD</th>
-                    <th className="text-right font-medium">Exposure</th>
-                    <th className="text-right font-medium">Expected loss</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {p.top_risk_clients.map((c) => (
-                    <tr key={c.client_id} className="border-t border-border">
-                      <td className="py-2 text-sm text-foreground">{c.company_name}</td>
-                      <td className="py-2 text-sm text-muted-foreground">{c.industry}</td>
-                      <td className="py-2 text-right font-mono text-sm text-muted-foreground">{c.rating}</td>
-                      <td className="py-2 text-right font-mono text-sm text-muted-foreground">{pct(c.probability_of_default, 2)}</td>
-                      <td className="py-2 text-right font-mono text-sm text-muted-foreground">{money(c.exposure)}</td>
-                      <td className="py-2 text-right font-mono text-sm text-red-500">{money(c.expected_loss)}</td>
+            <SectionCard
+              title="Top risk clients"
+              description="Largest contributors to portfolio expected loss."
+            >
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                      <th className="text-left font-medium">Client</th>
+                      <th className="text-left font-medium">Industry</th>
+                      <th className="text-right font-medium">Rating</th>
+                      <th className="text-right font-medium">PD</th>
+                      <th className="text-right font-medium">Exposure</th>
+                      <th className="text-right font-medium">Expected loss</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table></div>
+                  </thead>
+                  <tbody>
+                    {p.top_risk_clients.map((c) => (
+                      <tr key={c.client_id} className="border-t border-border">
+                        <td className="py-2 text-sm text-foreground">{c.company_name}</td>
+                        <td className="py-2 text-sm text-muted-foreground">{c.industry}</td>
+                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                          {c.rating}
+                        </td>
+                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                          {pct(c.probability_of_default, 2)}
+                        </td>
+                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                          {money(c.exposure)}
+                        </td>
+                        <td className="py-2 text-right font-mono text-sm text-red-500">
+                          {money(c.expected_loss)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </SectionCard>
           </div>
         )}

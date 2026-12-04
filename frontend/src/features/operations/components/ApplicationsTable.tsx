@@ -22,7 +22,9 @@ export function ApplicationsTable({ rows }: { rows: ApplicationRow[] }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-b border-border/60 last:border-0">
-              <td className="py-2 pr-3 font-mono text-xs text-muted-foreground">{r.reference ?? `#${r.id}`}</td>
+              <td className="py-2 pr-3 font-mono text-xs text-muted-foreground">
+                {r.reference ?? `#${r.id}`}
+              </td>
               <td className="py-2 pr-3 text-foreground">{r.company_name}</td>
               <td className="py-2 pr-3 text-muted-foreground">{r.industry ?? "-"}</td>
               <td className="py-2 pr-3 font-mono">{fmtCurrency(r.requested_amount)}</td>

@@ -26,7 +26,8 @@ export const createCommittee = (body: Json) => apiPost<Json>("/api/os/committee/
 export const listMeetings = () => apiGet<{ meetings: Json[] }>("/api/os/committee/meetings");
 export const createMeeting = (body: Json) => apiPost<Json>("/api/os/committee/meetings", body);
 export const getMeeting = (id: number) => apiGet<Json>(`/api/os/committee/meetings/${id}`);
-export const openMeeting = (id: number) => apiPost<Json>(`/api/os/committee/meetings/${id}/open`, {});
+export const openMeeting = (id: number) =>
+  apiPost<Json>(`/api/os/committee/meetings/${id}/open`, {});
 export const addAgendaItem = (body: Json) => apiPost<Json>("/api/os/committee/agenda", body);
 export const castVote = (itemId: number, body: Json) =>
   apiPost<Json>(`/api/os/committee/agenda/${itemId}/vote`, body);
@@ -92,13 +93,11 @@ export const evaluateFairness = (body: Json) => apiPost<Json>("/api/os/fairness/
 export const fairnessHistory = () => apiGet<Json>("/api/os/fairness/history");
 
 // -- M1 Graph Analytics -----------------------------------------------------
-export const getUbo = (ref: string) =>
-  apiGet<Json>(`/api/os/graph/ubo/${encodeURIComponent(ref)}`);
+export const getUbo = (ref: string) => apiGet<Json>(`/api/os/graph/ubo/${encodeURIComponent(ref)}`);
 export const getConnectedLending = (ref: string) =>
   apiGet<Json>(`/api/os/graph/connected-lending/${encodeURIComponent(ref)}`);
 export const getCrossHoldings = () => apiGet<Json>("/api/os/graph/cross-holdings");
 
 // -- M10 Executive Center ---------------------------------------------------
 export const execPersonas = () => apiGet<{ personas: string[] }>("/api/os/exec/personas");
-export const execDashboard = (persona: string) =>
-  apiGet<Json>(`/api/os/exec/dashboard/${persona}`);
+export const execDashboard = (persona: string) => apiGet<Json>(`/api/os/exec/dashboard/${persona}`);

@@ -1,18 +1,28 @@
 import { apiGet, apiPost, apiPatch } from "@/lib/http";
 
 import type {
-  Alert, CopilotAnswer, EWSResult, Json, Network, Recommendation, Signal,
+  Alert,
+  CopilotAnswer,
+  EWSResult,
+  Json,
+  Network,
+  Recommendation,
+  Signal,
 } from "./types";
 
 // -- M1 Knowledge Graph -----------------------------------------------------
 export const getGraphStats = () => apiGet<Json>("/api/ai/graph/stats");
 export const getNetwork = (rootId?: number, maxDepth = 2) =>
-  apiGet<Network>(`/api/ai/graph/network?max_depth=${maxDepth}${rootId ? `&root_id=${rootId}` : ""}`);
+  apiGet<Network>(
+    `/api/ai/graph/network?max_depth=${maxDepth}${rootId ? `&root_id=${rootId}` : ""}`,
+  );
 export const listEntities = (entityType?: string) =>
   apiGet<Array<Record<string, unknown>>>(
-    `/api/ai/graph/entities${entityType ? `?entity_type=${entityType}` : ""}`);
+    `/api/ai/graph/entities${entityType ? `?entity_type=${entityType}` : ""}`,
+  );
 export const createEntity = (body: Json) => apiPost<Json>("/api/ai/graph/entities", body);
-export const createRelationship = (body: Json) => apiPost<Json>("/api/ai/graph/relationships", body);
+export const createRelationship = (body: Json) =>
+  apiPost<Json>("/api/ai/graph/relationships", body);
 export const ingestNetwork = (body: Json) => apiPost<Json>("/api/ai/graph/ingest", body);
 export const seedGraph = (body: Json) => apiPost<Json>("/api/ai/graph/seed", body);
 export const propagateRisk = () => apiPost<Json>("/api/ai/graph/propagate-risk", {});
@@ -22,8 +32,11 @@ export const connectedExposure = (id: number) =>
 // -- M2 Monitoring ----------------------------------------------------------
 export const runMonitoring = (body: Json) => apiPost<Json>("/api/ai/monitoring/run", body);
 export const getSignals = (companyRef?: string) =>
-  apiGet<{ signals: Signal[] }>(`/api/ai/monitoring/signals${companyRef ? `?company_ref=${encodeURIComponent(companyRef)}` : ""}`);
-export const getMonitoringSources = () => apiGet<{ sources: string[] }>("/api/ai/monitoring/sources");
+  apiGet<{ signals: Signal[] }>(
+    `/api/ai/monitoring/signals${companyRef ? `?company_ref=${encodeURIComponent(companyRef)}` : ""}`,
+  );
+export const getMonitoringSources = () =>
+  apiGet<{ sources: string[] }>("/api/ai/monitoring/sources");
 
 // -- M3 EWS -----------------------------------------------------------------
 export const evaluateEws = (body: Json) => apiPost<EWSResult>("/api/ai/ews/evaluate", body);
@@ -43,7 +56,9 @@ export const getProviderStatus = () => apiGet<Json>("/api/ai/copilot/provider");
 
 // -- M5 Simulation ----------------------------------------------------------
 export const getScenarios = () =>
-  apiGet<{ scenarios: Array<{ key: string; label: string; unit: string }> }>("/api/ai/simulation/scenarios");
+  apiGet<{ scenarios: Array<{ key: string; label: string; unit: string }> }>(
+    "/api/ai/simulation/scenarios",
+  );
 export const runSimulation = (body: Json) => apiPost<Json>("/api/ai/simulation/run", body);
 
 // -- M6 Stress --------------------------------------------------------------
@@ -73,10 +88,14 @@ export const getNlHistory = () => apiGet<Json>("/api/ai/nlq/history");
 
 // -- M11 Recommendations ----------------------------------------------------
 export const generateRecommendations = (body: Json) =>
-  apiPost<{ recommendations: Recommendation[]; summary: string }>("/api/ai/recommendations/generate", body);
+  apiPost<{ recommendations: Recommendation[]; summary: string }>(
+    "/api/ai/recommendations/generate",
+    body,
+  );
 export const listRecommendations = (companyRef?: string) =>
   apiGet<{ recommendations: Recommendation[] }>(
-    `/api/ai/recommendations${companyRef ? `?company_ref=${encodeURIComponent(companyRef)}` : ""}`);
+    `/api/ai/recommendations${companyRef ? `?company_ref=${encodeURIComponent(companyRef)}` : ""}`,
+  );
 
 // -- M12 Workflow -----------------------------------------------------------
 export const planWorkflow = (body: Json) => apiPost<Json>("/api/ai/workflow/plan", body);
@@ -84,7 +103,8 @@ export const runWorkflow = (body: Json) => apiPost<Json>("/api/ai/workflow/run",
 
 // -- M13 Governance ---------------------------------------------------------
 export const getGovernanceDashboard = () => apiGet<Json>("/api/ai/governance/dashboard");
-export const validateModel = (id: number) => apiPost<Json>(`/api/ai/governance/models/${id}/validate`, {});
+export const validateModel = (id: number) =>
+  apiPost<Json>(`/api/ai/governance/models/${id}/validate`, {});
 export const getLineage = (key: string) => apiGet<Json>(`/api/ai/governance/models/${key}/lineage`);
 export const getChampionChallenger = (key: string) =>
   apiGet<Json>(`/api/ai/governance/models/${key}/champion-challenger`);

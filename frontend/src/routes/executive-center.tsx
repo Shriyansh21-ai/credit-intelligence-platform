@@ -2,14 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, useExecDashboard, titleCase,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  useExecDashboard,
+  titleCase,
 } from "@/features/banking-os";
 
 export const Route = createFileRoute("/executive-center")({ component: ExecutiveCenterPage });
 
 const PERSONAS = [
-  "ceo", "chief_risk_officer", "chief_credit_officer", "chief_compliance_officer",
-  "portfolio", "regulatory", "treasury",
+  "ceo",
+  "chief_risk_officer",
+  "chief_credit_officer",
+  "chief_compliance_officer",
+  "portfolio",
+  "regulatory",
+  "treasury",
 ];
 
 function ExecutiveCenterPage() {
@@ -34,7 +44,9 @@ function ExecutiveCenterPage() {
               key={p}
               onClick={() => setPersona(p)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium ${
-                persona === p ? "bg-primary text-primary-foreground" : "border border-border bg-card"
+                persona === p
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-border bg-card"
               }`}
             >
               {titleCase(p.replace(/_/g, " "))}
@@ -62,7 +74,9 @@ function ExecutiveCenterPage() {
                     <div key={k} className="flex justify-between border-b border-border/50 py-1">
                       <span className="text-foreground">{titleCase(k)}</span>
                       <span className="font-mono text-muted-foreground">
-                        {typeof v === "object" ? `₹${(v.exposure ?? 0).toLocaleString()} · ${v.count}` : String(v)}
+                        {typeof v === "object"
+                          ? `₹${(v.exposure ?? 0).toLocaleString()} · ${v.count}`
+                          : String(v)}
                       </span>
                     </div>
                   ))}

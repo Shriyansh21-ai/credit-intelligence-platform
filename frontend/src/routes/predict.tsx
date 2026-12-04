@@ -2,10 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Sidebar } from "@/components/dashboard/Sidebar";
 import { Topbar } from "@/components/dashboard/Topbar";
-import { generateAnalystReport, runPrediction, type PredictionRequest, type PredictionResponse } from "@/lib/api";
+import {
+  generateAnalystReport,
+  runPrediction,
+  type PredictionRequest,
+  type PredictionResponse,
+} from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute('/predict')({
+export const Route = createFileRoute("/predict")({
   component: PredictPage,
 });
 
@@ -15,7 +20,9 @@ function PredictPage() {
   const [reportLoading, setReportLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PredictionResponse | null>(null);
-  const [report, setReport] = useState<Awaited<ReturnType<typeof generateAnalystReport>> | null>(null);
+  const [report, setReport] = useState<Awaited<ReturnType<typeof generateAnalystReport>> | null>(
+    null,
+  );
 
   const [formData, setFormData] = useState<PredictionRequest>({
     age: 25,
@@ -92,7 +99,9 @@ function PredictPage() {
                     min="1000"
                     max="100000"
                     value={formData.credit_amount}
-                    onChange={(e) => setFormData({ ...formData, credit_amount: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, credit_amount: Number(e.target.value) })
+                    }
                     className="w-full mt-1.5 rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
                   />
                 </div>
@@ -156,24 +165,29 @@ function PredictPage() {
 
           {result && (
             <div className="rounded-xl border border-border bg-card shadow-card p-6 space-y-4">
-              <h3 className="text-lg font-semibold tracking-tight text-foreground">Prediction Result</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                Prediction Result
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <div className="text-xs font-medium text-muted-foreground mb-1">Credit Score</div>
-                  <div className="text-2xl font-bold text-foreground">{Math.round(result.credit_score)}</div>
+                  <div className="text-2xl font-bold text-foreground">
+                    {Math.round(result.credit_score)}
+                  </div>
                 </div>
 
                 <div>
                   <div className="text-xs font-medium text-muted-foreground mb-1">Risk Level</div>
-                  <div className={cn(
-                    "inline-flex rounded-md border px-3 py-1 text-sm font-medium",
-                    {
+                  <div
+                    className={cn("inline-flex rounded-md border px-3 py-1 text-sm font-medium", {
                       "bg-success/10 text-success border-success/20": result.risk_level === "Low",
-                      "bg-warning/10 text-warning border-warning/20": result.risk_level === "Medium",
-                      "bg-destructive/10 text-destructive border-destructive/20": result.risk_level === "High",
-                    }
-                  )}>
+                      "bg-warning/10 text-warning border-warning/20":
+                        result.risk_level === "Medium",
+                      "bg-destructive/10 text-destructive border-destructive/20":
+                        result.risk_level === "High",
+                    })}
+                  >
                     {result.risk_level}
                   </div>
                 </div>
@@ -187,7 +201,9 @@ function PredictPage() {
 
                 <div>
                   <div className="text-xs font-medium text-muted-foreground mb-1">Probability</div>
-                  <div className="text-2xl font-bold text-foreground">{(result.probability * 100).toFixed(1)}%</div>
+                  <div className="text-2xl font-bold text-foreground">
+                    {(result.probability * 100).toFixed(1)}%
+                  </div>
                 </div>
               </div>
 
@@ -203,36 +219,55 @@ function PredictPage() {
               {report && (
                 <div className="rounded-lg border border-border bg-secondary/20 p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-foreground">AI Credit Analyst Report</h4>
-                    <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">{report.status}</span>
+                    <h4 className="text-sm font-semibold text-foreground">
+                      AI Credit Analyst Report
+                    </h4>
+                    <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                      {report.status}
+                    </span>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-md bg-background/70 p-3">
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Summary</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                        Summary
+                      </p>
                       <p className="mt-2 text-sm text-foreground">Score: {report.summary.score}</p>
                       <p className="text-sm text-foreground">Risk: {report.summary.risk_level}</p>
                     </div>
                     <div className="rounded-md bg-background/70 p-3">
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Decision</p>
-                      <p className="mt-2 text-sm text-foreground">{report.recommendations.decision}</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                        Decision
+                      </p>
+                      <p className="mt-2 text-sm text-foreground">
+                        {report.recommendations.decision}
+                      </p>
                       <p className="text-sm text-foreground">{report.recommendations.monitoring}</p>
                     </div>
                   </div>
 
                   {report.top_factors && report.top_factors.length > 0 && (
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Key factors</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                        Key factors
+                      </p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {report.top_factors.map((factor) => (
-                          <span key={factor} className="rounded-full border border-border bg-background px-2.5 py-1 text-xs text-foreground">{factor}</span>
+                          <span
+                            key={factor}
+                            className="rounded-full border border-border bg-background px-2.5 py-1 text-xs text-foreground"
+                          >
+                            {factor}
+                          </span>
                         ))}
                       </div>
                     </div>
                   )}
 
                   <div>
-                    <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Analyst note</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                      Analyst note
+                    </p>
                     <p className="mt-2 text-sm leading-7 text-foreground">{report.ai_analysis}</p>
                   </div>
                 </div>

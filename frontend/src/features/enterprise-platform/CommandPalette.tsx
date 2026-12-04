@@ -26,8 +26,15 @@ interface Row {
 
 export function CommandPalette() {
   const navigate = useNavigate();
-  const { paletteOpen, setPaletteOpen, closePalette, favoriteItems, recentItems, isFavorite, toggleFavorite } =
-    useNavigation();
+  const {
+    paletteOpen,
+    setPaletteOpen,
+    closePalette,
+    favoriteItems,
+    recentItems,
+    isFavorite,
+    toggleFavorite,
+  } = useNavigation();
 
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);

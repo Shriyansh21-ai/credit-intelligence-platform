@@ -46,7 +46,9 @@ function Sparkline({ points, positive }: { points: number[]; positive: boolean }
   const range = max - min || 1;
   const step = w / (points.length - 1);
   const coords = points.map((p, i) => [i * step, h - ((p - min) / range) * h]);
-  const line = coords.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const line = coords
+    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`)
+    .join(" ");
   const area = `${line} L${w},${h} L0,${h} Z`;
   const stroke = positive ? "var(--color-success)" : "var(--color-destructive)";
   const gid = `spark-${positive ? "up" : "dn"}`;
@@ -67,13 +69,29 @@ function Sparkline({ points, positive }: { points: number[]; positive: boolean }
         </linearGradient>
       </defs>
       <path d={area} fill={`url(#${gid})`} />
-      <path d={line} fill="none" stroke={stroke} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={line}
+        fill="none"
+        stroke={stroke}
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <circle cx={lx} cy={ly} r={2} fill={stroke} />
     </svg>
   );
 }
 
-export function KpiCard({ label, value, delta, trend, icon, index = 0, spark, compareLabel }: KpiCardProps) {
+export function KpiCard({
+  label,
+  value,
+  delta,
+  trend,
+  icon,
+  index = 0,
+  spark,
+  compareLabel,
+}: KpiCardProps) {
   const Icon = ICONS[icon] ?? Activity;
   const positive = (trend === "up" && delta >= 0) || (trend === "down" && delta <= 0);
   return (
@@ -107,7 +125,10 @@ export function KpiCard({ label, value, delta, trend, icon, index = 0, spark, co
       </div>
 
       <div className="mt-3">
-        <div className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground" title={label}>
+        <div
+          className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground"
+          title={label}
+        >
           {label}
         </div>
         <div className="mt-0.5 text-2xl font-semibold tracking-tight text-foreground tabular-nums">

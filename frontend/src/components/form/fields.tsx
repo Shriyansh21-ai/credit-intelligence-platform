@@ -24,7 +24,10 @@ interface FieldShellProps {
 export function FieldShell({ label, htmlFor, required, error, hint, children }: FieldShellProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+      <label
+        htmlFor={htmlFor}
+        className="flex items-center gap-1 text-xs font-medium text-muted-foreground"
+      >
         {label}
         {required && <span className="text-destructive">*</span>}
       </label>
@@ -47,9 +50,22 @@ interface TextInputProps {
   placeholder?: string;
 }
 
-export function TextInput({ label, registration, required, error, hint, placeholder }: TextInputProps) {
+export function TextInput({
+  label,
+  registration,
+  required,
+  error,
+  hint,
+  placeholder,
+}: TextInputProps) {
   return (
-    <FieldShell label={label} htmlFor={registration.name} required={required} error={error} hint={hint}>
+    <FieldShell
+      label={label}
+      htmlFor={registration.name}
+      required={required}
+      error={error}
+      hint={hint}
+    >
       <input
         id={registration.name}
         type="text"
@@ -82,7 +98,13 @@ export function NumberInput({
   prefix,
 }: NumberInputProps) {
   return (
-    <FieldShell label={label} htmlFor={registration.name} required={required} error={error} hint={hint}>
+    <FieldShell
+      label={label}
+      htmlFor={registration.name}
+      required={required}
+      error={error}
+      hint={hint}
+    >
       <div className="relative">
         {prefix && (
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground">
@@ -115,10 +137,28 @@ interface SelectInputProps {
   hint?: string;
 }
 
-export function SelectInput({ label, registration, options, required, error, hint }: SelectInputProps) {
+export function SelectInput({
+  label,
+  registration,
+  options,
+  required,
+  error,
+  hint,
+}: SelectInputProps) {
   return (
-    <FieldShell label={label} htmlFor={registration.name} required={required} error={error} hint={hint}>
-      <select id={registration.name} aria-invalid={!!error} className={controlClass} {...registration}>
+    <FieldShell
+      label={label}
+      htmlFor={registration.name}
+      required={required}
+      error={error}
+      hint={hint}
+    >
+      <select
+        id={registration.name}
+        aria-invalid={!!error}
+        className={controlClass}
+        {...registration}
+      >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

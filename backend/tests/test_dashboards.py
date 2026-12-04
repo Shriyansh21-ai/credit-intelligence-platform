@@ -8,7 +8,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from backend.app.core.dependencies import get_current_user
+from backend.app.core.dependencies import get_current_tenant_id, get_current_user
 from backend.app.db.database import Base, get_db
 from backend.app.models import audit as audit_model  # noqa: F401
 from backend.app.models import approval as approval_model  # noqa: F401
@@ -23,7 +23,7 @@ from backend.app.models import enterprise_assessment  # noqa: F401
 from backend.app.models.application import Application  # noqa: F401
 from backend.app.models.user import User
 from backend.app.routes import dashboards as dashboard_routes
-from backend.app.services import config as config_service, lifecycle
+from backend.app.services import config as config_service, lifecycle, dashboards
 from backend.app.services.rbac import sync_rbac
 from backend.app.services.rbac.seeding import assign_role
 from backend.tests.tenant_test_utils import ensure_test_membership
@@ -70,6 +70,9 @@ class DashboardApiTest(unittest.TestCase):
     def _client(self, uid):
         app = FastAPI()
         app.include_router(dashboard_routes.router)
+        db = self.Session()
+        tenant_id = ensure_test_membership(db, uid, f"user-{uid}@x.com", tenant_id=1)
+        db.close()
 
         def override_db():
             db = self.Session()
@@ -87,6 +90,7 @@ class DashboardApiTest(unittest.TestCase):
 
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
+        app.dependency_overrides[get_current_tenant_id] = lambda: tenant_id
         return TestClient(app)
 
     def test_operations_dashboard(self):
@@ -95,6 +99,28 @@ class DashboardApiTest(unittest.TestCase):
         body = client.get("/api/dashboards/operations").json()
         self.assertEqual(body["totals"]["applications"], 3)
         self.assertTrue(len(body["status_breakdown"]) >= 1)
+
+    def test_operations_dashboard_excludes_other_tenant_applications(self):
+        db = self.Session()
+        tenant_a = ensure_test_membership(db, 1, "a@x.com")
+        foreign_actor = _Actor(uid=9001, email="foreign@x.com")
+        tenant_b = ensure_test_membership(db, foreign_actor.id, foreign_actor.email)
+        lifecycle.create_application(
+            db,
+            actor=foreign_actor,
+            tenant_id=tenant_b,
+            company_name="Foreign Company",
+            requested_amount=999999.0,
+        )
+        db.close()
+
+        db = self.Session()
+        body = dashboards.operations_dashboard(db=db, tenant_id=tenant_a)
+        db.close()
+        self.assertEqual(body["totals"]["applications"], 3)
+        self.assertEqual(body["totals"]["total_exposure"], 0)
+        names = [row["company_name"] for row in body["recent_applications"]]
+        self.assertNotIn("Foreign Company", names)
 
     def test_admin_requires_users_manage(self):
         uid = self._user("analyst@x.com", "credit_analyst")

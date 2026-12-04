@@ -7,20 +7,28 @@ const KEY = "ml-platform";
 export const useAlgorithms = () =>
   useQuery({ queryKey: [KEY, "algorithms"], queryFn: api.getAlgorithms });
 
-export const useModels = () =>
-  useQuery({ queryKey: [KEY, "models"], queryFn: api.getModels });
+export const useModels = () => useQuery({ queryKey: [KEY, "models"], queryFn: api.getModels });
 
 export const useModel = (id: number | null) =>
-  useQuery({ queryKey: [KEY, "model", id], queryFn: () => api.getModel(id as number), enabled: id != null });
+  useQuery({
+    queryKey: [KEY, "model", id],
+    queryFn: () => api.getModel(id as number),
+    enabled: id != null,
+  });
 
 export const useServingHistory = (limit = 50) =>
-  useQuery({ queryKey: [KEY, "serving-history", limit], queryFn: () => api.getServingHistory(limit) });
+  useQuery({
+    queryKey: [KEY, "serving-history", limit],
+    queryFn: () => api.getServingHistory(limit),
+  });
 
 export const useMonitoringSummary = (modelId?: number) =>
-  useQuery({ queryKey: [KEY, "monitoring", modelId ?? "all"], queryFn: () => api.getMonitoringSummary(modelId) });
+  useQuery({
+    queryKey: [KEY, "monitoring", modelId ?? "all"],
+    queryFn: () => api.getMonitoringSummary(modelId),
+  });
 
-export const useUsage = () =>
-  useQuery({ queryKey: [KEY, "usage"], queryFn: api.getUsage });
+export const useUsage = () => useQuery({ queryKey: [KEY, "usage"], queryFn: api.getUsage });
 
 export const useDriftHistory = (limit = 50) =>
   useQuery({ queryKey: [KEY, "drift", limit], queryFn: () => api.getDriftHistory(limit) });

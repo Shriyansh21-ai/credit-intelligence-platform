@@ -34,19 +34,35 @@ function MLRegistryPage() {
       title="Model Registry"
       description="Every trained model version, its metrics, governance state and deployment lifecycle. Promote, approve or roll back production models."
     >
-      <StateWrap loading={isLoading} error={(error as Error)?.message ?? null} empty={!isLoading && !models.length}
-        emptyMessage="No models registered yet. Train one from the Training Dashboard.">
+      <StateWrap
+        loading={isLoading}
+        error={(error as Error)?.message ?? null}
+        empty={!isLoading && !models.length}
+        emptyMessage="No models registered yet. Train one from the Training Dashboard."
+      >
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <MetricCard label="Registered Models" value={models.length} />
-            <MetricCard label="In Production" value={production.length}
-              tone={production.length ? "text-emerald-500" : undefined} />
-            <MetricCard label="Awaiting Approval" value={pending.length}
-              tone={pending.length ? "text-amber-500" : undefined} />
-            <MetricCard label="Model Families" value={new Set(models.map((m) => m.model_key)).size} />
+            <MetricCard
+              label="In Production"
+              value={production.length}
+              tone={production.length ? "text-emerald-500" : undefined}
+            />
+            <MetricCard
+              label="Awaiting Approval"
+              value={pending.length}
+              tone={pending.length ? "text-amber-500" : undefined}
+            />
+            <MetricCard
+              label="Model Families"
+              value={new Set(models.map((m) => m.model_key)).size}
+            />
           </div>
 
-          <SectionCard title="Registered models" description="Newest versions first, grouped by model family.">
+          <SectionCard
+            title="Registered models"
+            description="Newest versions first, grouped by model family."
+          >
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] text-sm">
                 <thead>
@@ -66,7 +82,12 @@ function MLRegistryPage() {
                     <ModelRow
                       key={m.id}
                       model={m}
-                      busy={submit.isPending || approve.isPending || promote.isPending || rollback.isPending}
+                      busy={
+                        submit.isPending ||
+                        approve.isPending ||
+                        promote.isPending ||
+                        rollback.isPending
+                      }
                       onSubmit={() => submit.mutate(m.id)}
                       onApprove={() => approve.mutate(m.id)}
                       onPromote={() => promote.mutate(m.id)}
@@ -106,12 +127,20 @@ function ModelRow({
       <td className="py-2 pr-3">{pct(metrics.roc_auc as number, 1)}</td>
       <td className="py-2 pr-3">{num(metrics.ks_statistic as number, 3)}</td>
       <td className="py-2 pr-3">{num(metrics.gini as number, 3)}</td>
-      <td className="py-2 pr-3"><StatusBadge status={model.approval_status} /></td>
-      <td className="py-2 pr-3"><StatusBadge status={model.production_status} /></td>
+      <td className="py-2 pr-3">
+        <StatusBadge status={model.approval_status} />
+      </td>
+      <td className="py-2 pr-3">
+        <StatusBadge status={model.production_status} />
+      </td>
       <td className="py-2 pr-3">
         <div className="flex flex-wrap gap-1.5">
-          {model.approval_status === "draft" && <ActionBtn label="Submit" onClick={onSubmit} disabled={busy} />}
-          {model.approval_status === "pending" && <ActionBtn label="Approve" onClick={onApprove} disabled={busy} />}
+          {model.approval_status === "draft" && (
+            <ActionBtn label="Submit" onClick={onSubmit} disabled={busy} />
+          )}
+          {model.approval_status === "pending" && (
+            <ActionBtn label="Approve" onClick={onApprove} disabled={busy} />
+          )}
           {model.approval_status === "approved" && model.production_status !== "production" && (
             <ActionBtn label="Promote" onClick={onPromote} disabled={busy} tone="primary" />
           )}

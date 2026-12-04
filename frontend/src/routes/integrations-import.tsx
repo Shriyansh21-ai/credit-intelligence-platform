@@ -12,11 +12,48 @@ import {
 export const Route = createFileRoute("/integrations-import")({ component: ImportPage });
 
 const CONNECTORS: Record<string, { param: string; operations: string[] }> = {
-  gst: { param: "gstin", operations: ["get_profile", "get_returns", "get_filing_delays", "get_tax_trends", "get_filing_status"] },
-  mca: { param: "cin", operations: ["get_company_master", "get_directors", "get_charges", "get_financial_statements", "get_director_network"] },
-  bureau: { param: "pan", operations: ["get_business_score", "get_full_report", "get_dpd_history", "get_outstanding"] },
-  erp: { param: "entity_ref", operations: ["get_financial_statements", "get_receivables", "get_payables", "get_trial_balance"] },
-  payments: { param: "entity_ref", operations: ["get_transaction_health", "get_payment_behaviour", "get_settlement_delays", "get_counterparty_risk"] },
+  gst: {
+    param: "gstin",
+    operations: [
+      "get_profile",
+      "get_returns",
+      "get_filing_delays",
+      "get_tax_trends",
+      "get_filing_status",
+    ],
+  },
+  mca: {
+    param: "cin",
+    operations: [
+      "get_company_master",
+      "get_directors",
+      "get_charges",
+      "get_financial_statements",
+      "get_director_network",
+    ],
+  },
+  bureau: {
+    param: "pan",
+    operations: ["get_business_score", "get_full_report", "get_dpd_history", "get_outstanding"],
+  },
+  erp: {
+    param: "entity_ref",
+    operations: [
+      "get_financial_statements",
+      "get_receivables",
+      "get_payables",
+      "get_trial_balance",
+    ],
+  },
+  payments: {
+    param: "entity_ref",
+    operations: [
+      "get_transaction_health",
+      "get_payment_behaviour",
+      "get_settlement_delays",
+      "get_counterparty_risk",
+    ],
+  },
 };
 
 const SAMPLE: Record<string, string> = {
@@ -56,12 +93,16 @@ function ImportPage() {
                 className="w-full rounded-md border border-border bg-background px-3 py-2"
               >
                 {Object.keys(CONNECTORS).map((c) => (
-                  <option key={c} value={c}>{titleCase(c)}</option>
+                  <option key={c} value={c}>
+                    {titleCase(c)}
+                  </option>
                 ))}
               </select>
             </label>
             <label className="text-sm md:col-span-2">
-              <span className="mb-1 block text-muted-foreground">Entity reference ({cfg.param})</span>
+              <span className="mb-1 block text-muted-foreground">
+                Entity reference ({cfg.param})
+              </span>
               <input
                 value={entityRef}
                 onChange={(e) => setEntityRef(e.target.value)}
@@ -76,7 +117,9 @@ function ImportPage() {
                 className="w-full rounded-md border border-border bg-background px-3 py-2"
               >
                 {cfg.operations.map((o) => (
-                  <option key={o} value={o}>{titleCase(o)}</option>
+                  <option key={o} value={o}>
+                    {titleCase(o)}
+                  </option>
                 ))}
               </select>
             </label>

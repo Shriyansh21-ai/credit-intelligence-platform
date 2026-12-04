@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, titleCase,
-  useEvaluateFairness, useFairnessHistory,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  titleCase,
+  useEvaluateFairness,
+  useFairnessHistory,
 } from "@/features/banking-os";
 
 export const Route = createFileRoute("/fairness-governance")({ component: FairnessGovernancePage });
@@ -31,7 +36,13 @@ function FairnessGovernancePage() {
           <div className="flex items-center gap-3">
             <MetricCard label="Fairness runs" value={String(runs.length)} />
             <button
-              onClick={() => evaluate.mutate({ model_key: "pd_model", records: DEMO_RECORDS, protected_attribute: "group" })}
+              onClick={() =>
+                evaluate.mutate({
+                  model_key: "pd_model",
+                  records: DEMO_RECORDS,
+                  protected_attribute: "group",
+                })
+              }
               className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
               {evaluate.isPending ? "Evaluating…" : "Evaluate demo cohort"}
@@ -41,16 +52,34 @@ function FairnessGovernancePage() {
           {res && (
             <SectionCard title="Fairness result" description={res.summary}>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <MetricCard label="Disparate impact" value={String(res.metrics?.disparate_impact_ratio ?? "—")} tone={res.passed ? "text-emerald-500" : "text-red-500"} />
-                <MetricCard label="Parity diff" value={String(res.metrics?.demographic_parity_diff ?? "—")} />
-                <MetricCard label="Verdict" value={res.passed ? "Pass" : "Fail"} tone={res.passed ? "text-emerald-500" : "text-red-500"} />
+                <MetricCard
+                  label="Disparate impact"
+                  value={String(res.metrics?.disparate_impact_ratio ?? "—")}
+                  tone={res.passed ? "text-emerald-500" : "text-red-500"}
+                />
+                <MetricCard
+                  label="Parity diff"
+                  value={String(res.metrics?.demographic_parity_diff ?? "—")}
+                />
+                <MetricCard
+                  label="Verdict"
+                  value={res.passed ? "Pass" : "Fail"}
+                  tone={res.passed ? "text-emerald-500" : "text-red-500"}
+                />
                 <MetricCard label="Groups" value={String((res.groups ?? []).length)} />
               </div>
               <div className="mt-4 space-y-1 text-sm">
                 {(res.groups ?? []).map((g: any) => (
-                  <div key={g.group} className="flex justify-between border-b border-border/50 py-1">
-                    <span className="text-foreground">Group {g.group} <span className="text-xs text-muted-foreground">n={g.n}</span></span>
-                    <span className="font-mono text-muted-foreground">approval {Math.round(g.approval_rate * 100)}%</span>
+                  <div
+                    key={g.group}
+                    className="flex justify-between border-b border-border/50 py-1"
+                  >
+                    <span className="text-foreground">
+                      Group {g.group} <span className="text-xs text-muted-foreground">n={g.n}</span>
+                    </span>
+                    <span className="font-mono text-muted-foreground">
+                      approval {Math.round(g.approval_rate * 100)}%
+                    </span>
                   </div>
                 ))}
               </div>
@@ -59,11 +88,21 @@ function FairnessGovernancePage() {
 
           <SectionCard title="History">
             <div className="space-y-2 text-sm">
-              {runs.length === 0 && <p className="text-muted-foreground">No fairness/drift runs yet.</p>}
+              {runs.length === 0 && (
+                <p className="text-muted-foreground">No fairness/drift runs yet.</p>
+              )}
               {runs.map((r: any) => (
-                <div key={r.id} className="flex justify-between rounded-md border border-border/60 p-2">
-                  <span className="text-foreground">{r.model_key} <span className="text-xs text-muted-foreground">{titleCase(r.kind)}</span></span>
-                  <span className={`text-xs ${r.passed ? "text-emerald-500" : "text-red-500"}`}>{r.passed ? "Pass" : "Fail"}</span>
+                <div
+                  key={r.id}
+                  className="flex justify-between rounded-md border border-border/60 p-2"
+                >
+                  <span className="text-foreground">
+                    {r.model_key}{" "}
+                    <span className="text-xs text-muted-foreground">{titleCase(r.kind)}</span>
+                  </span>
+                  <span className={`text-xs ${r.passed ? "text-emerald-500" : "text-red-500"}`}>
+                    {r.passed ? "Pass" : "Fail"}
+                  </span>
                 </div>
               ))}
             </div>

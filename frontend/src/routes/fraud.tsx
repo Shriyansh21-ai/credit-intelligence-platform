@@ -5,7 +5,7 @@ import { Topbar } from "@/components/dashboard/Topbar";
 import { runFraudCheck, type FraudCheckRequest, type FraudCheckResponse } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute('/fraud')({
+export const Route = createFileRoute("/fraud")({
   component: FraudDetectionPage,
 });
 
@@ -64,25 +64,33 @@ function FraudDetectionPage() {
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-foreground">Transaction Frequency</label>
+                  <label className="text-sm font-medium text-foreground">
+                    Transaction Frequency
+                  </label>
                   <input
                     type="number"
                     min="1"
                     max="100"
                     value={formData.frequency}
-                    onChange={(e) => setFormData({ ...formData, frequency: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, frequency: Number(e.target.value) })
+                    }
                     className="w-full mt-1.5 rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-foreground">Account Age (months)</label>
+                  <label className="text-sm font-medium text-foreground">
+                    Account Age (months)
+                  </label>
                   <input
                     type="number"
                     min="0"
                     max="240"
                     value={formData.account_age}
-                    onChange={(e) => setFormData({ ...formData, account_age: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, account_age: Number(e.target.value) })
+                    }
                     className="w-full mt-1.5 rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
                   />
                 </div>
@@ -106,40 +114,57 @@ function FraudDetectionPage() {
 
           {result && (
             <div className="rounded-xl border border-border bg-card shadow-card p-6 space-y-4">
-              <h3 className="text-lg font-semibold tracking-tight text-foreground">Detection Result</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                Detection Result
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <div className="text-xs font-medium text-muted-foreground mb-1">Fraud Detected</div>
-                  <div className={cn(
-                    "text-lg font-semibold",
-                    result.fraud_detected ? "text-destructive" : "text-success"
-                  )}>
+                  <div className="text-xs font-medium text-muted-foreground mb-1">
+                    Fraud Detected
+                  </div>
+                  <div
+                    className={cn(
+                      "text-lg font-semibold",
+                      result.fraud_detected ? "text-destructive" : "text-success",
+                    )}
+                  >
                     {result.fraud_detected ? "⚠️ Yes" : "✓ No"}
                   </div>
                 </div>
 
                 <div>
                   <div className="text-xs font-medium text-muted-foreground mb-1">Fraud Score</div>
-                  <div className="text-2xl font-bold text-foreground">{(result.fraud_score * 100).toFixed(1)}%</div>
+                  <div className="text-2xl font-bold text-foreground">
+                    {(result.fraud_score * 100).toFixed(1)}%
+                  </div>
                 </div>
 
                 <div>
-                  <div className="text-xs font-medium text-muted-foreground mb-1">Anomaly Score</div>
-                  <div className="text-2xl font-bold text-foreground">{(result.anomaly_score * 100).toFixed(1)}%</div>
+                  <div className="text-xs font-medium text-muted-foreground mb-1">
+                    Anomaly Score
+                  </div>
+                  <div className="text-2xl font-bold text-foreground">
+                    {(result.anomaly_score * 100).toFixed(1)}%
+                  </div>
                 </div>
 
                 <div>
                   <div className="text-xs font-medium text-muted-foreground mb-1">Risk Level</div>
-                  <div className={cn(
-                    "inline-flex rounded-md border px-3 py-1 text-sm font-medium",
-                    {
+                  <div
+                    className={cn("inline-flex rounded-md border px-3 py-1 text-sm font-medium", {
                       "bg-success/10 text-success border-success/20": result.fraud_score < 0.3,
-                      "bg-warning/10 text-warning border-warning/20": result.fraud_score >= 0.3 && result.fraud_score < 0.7,
-                      "bg-destructive/10 text-destructive border-destructive/20": result.fraud_score >= 0.7,
-                    }
-                  )}>
-                    {result.fraud_score < 0.3 ? "Low" : result.fraud_score < 0.7 ? "Medium" : "High"}
+                      "bg-warning/10 text-warning border-warning/20":
+                        result.fraud_score >= 0.3 && result.fraud_score < 0.7,
+                      "bg-destructive/10 text-destructive border-destructive/20":
+                        result.fraud_score >= 0.7,
+                    })}
+                  >
+                    {result.fraud_score < 0.3
+                      ? "Low"
+                      : result.fraud_score < 0.7
+                        ? "Medium"
+                        : "High"}
                   </div>
                 </div>
               </div>

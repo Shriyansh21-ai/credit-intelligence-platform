@@ -39,13 +39,49 @@ const treasuryKpis = () => ({
 });
 
 const fundingSources = () => [
-  { id: 1, name: "Retail Savings & Term Deposits", source_type: "deposit", amount: cr(4200), rate: 0.052 },
-  { id: 2, name: "Bulk / Wholesale Deposits", source_type: "deposit", amount: cr(1850), rate: 0.071 },
-  { id: 3, name: "Certificates of Deposit", source_type: "money_market", amount: cr(920), rate: 0.068 },
-  { id: 4, name: "Interbank Call & Notice Money", source_type: "interbank", amount: cr(540), rate: 0.061 },
+  {
+    id: 1,
+    name: "Retail Savings & Term Deposits",
+    source_type: "deposit",
+    amount: cr(4200),
+    rate: 0.052,
+  },
+  {
+    id: 2,
+    name: "Bulk / Wholesale Deposits",
+    source_type: "deposit",
+    amount: cr(1850),
+    rate: 0.071,
+  },
+  {
+    id: 3,
+    name: "Certificates of Deposit",
+    source_type: "money_market",
+    amount: cr(920),
+    rate: 0.068,
+  },
+  {
+    id: 4,
+    name: "Interbank Call & Notice Money",
+    source_type: "interbank",
+    amount: cr(540),
+    rate: 0.061,
+  },
   { id: 5, name: "Tier-II Subordinated Bonds", source_type: "bond", amount: cr(760), rate: 0.083 },
-  { id: 6, name: "Refinance — NABARD / SIDBI", source_type: "refinance", amount: cr(430), rate: 0.058 },
-  { id: 7, name: "External Commercial Borrowing (USD)", source_type: "ecb", amount: cr(610), rate: 0.049 },
+  {
+    id: 6,
+    name: "Refinance — NABARD / SIDBI",
+    source_type: "refinance",
+    amount: cr(430),
+    rate: 0.058,
+  },
+  {
+    id: 7,
+    name: "External Commercial Borrowing (USD)",
+    source_type: "ecb",
+    amount: cr(610),
+    rate: 0.049,
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -55,10 +91,25 @@ const fundingSources = () => [
 const portfolios = () => [
   { id: 1, key: "large-corp", name: "Large Corporate Book", portfolio_type: "corporate" },
   { id: 2, key: "mid-sme", name: "Mid-Market & SME", portfolio_type: "sme" },
-  { id: 3, key: "infra-pf", name: "Infrastructure Project Finance", portfolio_type: "project_finance" },
-  { id: 4, key: "wc-facilities", name: "Working Capital Facilities", portfolio_type: "working_capital" },
+  {
+    id: 3,
+    key: "infra-pf",
+    name: "Infrastructure Project Finance",
+    portfolio_type: "project_finance",
+  },
+  {
+    id: 4,
+    key: "wc-facilities",
+    name: "Working Capital Facilities",
+    portfolio_type: "working_capital",
+  },
   { id: 5, key: "scf", name: "Supply Chain Finance", portfolio_type: "supply_chain" },
-  { id: 6, key: "new-age", name: "Emerging Corporates & New-Age Tech", portfolio_type: "commercial" },
+  {
+    id: 6,
+    key: "new-age",
+    name: "Emerging Corporates & New-Age Tech",
+    portfolio_type: "commercial",
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -108,7 +159,11 @@ const economicScenarios = () => ({
   scenarios: [
     { scenario_id: 1, name: "Baseline — RBI Consensus", scenario_type: "baseline" },
     { scenario_id: 2, name: "Adverse — Global Slowdown", scenario_type: "adverse" },
-    { scenario_id: 3, name: "Severely Adverse — Stagflation Shock", scenario_type: "severely_adverse" },
+    {
+      scenario_id: 3,
+      name: "Severely Adverse — Stagflation Shock",
+      scenario_type: "severely_adverse",
+    },
     { scenario_id: 4, name: "Optimistic — Broad-based Recovery", scenario_type: "optimistic" },
     { scenario_id: 5, name: "Custom — Rate Spike + INR Depreciation", scenario_type: "custom" },
   ],
@@ -162,8 +217,13 @@ const esgPortfolio = () => {
       { band: "Average (B)", count: 9, exposure: inr(cr(2860)) },
       { band: "Laggard (C)", count: 5, exposure: inr(cr(980)) },
     ],
-    top_performers: COMPANIES.filter((c) => c.esg >= 78).slice(0, 4).map((c) => ({ name: c.name, esg: c.esg })),
-    laggards: [...COMPANIES].sort((a, b) => a.esg - b.esg).slice(0, 4).map((c) => ({ name: c.name, esg: c.esg })),
+    top_performers: COMPANIES.filter((c) => c.esg >= 78)
+      .slice(0, 4)
+      .map((c) => ({ name: c.name, esg: c.esg })),
+    laggards: [...COMPANIES]
+      .sort((a, b) => a.esg - b.esg)
+      .slice(0, 4)
+      .map((c) => ({ name: c.name, esg: c.esg })),
     esg_trend: MONTHS_12.map((m, i) => ({ month: m, score: 62 + i + (i % 3) })),
   };
 };
@@ -205,12 +265,56 @@ const sentimentData = () => ({
 });
 
 const marketNewsData = () => [
-  { news_id: 1, headline: "Reliance Industries commissions new petrochemicals line at Jamnagar; margins seen expanding", sentiment: "positive", category: "corporate", impact: "medium", published_at: daysAgo(0) },
-  { news_id: 2, headline: "RBI holds repo at 6.25%, flags sticky food inflation as key upside risk", sentiment: "neutral", category: "macro", impact: "high", published_at: daysAgo(1) },
-  { news_id: 3, headline: "Tata Steel guides higher on firm domestic demand and easing coking-coal costs", sentiment: "positive", category: "corporate", impact: "medium", published_at: daysAgo(1) },
-  { news_id: 4, headline: "Adani Ports under covenant scrutiny as net debt / EBITDA nudges 3.5x ceiling", sentiment: "negative", category: "corporate", impact: "high", published_at: daysAgo(2) },
-  { news_id: 5, headline: "IT services outlook mixed; Infosys deal pipeline resilient amid discretionary caution", sentiment: "neutral", category: "industry", impact: "low", published_at: daysAgo(3) },
-  { news_id: 6, headline: "Swiggy widens quarterly loss; path to operating profitability pushed further out", sentiment: "negative", category: "corporate", impact: "medium", published_at: daysAgo(4) },
+  {
+    news_id: 1,
+    headline:
+      "Reliance Industries commissions new petrochemicals line at Jamnagar; margins seen expanding",
+    sentiment: "positive",
+    category: "corporate",
+    impact: "medium",
+    published_at: daysAgo(0),
+  },
+  {
+    news_id: 2,
+    headline: "RBI holds repo at 6.25%, flags sticky food inflation as key upside risk",
+    sentiment: "neutral",
+    category: "macro",
+    impact: "high",
+    published_at: daysAgo(1),
+  },
+  {
+    news_id: 3,
+    headline: "Tata Steel guides higher on firm domestic demand and easing coking-coal costs",
+    sentiment: "positive",
+    category: "corporate",
+    impact: "medium",
+    published_at: daysAgo(1),
+  },
+  {
+    news_id: 4,
+    headline: "Adani Ports under covenant scrutiny as net debt / EBITDA nudges 3.5x ceiling",
+    sentiment: "negative",
+    category: "corporate",
+    impact: "high",
+    published_at: daysAgo(2),
+  },
+  {
+    news_id: 5,
+    headline:
+      "IT services outlook mixed; Infosys deal pipeline resilient amid discretionary caution",
+    sentiment: "neutral",
+    category: "industry",
+    impact: "low",
+    published_at: daysAgo(3),
+  },
+  {
+    news_id: 6,
+    headline: "Swiggy widens quarterly loss; path to operating profitability pushed further out",
+    sentiment: "negative",
+    category: "corporate",
+    impact: "medium",
+    published_at: daysAgo(4),
+  },
 ];
 
 const marketDashboard = () => ({
@@ -226,7 +330,16 @@ const marketDashboard = () => ({
 // ---------------------------------------------------------------------------
 
 const altSignalTypes = () => ({
-  signal_types: ["satellite", "shipping", "web_traffic", "reviews", "social", "hiring", "payments", "footfall"],
+  signal_types: [
+    "satellite",
+    "shipping",
+    "web_traffic",
+    "reviews",
+    "social",
+    "hiring",
+    "payments",
+    "footfall",
+  ],
   labels: {
     satellite: "Satellite Imagery",
     shipping: "Port & Shipping Activity",
@@ -244,17 +357,62 @@ const altSignalTypes = () => ({
 // ---------------------------------------------------------------------------
 
 const forecastTypes = () => ({
-  forecast_types: ["revenue", "cash_flow", "working_capital", "profit", "growth", "risk", "default", "recovery"],
+  forecast_types: [
+    "revenue",
+    "cash_flow",
+    "working_capital",
+    "profit",
+    "growth",
+    "risk",
+    "default",
+    "recovery",
+  ],
 });
 
 const forecastList = () => ({
   forecasts: [
-    { forecast_id: 1, forecast_type: "revenue", horizon: 12, subject_ref: "APP-2026-4201", generated_at: daysAgo(0) },
-    { forecast_id: 2, forecast_type: "cash_flow", horizon: 8, subject_ref: "APP-2026-4204", generated_at: daysAgo(1) },
-    { forecast_id: 3, forecast_type: "working_capital", horizon: 12, subject_ref: "APP-2026-4205", generated_at: daysAgo(2) },
-    { forecast_id: 4, forecast_type: "default", horizon: 24, subject_ref: "APP-2026-4216", generated_at: daysAgo(3) },
-    { forecast_id: 5, forecast_type: "growth", horizon: 12, subject_ref: "APP-2026-4215", generated_at: daysAgo(4) },
-    { forecast_id: 6, forecast_type: "recovery", horizon: 18, subject_ref: "APP-2026-4220", generated_at: daysAgo(5) },
+    {
+      forecast_id: 1,
+      forecast_type: "revenue",
+      horizon: 12,
+      subject_ref: "APP-2026-4201",
+      generated_at: daysAgo(0),
+    },
+    {
+      forecast_id: 2,
+      forecast_type: "cash_flow",
+      horizon: 8,
+      subject_ref: "APP-2026-4204",
+      generated_at: daysAgo(1),
+    },
+    {
+      forecast_id: 3,
+      forecast_type: "working_capital",
+      horizon: 12,
+      subject_ref: "APP-2026-4205",
+      generated_at: daysAgo(2),
+    },
+    {
+      forecast_id: 4,
+      forecast_type: "default",
+      horizon: 24,
+      subject_ref: "APP-2026-4216",
+      generated_at: daysAgo(3),
+    },
+    {
+      forecast_id: 5,
+      forecast_type: "growth",
+      horizon: 12,
+      subject_ref: "APP-2026-4215",
+      generated_at: daysAgo(4),
+    },
+    {
+      forecast_id: 6,
+      forecast_type: "recovery",
+      horizon: 18,
+      subject_ref: "APP-2026-4220",
+      generated_at: daysAgo(5),
+    },
   ],
 });
 
@@ -263,7 +421,16 @@ const forecastList = () => ({
 // ---------------------------------------------------------------------------
 
 const quantTypes = () => ({
-  sim_types: ["monte_carlo", "parametric_var", "historical_var", "expected_shortfall", "stress_test", "sensitivity", "scenario_tree", "tail_risk"],
+  sim_types: [
+    "monte_carlo",
+    "parametric_var",
+    "historical_var",
+    "expected_shortfall",
+    "stress_test",
+    "sensitivity",
+    "scenario_tree",
+    "tail_risk",
+  ],
 });
 
 const quantList = () => ({
@@ -281,14 +448,21 @@ const quantList = () => ({
 // M10 Benchmarking
 // ---------------------------------------------------------------------------
 
-const POSITIONS = ["Sector leader", "Above peer median", "At peer median", "Below peer median", "Lagging peers"];
+const POSITIONS = [
+  "Sector leader",
+  "Above peer median",
+  "At peer median",
+  "Below peer median",
+  "Lagging peers",
+];
 const benchmarkList = () => ({
   benchmarks: COMPANIES.slice(0, 6).map((c, i) => ({
     benchmark_id: i + 1,
     subject_ref: c.ref,
     name: c.name,
     industry: c.sector,
-    competitive_position: POSITIONS[Math.min(POSITIONS.length - 1, Math.floor((830 - c.score) / 60))],
+    competitive_position:
+      POSITIONS[Math.min(POSITIONS.length - 1, Math.floor((830 - c.score) / 60))],
   })),
 });
 
@@ -297,7 +471,17 @@ const benchmarkList = () => ({
 // ---------------------------------------------------------------------------
 
 const execPersonas = () => ({
-  personas: ["ceo", "cfo", "cro", "treasurer", "portfolio_manager", "board", "credit_committee", "regulator", "rm"],
+  personas: [
+    "ceo",
+    "cfo",
+    "cro",
+    "treasurer",
+    "portfolio_manager",
+    "board",
+    "credit_committee",
+    "regulator",
+    "rm",
+  ],
   labels: {
     ceo: "Chief Executive Officer",
     cfo: "Chief Financial Officer",
@@ -313,11 +497,36 @@ const execPersonas = () => ({
 
 const execList = () => ({
   dashboards: [
-    { dashboard_id: 1, persona: "cro", title: "Chief Risk Officer Dashboard", generated_at: daysAgo(0) },
-    { dashboard_id: 2, persona: "cfo", title: "Chief Financial Officer Dashboard", generated_at: daysAgo(1) },
-    { dashboard_id: 3, persona: "treasurer", title: "Treasurer Dashboard", generated_at: daysAgo(2) },
-    { dashboard_id: 4, persona: "credit_committee", title: "Credit Committee Dashboard", generated_at: daysAgo(3) },
-    { dashboard_id: 5, persona: "board", title: "Board of Directors Dashboard", generated_at: daysAgo(5) },
+    {
+      dashboard_id: 1,
+      persona: "cro",
+      title: "Chief Risk Officer Dashboard",
+      generated_at: daysAgo(0),
+    },
+    {
+      dashboard_id: 2,
+      persona: "cfo",
+      title: "Chief Financial Officer Dashboard",
+      generated_at: daysAgo(1),
+    },
+    {
+      dashboard_id: 3,
+      persona: "treasurer",
+      title: "Treasurer Dashboard",
+      generated_at: daysAgo(2),
+    },
+    {
+      dashboard_id: 4,
+      persona: "credit_committee",
+      title: "Credit Committee Dashboard",
+      generated_at: daysAgo(3),
+    },
+    {
+      dashboard_id: 5,
+      persona: "board",
+      title: "Board of Directors Dashboard",
+      generated_at: daysAgo(5),
+    },
   ],
 });
 
@@ -326,17 +535,55 @@ const execList = () => ({
 // ---------------------------------------------------------------------------
 
 const optTypes = () => ({
-  opt_types: ["loan_pricing", "credit_limit", "collateral", "portfolio_allocation", "capital_allocation", "liquidity", "recovery"],
+  opt_types: [
+    "loan_pricing",
+    "credit_limit",
+    "collateral",
+    "portfolio_allocation",
+    "capital_allocation",
+    "liquidity",
+    "recovery",
+  ],
 });
 
 const optList = () => ({
   optimizations: [
-    { optimization_id: 1, opt_type: "loan_pricing", objective: "Maximise risk-adjusted return (RAROC)", created_at: daysAgo(0) },
-    { optimization_id: 2, opt_type: "credit_limit", objective: "Cap expected loss within risk appetite", created_at: daysAgo(1) },
-    { optimization_id: 3, opt_type: "capital_allocation", objective: "Optimise return on regulatory capital", created_at: daysAgo(2) },
-    { optimization_id: 4, opt_type: "portfolio_allocation", objective: "Minimise concentration (HHI) at target yield", created_at: daysAgo(3) },
-    { optimization_id: 5, opt_type: "liquidity", objective: "Minimise cost of funds subject to LCR ≥ 100%", created_at: daysAgo(4) },
-    { optimization_id: 6, opt_type: "recovery", objective: "Maximise net present value of recovery", created_at: daysAgo(6) },
+    {
+      optimization_id: 1,
+      opt_type: "loan_pricing",
+      objective: "Maximise risk-adjusted return (RAROC)",
+      created_at: daysAgo(0),
+    },
+    {
+      optimization_id: 2,
+      opt_type: "credit_limit",
+      objective: "Cap expected loss within risk appetite",
+      created_at: daysAgo(1),
+    },
+    {
+      optimization_id: 3,
+      opt_type: "capital_allocation",
+      objective: "Optimise return on regulatory capital",
+      created_at: daysAgo(2),
+    },
+    {
+      optimization_id: 4,
+      opt_type: "portfolio_allocation",
+      objective: "Minimise concentration (HHI) at target yield",
+      created_at: daysAgo(3),
+    },
+    {
+      optimization_id: 5,
+      opt_type: "liquidity",
+      objective: "Minimise cost of funds subject to LCR ≥ 100%",
+      created_at: daysAgo(4),
+    },
+    {
+      optimization_id: 6,
+      opt_type: "recovery",
+      objective: "Maximise net present value of recovery",
+      created_at: daysAgo(6),
+    },
   ],
 });
 
@@ -345,17 +592,57 @@ const optList = () => ({
 // ---------------------------------------------------------------------------
 
 const twinTypes = () => ({
-  twin_types: ["company", "industry", "portfolio", "economy", "bank", "treasury", "market", "supply_chain", "counterparty"],
+  twin_types: [
+    "company",
+    "industry",
+    "portfolio",
+    "economy",
+    "bank",
+    "treasury",
+    "market",
+    "supply_chain",
+    "counterparty",
+  ],
 });
 
 const twinList = () => ({
   twins: [
-    { twin_id: 1, name: "Reliance Industries — Company Twin", twin_type: "company", created_at: daysAgo(0) },
-    { twin_id: 2, name: "Large Corporate Book — Portfolio Twin", twin_type: "portfolio", created_at: daysAgo(1) },
-    { twin_id: 3, name: "Indian Steel Sector — Industry Twin", twin_type: "industry", created_at: daysAgo(2) },
-    { twin_id: 4, name: "Bank Treasury — Treasury Twin", twin_type: "treasury", created_at: daysAgo(3) },
-    { twin_id: 5, name: "India Macro — Economy Twin", twin_type: "economy", created_at: daysAgo(4) },
-    { twin_id: 6, name: "Adani Ports Supply Chain — Supply-Chain Twin", twin_type: "supply_chain", created_at: daysAgo(5) },
+    {
+      twin_id: 1,
+      name: "Reliance Industries — Company Twin",
+      twin_type: "company",
+      created_at: daysAgo(0),
+    },
+    {
+      twin_id: 2,
+      name: "Large Corporate Book — Portfolio Twin",
+      twin_type: "portfolio",
+      created_at: daysAgo(1),
+    },
+    {
+      twin_id: 3,
+      name: "Indian Steel Sector — Industry Twin",
+      twin_type: "industry",
+      created_at: daysAgo(2),
+    },
+    {
+      twin_id: 4,
+      name: "Bank Treasury — Treasury Twin",
+      twin_type: "treasury",
+      created_at: daysAgo(3),
+    },
+    {
+      twin_id: 5,
+      name: "India Macro — Economy Twin",
+      twin_type: "economy",
+      created_at: daysAgo(4),
+    },
+    {
+      twin_id: 6,
+      name: "Adani Ports Supply Chain — Supply-Chain Twin",
+      twin_type: "supply_chain",
+      created_at: daysAgo(5),
+    },
   ],
 });
 
@@ -364,17 +651,57 @@ const twinList = () => ({
 // ---------------------------------------------------------------------------
 
 const strategicTypes = () => ({
-  report_types: ["executive_briefing", "market", "industry", "competitor", "economic", "regulatory", "portfolio", "investment", "outlook"],
+  report_types: [
+    "executive_briefing",
+    "market",
+    "industry",
+    "competitor",
+    "economic",
+    "regulatory",
+    "portfolio",
+    "investment",
+    "outlook",
+  ],
 });
 
 const strategicList = () => ({
   reports: [
-    { report_id: 1, title: "Q3 FY26 Credit Portfolio Executive Briefing", report_type: "executive_briefing", created_at: daysAgo(0) },
-    { report_id: 2, title: "Indian Steel & Metals — Industry Outlook", report_type: "industry", created_at: daysAgo(1) },
-    { report_id: 3, title: "Rate & Liquidity Regime — Economic Report", report_type: "economic", created_at: daysAgo(2) },
-    { report_id: 4, title: "Basel III / IFRS 9 Capital & Provisioning Review", report_type: "regulatory", created_at: daysAgo(3) },
-    { report_id: 5, title: "Corporate Book Concentration & Loss Outlook", report_type: "portfolio", created_at: daysAgo(4) },
-    { report_id: 6, title: "New-Age Tech Lending — Competitor Landscape", report_type: "competitor", created_at: daysAgo(6) },
+    {
+      report_id: 1,
+      title: "Q3 FY26 Credit Portfolio Executive Briefing",
+      report_type: "executive_briefing",
+      created_at: daysAgo(0),
+    },
+    {
+      report_id: 2,
+      title: "Indian Steel & Metals — Industry Outlook",
+      report_type: "industry",
+      created_at: daysAgo(1),
+    },
+    {
+      report_id: 3,
+      title: "Rate & Liquidity Regime — Economic Report",
+      report_type: "economic",
+      created_at: daysAgo(2),
+    },
+    {
+      report_id: 4,
+      title: "Basel III / IFRS 9 Capital & Provisioning Review",
+      report_type: "regulatory",
+      created_at: daysAgo(3),
+    },
+    {
+      report_id: 5,
+      title: "Corporate Book Concentration & Loss Outlook",
+      report_type: "portfolio",
+      created_at: daysAgo(4),
+    },
+    {
+      report_id: 6,
+      title: "New-Age Tech Lending — Competitor Landscape",
+      report_type: "competitor",
+      created_at: daysAgo(6),
+    },
   ],
 });
 

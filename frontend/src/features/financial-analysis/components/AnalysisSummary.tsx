@@ -21,7 +21,9 @@ export function AnalysisSummary({ analysis }: { analysis: AnalysisResult }) {
               <span className={cn("text-3xl font-bold leading-none", cls.text)}>
                 {overall.score ?? "—"}
               </span>
-              <span className="text-[10px] uppercase tracking-wide text-muted-foreground">/ 100</span>
+              <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                / 100
+              </span>
             </div>
           </div>
           <div>
@@ -32,7 +34,8 @@ export function AnalysisSummary({ analysis }: { analysis: AnalysisResult }) {
               {overall.status === "unavailable" ? "Not assessable" : titleCase(overall.status)}
             </div>
             <p className="mt-1 max-w-md text-xs text-muted-foreground">
-              Deterministic financial intelligence derived from the analysed statement — not an ML score.
+              Deterministic financial intelligence derived from the analysed statement — not an ML
+              score.
             </p>
           </div>
         </div>
@@ -45,7 +48,12 @@ export function AnalysisSummary({ analysis }: { analysis: AnalysisResult }) {
             value={String(flags)}
             tone={flags === 0 ? "positive" : flags > 2 ? "negative" : "warning"}
           />
-          <SummaryStat icon={Activity} label="Version" value={`v${analysis.version}`} tone="neutral" />
+          <SummaryStat
+            icon={Activity}
+            label="Version"
+            value={`v${analysis.version}`}
+            tone="neutral"
+          />
         </div>
       </div>
     </div>
@@ -69,7 +77,9 @@ function SummaryStat({
         <Icon className="h-3.5 w-3.5" />
         {label}
       </div>
-      <div className={cn("mt-1 truncate text-sm font-semibold", TONE_CLASS[tone].text)}>{value}</div>
+      <div className={cn("mt-1 truncate text-sm font-semibold", TONE_CLASS[tone].text)}>
+        {value}
+      </div>
     </div>
   );
 }

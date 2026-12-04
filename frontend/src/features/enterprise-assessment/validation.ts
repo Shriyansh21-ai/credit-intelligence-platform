@@ -13,7 +13,9 @@ import { z } from "zod";
  */
 
 const nonNegativeMoney = (label: string) =>
-  z.coerce.number({ invalid_type_error: `${label} must be a number` }).min(0, `${label} cannot be negative`);
+  z.coerce
+    .number({ invalid_type_error: `${label} must be a number` })
+    .min(0, `${label} cannot be negative`);
 
 const signedMoney = (label: string) =>
   z.coerce.number({ invalid_type_error: `${label} must be a number` });

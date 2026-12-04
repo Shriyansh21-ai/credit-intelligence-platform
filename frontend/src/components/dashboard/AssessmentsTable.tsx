@@ -54,16 +54,22 @@ export function AssessmentsTable({ riskData }: { riskData?: AssessmentData[] }) 
   const [page, setPage] = useState(1);
   const pageSize = 6;
 
-  const data = riskData ? riskData.map((item) => ({
-    id: item.id || "—",
-    customer: item.customer || "—",
-    email: item.email || "—",
-    score: item.credit_score ?? item.score ?? 0,
-    risk: item.risk_level ?? item.risk ?? "Unknown",
-    status: (item.approval ? "Approved" : "Rejected") as ApprovalStatus,
-    probability: item.probability ?? 0,
-    date: item.created_at ?? item.date ?? new Date().toISOString().split("T")[0],
-  })) : [];
+  const data = useMemo(
+    () =>
+      riskData
+        ? riskData.map((item) => ({
+            id: item.id || "—",
+            customer: item.customer || "—",
+            email: item.email || "—",
+            score: item.credit_score ?? item.score ?? 0,
+            risk: item.risk_level ?? item.risk ?? "Unknown",
+            status: (item.approval ? "Approved" : "Rejected") as ApprovalStatus,
+            probability: item.probability ?? 0,
+            date: item.created_at ?? item.date ?? new Date().toISOString().split("T")[0],
+          }))
+        : [],
+    [riskData],
+  );
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase();

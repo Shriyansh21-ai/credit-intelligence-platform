@@ -100,7 +100,10 @@ export async function apiPatch<T>(path: string, body: unknown): Promise<T> {
 
 export async function apiDelete(path: string): Promise<void> {
   requireAuth();
-  const response = await fetch(`${API_BASE}${path}`, { method: "DELETE", headers: getAuthHeaders() });
+  const response = await fetch(`${API_BASE}${path}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
   if (!response.ok && response.status !== 204) {
     throw new Error(`Delete failed (${response.status})`);
   }

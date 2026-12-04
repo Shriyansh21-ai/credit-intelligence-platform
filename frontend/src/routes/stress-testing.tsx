@@ -25,7 +25,10 @@ export const Route = createFileRoute("/stress-testing")({
   component: StressTestingPage,
 });
 
-const CASE_META: Array<{ key: "base_case" | "optimistic_case" | "expected_case" | "worst_case"; label: string }> = [
+const CASE_META: Array<{
+  key: "base_case" | "optimistic_case" | "expected_case" | "worst_case";
+  label: string;
+}> = [
   { key: "base_case", label: "Base Case" },
   { key: "optimistic_case", label: "Optimistic" },
   { key: "expected_case", label: "Expected" },
@@ -66,57 +69,79 @@ function StressTestingPage() {
             </div>
 
             <SectionCard title="Case comparison">
-              <div className="overflow-x-auto"><table className="w-full">
-                <thead>
-                  <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                    <th className="text-left font-medium">Case</th>
-                    <th className="text-right font-medium">Score</th>
-                    <th className="text-right font-medium">Grade</th>
-                    <th className="text-right font-medium">PD</th>
-                    <th className="text-right font-medium">Expected loss</th>
-                    <th className="text-right font-medium">Decision</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {CASE_META.map(({ key, label }) => {
-                    const s = r[key].snapshot;
-                    return (
-                      <tr key={key} className="border-t border-border">
-                        <td className="py-2 text-sm text-foreground">{label}</td>
-                        <td className="py-2 text-right font-mono text-sm text-foreground">{s.enterprise_credit_score}</td>
-                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">{s.risk_grade}</td>
-                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">{pct(s.probability_of_default, 2)}</td>
-                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">{pct(s.expected_loss, 2)}</td>
-                        <td className="py-2 text-right text-sm text-muted-foreground">{s.decision}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table></div>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                      <th className="text-left font-medium">Case</th>
+                      <th className="text-right font-medium">Score</th>
+                      <th className="text-right font-medium">Grade</th>
+                      <th className="text-right font-medium">PD</th>
+                      <th className="text-right font-medium">Expected loss</th>
+                      <th className="text-right font-medium">Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {CASE_META.map(({ key, label }) => {
+                      const s = r[key].snapshot;
+                      return (
+                        <tr key={key} className="border-t border-border">
+                          <td className="py-2 text-sm text-foreground">{label}</td>
+                          <td className="py-2 text-right font-mono text-sm text-foreground">
+                            {s.enterprise_credit_score}
+                          </td>
+                          <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                            {s.risk_grade}
+                          </td>
+                          <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                            {pct(s.probability_of_default, 2)}
+                          </td>
+                          <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                            {pct(s.expected_loss, 2)}
+                          </td>
+                          <td className="py-2 text-right text-sm text-muted-foreground">
+                            {s.decision}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </SectionCard>
 
-            <SectionCard title="Worst-case impact by scenario"
-              description="Which macro shock hurts this borrower most (ranked by expected loss).">
-              <div className="overflow-x-auto"><table className="w-full">
-                <thead>
-                  <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                    <th className="text-left font-medium">Scenario</th>
-                    <th className="text-right font-medium">Worst PD</th>
-                    <th className="text-right font-medium">Worst EL</th>
-                    <th className="text-right font-medium">Score impact</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {r.comparison.by_scenario.map((s) => (
-                    <tr key={s.scenario} className="border-t border-border">
-                      <td className="py-2 text-sm text-foreground">{s.label}</td>
-                      <td className="py-2 text-right font-mono text-sm text-muted-foreground">{pct(s.worst_probability_of_default, 2)}</td>
-                      <td className="py-2 text-right font-mono text-sm text-muted-foreground">{pct(s.worst_expected_loss, 2)}</td>
-                      <td className="py-2 text-right font-mono text-sm text-red-500">{s.score_impact}</td>
+            <SectionCard
+              title="Worst-case impact by scenario"
+              description="Which macro shock hurts this borrower most (ranked by expected loss)."
+            >
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                      <th className="text-left font-medium">Scenario</th>
+                      <th className="text-right font-medium">Worst PD</th>
+                      <th className="text-right font-medium">Worst EL</th>
+                      <th className="text-right font-medium">Score impact</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table></div>
+                  </thead>
+                  <tbody>
+                    {r.comparison.by_scenario.map((s) => (
+                      <tr key={s.scenario} className="border-t border-border">
+                        <td className="py-2 text-sm text-foreground">{s.label}</td>
+                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                          {pct(s.worst_probability_of_default, 2)}
+                        </td>
+                        <td className="py-2 text-right font-mono text-sm text-muted-foreground">
+                          {pct(s.worst_expected_loss, 2)}
+                        </td>
+                        <td className="py-2 text-right font-mono text-sm text-red-500">
+                          {s.score_impact}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </SectionCard>
           </div>
         )}

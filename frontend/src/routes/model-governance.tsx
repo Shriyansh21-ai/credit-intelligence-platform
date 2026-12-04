@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, titleCase, useGovernanceDashboard,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  titleCase,
+  useGovernanceDashboard,
 } from "@/features/autonomous-intelligence";
 
 export const Route = createFileRoute("/model-governance")({ component: ModelGovernancePage });
@@ -22,8 +27,11 @@ function ModelGovernancePage() {
               <MetricCard label="Model keys" value={String(d.model_keys?.length ?? 0)} />
               <MetricCard label="Versions" value={String(d.total_versions ?? 0)} />
               <MetricCard label="Validations" value={String(d.validations?.total ?? 0)} />
-              <MetricCard label="In production"
-                value={String(d.by_production_status?.production ?? 0)} tone="text-emerald-500" />
+              <MetricCard
+                label="In production"
+                value={String(d.by_production_status?.production ?? 0)}
+                tone="text-emerald-500"
+              />
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
@@ -57,12 +65,15 @@ function ModelGovernancePage() {
                 {(d.recent_events ?? []).map((e: any, i: number) => (
                   <li key={i} className="flex gap-2 border-b border-border/50 pb-1">
                     <span className="rounded bg-muted px-2 py-0.5 text-xs">{e.event_type}</span>
-                    <span className="text-muted-foreground">{e.model_key} v{e.version} — {e.detail}</span>
+                    <span className="text-muted-foreground">
+                      {e.model_key} v{e.version} — {e.detail}
+                    </span>
                   </li>
                 ))}
                 {(d.recent_events ?? []).length === 0 && (
-                  <li className="text-muted-foreground">No governance events yet. Train + register a model,
-                    then validate it here.</li>
+                  <li className="text-muted-foreground">
+                    No governance events yet. Train + register a model, then validate it here.
+                  </li>
                 )}
               </ul>
             </SectionCard>

@@ -59,7 +59,9 @@ export function MetricCard({
       <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
         {label}
       </div>
-      <div className={cn("mt-1.5 text-2xl font-semibold tracking-tight", tone ?? "text-foreground")}>
+      <div
+        className={cn("mt-1.5 text-2xl font-semibold tracking-tight", tone ?? "text-foreground")}
+      >
         {value}
       </div>
       {sub && <div className="mt-1 text-xs text-muted-foreground">{sub}</div>}

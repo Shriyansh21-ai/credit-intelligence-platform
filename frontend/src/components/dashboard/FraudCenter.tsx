@@ -29,14 +29,18 @@ function getSeverity(score: number): Severity {
 }
 
 export function FraudCenter({ fraudData }: { fraudData?: FraudAlertData[] }) {
-  const data = fraudData ? fraudData.map((item, idx) => ({
-    id: item.id || `fraud-${idx}`,
-    customer: `Account ${item.id || idx}`,
-    type: item.type || "Anomaly Detection",
-    severity: getSeverity(item.fraud_score ?? item.anomaly_score ?? 0),
-    anomaly: (item.fraud_score ?? item.anomaly_score ?? 0) / 100,
-    detectedAt: item.created_at ? new Date(item.created_at).toLocaleString() : new Date().toLocaleString(),
-  })) : [];
+  const data = fraudData
+    ? fraudData.map((item, idx) => ({
+        id: item.id || `fraud-${idx}`,
+        customer: `Account ${item.id || idx}`,
+        type: item.type || "Anomaly Detection",
+        severity: getSeverity(item.fraud_score ?? item.anomaly_score ?? 0),
+        anomaly: (item.fraud_score ?? item.anomaly_score ?? 0) / 100,
+        detectedAt: item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : new Date().toLocaleString(),
+      }))
+    : [];
 
   return (
     <div className="rounded-xl border border-border bg-card shadow-card">

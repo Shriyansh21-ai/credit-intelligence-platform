@@ -22,6 +22,7 @@ from backend.app.models.application import Application
 from backend.app.models.audit import AuditLog
 from backend.app.models.covenant import Covenant
 from backend.app.models.enterprise_assessment import EnterpriseAssessment
+from backend.app.models.tenancy import TenantMembership
 from backend.app.models.financial_analysis import FinancialAnalysis
 from backend.app.models.monitoring import MonitoringAlert
 from backend.app.services.approvals.service import get_approval_timeline
@@ -46,11 +47,23 @@ def _application(
 def _assessment_for(db: Session, app: Application) -> Optional[EnterpriseAssessment]:
     if app is None or app.assessment_id is None:
         return None
-    return (
+    assessment = (
         db.query(EnterpriseAssessment)
         .filter(EnterpriseAssessment.id == app.assessment_id)
         .first()
     )
+    if assessment is None:
+        return None
+    membership = (
+        db.query(TenantMembership.id)
+        .filter(
+            TenantMembership.user_id == assessment.user_id,
+            TenantMembership.tenant_id == app.tenant_id,
+            TenantMembership.status == "active",
+        )
+        .first()
+    )
+    return assessment if membership is not None else None
 
 
 def _financials_for(db: Session, assessment_id: Optional[int]) -> Optional[FinancialAnalysis]:

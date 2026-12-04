@@ -111,12 +111,54 @@ const recentPredictions = BORROWERS.map((b) => ({
 }));
 
 const recentFraudChecks = [
-  { id: "FR-9012", entity: "Ather Energy Ltd", fraud_detected: true, fraud_score: 88, anomaly_score: 91, created_at: daysAgo(0) },
-  { id: "FR-9011", entity: "Swiggy (Bundl Technologies)", fraud_detected: true, fraud_score: 76, anomaly_score: 72, created_at: daysAgo(1) },
-  { id: "FR-9010", entity: "Delhivery Ltd", fraud_detected: false, fraud_score: 34, anomaly_score: 29, created_at: daysAgo(2) },
-  { id: "FR-9009", entity: "Infosys Ltd", fraud_detected: false, fraud_score: 18, anomaly_score: 22, created_at: daysAgo(3) },
-  { id: "FR-9008", entity: "Adani Ports & SEZ Ltd", fraud_detected: true, fraud_score: 81, anomaly_score: 84, created_at: daysAgo(4) },
-  { id: "FR-9007", entity: "Asian Paints Ltd", fraud_detected: false, fraud_score: 12, anomaly_score: 15, created_at: daysAgo(6) },
+  {
+    id: "FR-9012",
+    entity: "Ather Energy Ltd",
+    fraud_detected: true,
+    fraud_score: 88,
+    anomaly_score: 91,
+    created_at: daysAgo(0),
+  },
+  {
+    id: "FR-9011",
+    entity: "Swiggy (Bundl Technologies)",
+    fraud_detected: true,
+    fraud_score: 76,
+    anomaly_score: 72,
+    created_at: daysAgo(1),
+  },
+  {
+    id: "FR-9010",
+    entity: "Delhivery Ltd",
+    fraud_detected: false,
+    fraud_score: 34,
+    anomaly_score: 29,
+    created_at: daysAgo(2),
+  },
+  {
+    id: "FR-9009",
+    entity: "Infosys Ltd",
+    fraud_detected: false,
+    fraud_score: 18,
+    anomaly_score: 22,
+    created_at: daysAgo(3),
+  },
+  {
+    id: "FR-9008",
+    entity: "Adani Ports & SEZ Ltd",
+    fraud_detected: true,
+    fraud_score: 81,
+    anomaly_score: 84,
+    created_at: daysAgo(4),
+  },
+  {
+    id: "FR-9007",
+    entity: "Asian Paints Ltd",
+    fraud_detected: false,
+    fraud_score: 12,
+    anomaly_score: 15,
+    created_at: daysAgo(6),
+  },
 ];
 
 const dashboardOverview = {
@@ -242,12 +284,7 @@ const analystDashboard: AnalystDashboard = {
     { status: "in_progress", count: 3 },
     { status: "blocked", count: 1 },
   ],
-  my_applications: [
-    BORROWERS[2],
-    BORROWERS[3],
-    BORROWERS[7],
-    BORROWERS[8],
-  ].map(toApplicationRow),
+  my_applications: [BORROWERS[2], BORROWERS[3], BORROWERS[7], BORROWERS[8]].map(toApplicationRow),
 };
 
 const managerDashboard: ManagerDashboard = {
@@ -272,12 +309,9 @@ const managerDashboard: ManagerDashboard = {
     { rating: "BB", exposure: 1_120_000_000 },
     { rating: "B", exposure: 520_000_000 },
   ],
-  pending_applications: [
-    BORROWERS[0],
-    BORROWERS[5],
-    BORROWERS[7],
-    BORROWERS[8],
-  ].map(toApplicationRow),
+  pending_applications: [BORROWERS[0], BORROWERS[5], BORROWERS[7], BORROWERS[8]].map(
+    toApplicationRow,
+  ),
 };
 
 const portfolioDashboard: PortfolioDashboard = {
@@ -323,11 +357,31 @@ const complianceDashboard: ComplianceDashboard = {
   totals: { open_covenant_alerts: 14, open_monitoring_alerts: 19, audit_events: 24_918 },
   audit: adminDashboard.audit,
   recent_audit: [
-    { timestamp: daysAgo(0), user: "priya.menon@bank.com", action: "decision.approve", status: "success" },
-    { timestamp: daysAgo(0), user: "arjun.rao@bank.com", action: "covenant.breach.ack", status: "success" },
+    {
+      timestamp: daysAgo(0),
+      user: "priya.menon@bank.com",
+      action: "decision.approve",
+      status: "success",
+    },
+    {
+      timestamp: daysAgo(0),
+      user: "arjun.rao@bank.com",
+      action: "covenant.breach.ack",
+      status: "success",
+    },
     { timestamp: daysAgo(1), user: "system", action: "monitoring.alert.raise", status: "success" },
-    { timestamp: daysAgo(1), user: "neha.gupta@bank.com", action: "document.upload", status: "success" },
-    { timestamp: daysAgo(2), user: "vikram.singh@bank.com", action: "decision.reject", status: "success" },
+    {
+      timestamp: daysAgo(1),
+      user: "neha.gupta@bank.com",
+      action: "document.upload",
+      status: "success",
+    },
+    {
+      timestamp: daysAgo(2),
+      user: "vikram.singh@bank.com",
+      action: "decision.reject",
+      status: "success",
+    },
     { timestamp: daysAgo(2), user: "external.api", action: "bureau.pull", status: "denied" },
   ],
 };
@@ -348,11 +402,47 @@ const monitoringDashboard: MonitoringDashboard = {
     { severity: "low", count: 3 },
   ],
   recent_alerts: [
-    { application_id: 4220, category: "Payment Delay", severity: "high", status: "open", message: "Ather Energy Ltd — EMI overdue 31 days; DSCR fell below 1.0x covenant floor.", created_at: daysAgo(0) },
-    { application_id: 4216, category: "Financial Deterioration", severity: "critical", status: "open", message: "Swiggy (Bundl Technologies) — Q3 EBITDA margin turned negative; working-capital cycle stretched to 128 days.", created_at: daysAgo(0) },
-    { application_id: 4206, category: "Covenant Breach", severity: "high", status: "open", message: "Adani Ports & SEZ Ltd — Net debt / EBITDA breached 3.5x maximum-leverage covenant.", created_at: daysAgo(1) },
-    { application_id: 4213, category: "External Rating Action", severity: "medium", status: "open", message: "Delhivery Ltd — external agency revised outlook to Negative.", created_at: daysAgo(2) },
-    { application_id: 4215, category: "News / Adverse Media", severity: "medium", status: "acknowledged", message: "Zomato Ltd — adverse media on a regulatory review of platform fees.", created_at: daysAgo(3) },
+    {
+      application_id: 4220,
+      category: "Payment Delay",
+      severity: "high",
+      status: "open",
+      message: "Ather Energy Ltd — EMI overdue 31 days; DSCR fell below 1.0x covenant floor.",
+      created_at: daysAgo(0),
+    },
+    {
+      application_id: 4216,
+      category: "Financial Deterioration",
+      severity: "critical",
+      status: "open",
+      message:
+        "Swiggy (Bundl Technologies) — Q3 EBITDA margin turned negative; working-capital cycle stretched to 128 days.",
+      created_at: daysAgo(0),
+    },
+    {
+      application_id: 4206,
+      category: "Covenant Breach",
+      severity: "high",
+      status: "open",
+      message: "Adani Ports & SEZ Ltd — Net debt / EBITDA breached 3.5x maximum-leverage covenant.",
+      created_at: daysAgo(1),
+    },
+    {
+      application_id: 4213,
+      category: "External Rating Action",
+      severity: "medium",
+      status: "open",
+      message: "Delhivery Ltd — external agency revised outlook to Negative.",
+      created_at: daysAgo(2),
+    },
+    {
+      application_id: 4215,
+      category: "News / Adverse Media",
+      severity: "medium",
+      status: "acknowledged",
+      message: "Zomato Ltd — adverse media on a regulatory review of platform fees.",
+      created_at: daysAgo(3),
+    },
   ],
 };
 

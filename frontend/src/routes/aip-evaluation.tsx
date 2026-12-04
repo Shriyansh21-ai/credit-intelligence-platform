@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { MetricCard, OpsLayout, SectionCard, StateWrap, useEvalList, useEvalScore, useEvalSummary } from "@/features/ai-platform";
+import {
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  useEvalList,
+  useEvalScore,
+  useEvalSummary,
+} from "@/features/ai-platform";
 
 export const Route = createFileRoute("/aip-evaluation")({ component: EvalPage });
 
@@ -26,16 +34,42 @@ function EvalPage() {
         </div>
         <SectionCard title="Score an output">
           <div className="space-y-2">
-            <textarea className="h-20 w-full rounded border bg-background px-3 py-2 text-sm" placeholder="model output text" value={output} onChange={(e) => setOutput(e.target.value)} />
-            <textarea className="h-20 w-full rounded border bg-background px-3 py-2 text-sm" placeholder="grounding text (what it should be based on)" value={grounding} onChange={(e) => setGrounding(e.target.value)} />
-            <button className="rounded bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50" disabled={!output || score.isPending}
-              onClick={() => score.mutate({ output_text: output, grounding_text: grounding }, { onSuccess: (r) => setCard(r) })}>Evaluate</button>
+            <textarea
+              className="h-20 w-full rounded border bg-background px-3 py-2 text-sm"
+              placeholder="model output text"
+              value={output}
+              onChange={(e) => setOutput(e.target.value)}
+            />
+            <textarea
+              className="h-20 w-full rounded border bg-background px-3 py-2 text-sm"
+              placeholder="grounding text (what it should be based on)"
+              value={grounding}
+              onChange={(e) => setGrounding(e.target.value)}
+            />
+            <button
+              className="rounded bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50"
+              disabled={!output || score.isPending}
+              onClick={() =>
+                score.mutate(
+                  { output_text: output, grounding_text: grounding },
+                  { onSuccess: (r) => setCard(r) },
+                )
+              }
+            >
+              Evaluate
+            </button>
             {card && (
               <div className="mt-2">
-                <div className="mb-2 text-sm">Grade <span className="font-semibold">{card.grade}</span> · overall {card.overall_score}</div>
+                <div className="mb-2 text-sm">
+                  Grade <span className="font-semibold">{card.grade}</span> · overall{" "}
+                  {card.overall_score}
+                </div>
                 <div className="grid grid-cols-2 gap-1 text-xs md:grid-cols-5">
                   {Object.entries(card.scores).map(([k, v]) => (
-                    <div key={k} className="rounded bg-muted px-2 py-1"><div className="text-muted-foreground">{k}</div><div className="font-mono">{String(v)}</div></div>
+                    <div key={k} className="rounded bg-muted px-2 py-1">
+                      <div className="text-muted-foreground">{k}</div>
+                      <div className="font-mono">{String(v)}</div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -47,7 +81,12 @@ function EvalPage() {
             <ul className="space-y-1 text-xs">
               {((list.data as any)?.evaluations ?? []).map((e: any) => (
                 <li key={e.id} className="flex justify-between border-b border-border/50 py-1">
-                  <span>{e.target_type} {e.target_ref}</span><span>{e.grade} · {e.overall_score}</span>
+                  <span>
+                    {e.target_type} {e.target_ref}
+                  </span>
+                  <span>
+                    {e.grade} · {e.overall_score}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -203,7 +203,12 @@ function SidebarBody({
           <RailButton icon={Search} label="Search (⌘K)" onClick={openPalette} />
           {favoriteItems.length > 0 && <RailDivider />}
           {favoriteItems.map((item) => (
-            <RailLink key={item.id} item={item} active={item.id === activeItem?.id} onNavigate={handleNavigate} />
+            <RailLink
+              key={item.id}
+              item={item}
+              active={item.id === activeItem?.id}
+              onNavigate={handleNavigate}
+            />
           ))}
           <RailDivider />
           {visibleModules.map((m) => (
@@ -229,11 +234,18 @@ function SidebarBody({
       <div className="flex items-center justify-between px-4 py-4">
         <Link to="/" onClick={handleNavigate} className="flex items-center gap-2.5">
           <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary shadow-glow">
-            <Sparkles className="h-[1.125rem] w-[1.125rem] text-primary-foreground" strokeWidth={2.5} />
+            <Sparkles
+              className="h-[1.125rem] w-[1.125rem] text-primary-foreground"
+              strokeWidth={2.5}
+            />
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight text-sidebar-foreground">AI Credit</div>
-            <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Intelligence</div>
+            <div className="text-sm font-semibold tracking-tight text-sidebar-foreground">
+              AI Credit
+            </div>
+            <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              Intelligence
+            </div>
           </div>
         </Link>
         {mobile ? (
@@ -272,7 +284,10 @@ function SidebarBody({
       </div>
 
       {/* Scrollable navigation */}
-      <nav aria-label="Primary" className="hide-scrollbar flex-1 space-y-1 overflow-y-auto px-3 pb-3">
+      <nav
+        aria-label="Primary"
+        className="hide-scrollbar flex-1 space-y-1 overflow-y-auto px-3 pb-3"
+      >
         {favoriteItems.length > 0 && (
           <Section label="Favorites">
             {favoriteItems.map((item) => (
@@ -391,10 +406,15 @@ function ModuleGroup({
       <div
         className={cn(
           "group flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-          hasActive ? "text-sidebar-foreground" : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50",
+          hasActive
+            ? "text-sidebar-foreground"
+            : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50",
         )}
       >
-        <button onClick={onToggleOpen} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+        <button
+          onClick={onToggleOpen}
+          className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+        >
           <Icon className="h-4 w-4 shrink-0 opacity-90" />
           <span className="truncate">{module.title}</span>
         </button>
@@ -409,9 +429,16 @@ function ModuleGroup({
         >
           {pinned ? <PinOff className="h-3.5 w-3.5" /> : <Pin className="h-3.5 w-3.5" />}
         </button>
-        <button onClick={onToggleOpen} aria-label={isOpen ? "Collapse" : "Expand"} className="shrink-0">
+        <button
+          onClick={onToggleOpen}
+          aria-label={isOpen ? "Collapse" : "Expand"}
+          className="shrink-0"
+        >
           <ChevronDown
-            className={cn("h-4 w-4 text-muted-foreground transition-transform", isOpen && "rotate-180")}
+            className={cn(
+              "h-4 w-4 text-muted-foreground transition-transform",
+              isOpen && "rotate-180",
+            )}
           />
         </button>
       </div>
@@ -471,7 +498,11 @@ function NavItemLink({
       {active && (
         <span className="absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-r-full bg-gradient-primary" />
       )}
-      <Link to={item.href} onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-2.5 py-2">
+      <Link
+        to={item.href}
+        onClick={onNavigate}
+        className="flex min-w-0 flex-1 items-center gap-2.5 py-2"
+      >
         <Icon className="h-4 w-4 shrink-0 opacity-90" />
         <span className="truncate">{item.title}</span>
       </Link>
@@ -560,7 +591,15 @@ function RailDivider() {
   return <div className="my-1 h-px w-8 bg-sidebar-border" />;
 }
 
-function RailButton({ icon: Icon, label, onClick }: { icon: LucideIcon; label: string; onClick: () => void }) {
+function RailButton({
+  icon: Icon,
+  label,
+  onClick,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <button
       onClick={onClick}

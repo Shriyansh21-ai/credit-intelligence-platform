@@ -38,27 +38,136 @@ const ragStats = () => ({
 });
 
 const ragSources = () => [
-  { id: 1, key: "credit-policies", name: "Corporate Credit Policy Manual", source_type: "credit_policy", document_count: 38 },
-  { id: 2, key: "rbi-circulars", name: "RBI Master Circulars & Directions", source_type: "rbi_circular", document_count: 74 },
-  { id: 3, key: "basel-guidelines", name: "Basel III / IFRS 9 Guidance", source_type: "basel_guideline", document_count: 21 },
-  { id: 4, key: "annual-reports", name: "Borrower Annual Reports (FY25)", source_type: "annual_report", document_count: 96 },
-  { id: 5, key: "financial-statements", name: "Audited Financial Statements", source_type: "financial_statement", document_count: 132 },
-  { id: 6, key: "loan-agreements", name: "Sanctioned Facility Agreements", source_type: "loan_agreement", document_count: 68 },
-  { id: 7, key: "committee-notes", name: "Credit Committee Minutes", source_type: "committee_note", document_count: 41 },
-  { id: 8, key: "audit-reports", name: "Statutory & Internal Audit Reports", source_type: "audit_report", document_count: 16 },
+  {
+    id: 1,
+    key: "credit-policies",
+    name: "Corporate Credit Policy Manual",
+    source_type: "credit_policy",
+    document_count: 38,
+  },
+  {
+    id: 2,
+    key: "rbi-circulars",
+    name: "RBI Master Circulars & Directions",
+    source_type: "rbi_circular",
+    document_count: 74,
+  },
+  {
+    id: 3,
+    key: "basel-guidelines",
+    name: "Basel III / IFRS 9 Guidance",
+    source_type: "basel_guideline",
+    document_count: 21,
+  },
+  {
+    id: 4,
+    key: "annual-reports",
+    name: "Borrower Annual Reports (FY25)",
+    source_type: "annual_report",
+    document_count: 96,
+  },
+  {
+    id: 5,
+    key: "financial-statements",
+    name: "Audited Financial Statements",
+    source_type: "financial_statement",
+    document_count: 132,
+  },
+  {
+    id: 6,
+    key: "loan-agreements",
+    name: "Sanctioned Facility Agreements",
+    source_type: "loan_agreement",
+    document_count: 68,
+  },
+  {
+    id: 7,
+    key: "committee-notes",
+    name: "Credit Committee Minutes",
+    source_type: "committee_note",
+    document_count: 41,
+  },
+  {
+    id: 8,
+    key: "audit-reports",
+    name: "Statutory & Internal Audit Reports",
+    source_type: "audit_report",
+    document_count: 16,
+  },
 ];
 
 const ragDocuments = () => [
-  { id: 101, title: "Corporate Credit Policy — Large Exposure Framework v4.2", doc_type: "credit_policy", version: 4, chunk_count: 62 },
-  { id: 102, title: "RBI Master Direction — Prudential Norms on Income Recognition, Asset Classification (IRAC)", doc_type: "rbi_circular", version: 3, chunk_count: 88 },
-  { id: 103, title: "Reliance Industries Ltd — Annual Report FY2025", doc_type: "annual_report", version: 1, chunk_count: 214 },
-  { id: 104, title: "Tata Steel Ltd — Audited Consolidated Financials FY2025", doc_type: "financial_statement", version: 1, chunk_count: 96 },
-  { id: 105, title: "Infosys Ltd — Annual Report & MD&A FY2025", doc_type: "annual_report", version: 1, chunk_count: 178 },
-  { id: 106, title: "Basel III — Expected Credit Loss (ECL) Staging Guidance", doc_type: "basel_guideline", version: 2, chunk_count: 44 },
-  { id: 107, title: "JSW Steel Ltd — Term Loan Facility Agreement (₹680 Cr)", doc_type: "loan_agreement", version: 2, chunk_count: 51 },
-  { id: 108, title: "Adani Ports & SEZ Ltd — Credit Committee Note (Watchlist Review)", doc_type: "committee_note", version: 1, chunk_count: 33 },
-  { id: 109, title: "ITC Ltd — Statutory Audit Report FY2025", doc_type: "audit_report", version: 1, chunk_count: 40 },
-  { id: 110, title: "RBI Circular — Guidelines on Large Exposures Framework", doc_type: "rbi_circular", version: 1, chunk_count: 29 },
+  {
+    id: 101,
+    title: "Corporate Credit Policy — Large Exposure Framework v4.2",
+    doc_type: "credit_policy",
+    version: 4,
+    chunk_count: 62,
+  },
+  {
+    id: 102,
+    title:
+      "RBI Master Direction — Prudential Norms on Income Recognition, Asset Classification (IRAC)",
+    doc_type: "rbi_circular",
+    version: 3,
+    chunk_count: 88,
+  },
+  {
+    id: 103,
+    title: "Reliance Industries Ltd — Annual Report FY2025",
+    doc_type: "annual_report",
+    version: 1,
+    chunk_count: 214,
+  },
+  {
+    id: 104,
+    title: "Tata Steel Ltd — Audited Consolidated Financials FY2025",
+    doc_type: "financial_statement",
+    version: 1,
+    chunk_count: 96,
+  },
+  {
+    id: 105,
+    title: "Infosys Ltd — Annual Report & MD&A FY2025",
+    doc_type: "annual_report",
+    version: 1,
+    chunk_count: 178,
+  },
+  {
+    id: 106,
+    title: "Basel III — Expected Credit Loss (ECL) Staging Guidance",
+    doc_type: "basel_guideline",
+    version: 2,
+    chunk_count: 44,
+  },
+  {
+    id: 107,
+    title: "JSW Steel Ltd — Term Loan Facility Agreement (₹680 Cr)",
+    doc_type: "loan_agreement",
+    version: 2,
+    chunk_count: 51,
+  },
+  {
+    id: 108,
+    title: "Adani Ports & SEZ Ltd — Credit Committee Note (Watchlist Review)",
+    doc_type: "committee_note",
+    version: 1,
+    chunk_count: 33,
+  },
+  {
+    id: 109,
+    title: "ITC Ltd — Statutory Audit Report FY2025",
+    doc_type: "audit_report",
+    version: 1,
+    chunk_count: 40,
+  },
+  {
+    id: 110,
+    title: "RBI Circular — Guidelines on Large Exposures Framework",
+    doc_type: "rbi_circular",
+    version: 1,
+    chunk_count: 29,
+  },
 ];
 
 // --- M2 Agents -------------------------------------------------------------
@@ -80,13 +189,24 @@ const agentRoster = () => ({
   ],
 });
 
-const DECISIONS = ["Approve", "Approve with conditions", "Refer to committee", "Decline", "Approve with conditions"];
+const DECISIONS = [
+  "Approve",
+  "Approve with conditions",
+  "Refer to committee",
+  "Decline",
+  "Approve with conditions",
+];
 const agentRuns = () => ({
   runs: COMPANIES.slice(0, 8).map((c, i) => ({
     run_id: `AGT-${2600 + i}`,
     goal: `Assess creditworthiness for a term loan — ${c.name}`,
     company_ref: c.ref,
-    decision: c.status === "rejected" ? "Decline" : c.grade === "Watch" ? "Refer to committee" : DECISIONS[i % DECISIONS.length],
+    decision:
+      c.status === "rejected"
+        ? "Decline"
+        : c.grade === "Watch"
+          ? "Refer to committee"
+          : DECISIONS[i % DECISIONS.length],
     confidence: pct(0.72 + (c.score - 566) / 900),
     agents: 12,
     created_at: daysAgo(i),
@@ -116,14 +236,70 @@ const memoryStats = () => ({
 // --- M4 Prompts ------------------------------------------------------------
 
 const prompts = () => [
-  { id: 1, key: "credit_memo_draft", name: "Credit Memo Draft", task: "credit_memo", current_version: 7, deployed_version: 6 },
-  { id: 2, key: "financial_spreading", name: "Financial Spreading & Ratios", task: "financial_analysis", current_version: 5, deployed_version: 5 },
-  { id: 3, key: "covenant_check", name: "Covenant Compliance Check", task: "monitoring", current_version: 4, deployed_version: 4 },
-  { id: 4, key: "fraud_narrative", name: "Fraud/AML Alert Narrative", task: "fraud", current_version: 3, deployed_version: 2 },
-  { id: 5, key: "esg_assessment", name: "ESG Risk Assessment", task: "esg", current_version: 6, deployed_version: 6 },
-  { id: 6, key: "committee_brief", name: "Credit Committee Brief", task: "report", current_version: 8, deployed_version: 7 },
-  { id: 7, key: "regulatory_qa", name: "Regulatory Q&A (RBI/Basel)", task: "compliance", current_version: 4, deployed_version: 4 },
-  { id: 8, key: "sector_outlook", name: "Sector Outlook Summary", task: "research", current_version: 3, deployed_version: 3 },
+  {
+    id: 1,
+    key: "credit_memo_draft",
+    name: "Credit Memo Draft",
+    task: "credit_memo",
+    current_version: 7,
+    deployed_version: 6,
+  },
+  {
+    id: 2,
+    key: "financial_spreading",
+    name: "Financial Spreading & Ratios",
+    task: "financial_analysis",
+    current_version: 5,
+    deployed_version: 5,
+  },
+  {
+    id: 3,
+    key: "covenant_check",
+    name: "Covenant Compliance Check",
+    task: "monitoring",
+    current_version: 4,
+    deployed_version: 4,
+  },
+  {
+    id: 4,
+    key: "fraud_narrative",
+    name: "Fraud/AML Alert Narrative",
+    task: "fraud",
+    current_version: 3,
+    deployed_version: 2,
+  },
+  {
+    id: 5,
+    key: "esg_assessment",
+    name: "ESG Risk Assessment",
+    task: "esg",
+    current_version: 6,
+    deployed_version: 6,
+  },
+  {
+    id: 6,
+    key: "committee_brief",
+    name: "Credit Committee Brief",
+    task: "report",
+    current_version: 8,
+    deployed_version: 7,
+  },
+  {
+    id: 7,
+    key: "regulatory_qa",
+    name: "Regulatory Q&A (RBI/Basel)",
+    task: "compliance",
+    current_version: 4,
+    deployed_version: 4,
+  },
+  {
+    id: 8,
+    key: "sector_outlook",
+    name: "Sector Outlook Summary",
+    task: "research",
+    current_version: 3,
+    deployed_version: 3,
+  },
 ];
 
 // --- M5 Eval ---------------------------------------------------------------
@@ -186,7 +362,14 @@ const reportTypes = () => ({
   ],
 });
 
-const REPORT_KIND = ["Credit Memo", "Risk Assessment", "Committee Brief", "Due Diligence", "Portfolio Review", "Financial Analysis"];
+const REPORT_KIND = [
+  "Credit Memo",
+  "Risk Assessment",
+  "Committee Brief",
+  "Due Diligence",
+  "Portfolio Review",
+  "Financial Analysis",
+];
 const reportsList = () => ({
   reports: COMPANIES.slice(0, 8).map((c, i) => ({
     report_id: `RPT-${3300 + i}`,
@@ -200,26 +383,85 @@ const reportsList = () => ({
 // --- M8 Workflows ----------------------------------------------------------
 
 const nodeTypes = () => ({
-  node_types: ["start", "agent", "rag", "api", "connector", "approval", "memory", "condition", "report", "end"],
+  node_types: [
+    "start",
+    "agent",
+    "rag",
+    "api",
+    "connector",
+    "approval",
+    "memory",
+    "condition",
+    "report",
+    "end",
+  ],
 });
 
 const workflows = () => [
-  { id: 1, key: "credit-origination-flow", name: "Credit Origination Flow", version: 5, node_count: 9 },
+  {
+    id: 1,
+    key: "credit-origination-flow",
+    name: "Credit Origination Flow",
+    version: 5,
+    node_count: 9,
+  },
   { id: 2, key: "annual-review-flow", name: "Annual Review Flow", version: 3, node_count: 7 },
-  { id: 3, key: "covenant-monitoring-flow", name: "Covenant Monitoring Flow", version: 4, node_count: 6 },
+  {
+    id: 3,
+    key: "covenant-monitoring-flow",
+    name: "Covenant Monitoring Flow",
+    version: 4,
+    node_count: 6,
+  },
   { id: 4, key: "fraud-escalation-flow", name: "Fraud Escalation Flow", version: 2, node_count: 8 },
   { id: 5, key: "esg-screening-flow", name: "ESG Screening Flow", version: 2, node_count: 5 },
-  { id: 6, key: "committee-packet-flow", name: "Committee Packet Assembly", version: 6, node_count: 10 },
+  {
+    id: 6,
+    key: "committee-packet-flow",
+    name: "Committee Packet Assembly",
+    version: 6,
+    node_count: 10,
+  },
 ];
 
 // --- M9 Chat ---------------------------------------------------------------
 
 const conversations = () => [
-  { conversation_id: 5101, title: "Reliance Industries — refinancing appetite", company_ref: "APP-2026-4201", turns: 6, updated_at: daysAgo(0) },
-  { conversation_id: 5102, title: "Why is Swiggy on the watchlist?", company_ref: "APP-2026-4216", turns: 4, updated_at: daysAgo(1) },
-  { conversation_id: 5103, title: "Adani Ports covenant headroom", company_ref: "APP-2026-4206", turns: 8, updated_at: daysAgo(2) },
-  { conversation_id: 5104, title: "Compare Tata Steel vs JSW Steel leverage", company_ref: "APP-2026-4202", turns: 5, updated_at: daysAgo(3) },
-  { conversation_id: 5105, title: "Infosys — IT sector exposure concentration", company_ref: "APP-2026-4203", turns: 3, updated_at: daysAgo(5) },
+  {
+    conversation_id: 5101,
+    title: "Reliance Industries — refinancing appetite",
+    company_ref: "APP-2026-4201",
+    turns: 6,
+    updated_at: daysAgo(0),
+  },
+  {
+    conversation_id: 5102,
+    title: "Why is Swiggy on the watchlist?",
+    company_ref: "APP-2026-4216",
+    turns: 4,
+    updated_at: daysAgo(1),
+  },
+  {
+    conversation_id: 5103,
+    title: "Adani Ports covenant headroom",
+    company_ref: "APP-2026-4206",
+    turns: 8,
+    updated_at: daysAgo(2),
+  },
+  {
+    conversation_id: 5104,
+    title: "Compare Tata Steel vs JSW Steel leverage",
+    company_ref: "APP-2026-4202",
+    turns: 5,
+    updated_at: daysAgo(3),
+  },
+  {
+    conversation_id: 5105,
+    title: "Infosys — IT sector exposure concentration",
+    company_ref: "APP-2026-4203",
+    turns: 3,
+    updated_at: daysAgo(5),
+  },
 ];
 
 // --- M10 Research ----------------------------------------------------------
@@ -241,7 +483,10 @@ const researchTypes = () => ({
 const RESEARCH: Array<[string, string]> = [
   ["Indian steel sector outlook — margin pressure from imports", "sector_analysis"],
   ["FMCG peer comparison: HUL, ITC, Britannia, Asian Paints", "peer_comparison"],
-  ["Logistics & warehousing benchmarking — Delhivery vs Mahindra Logistics", "industry_benchmarking"],
+  [
+    "Logistics & warehousing benchmarking — Delhivery vs Mahindra Logistics",
+    "industry_benchmarking",
+  ],
   ["RBI monetary policy & repo-rate impact on corporate borrowing costs", "economic_indicators"],
   ["New-age tech lending: Zomato, Swiggy, Nykaa unit economics", "sector_analysis"],
   ["EV two-wheeler supply-chain risk — Ather Energy battery sourcing", "supply_chain"],
@@ -291,7 +536,16 @@ const assetTypes = () => ({
   asset_types: ["prompt", "model", "dataset", "agent", "workflow", "rag_index", "report"],
 });
 
-const GOV_STATES = ["deployed", "approved", "validated", "deployed", "registered", "retired", "deployed", "approved"];
+const GOV_STATES = [
+  "deployed",
+  "approved",
+  "validated",
+  "deployed",
+  "registered",
+  "retired",
+  "deployed",
+  "approved",
+];
 const GOV_ASSETS: Array<[string, string]> = [
   ["prompt", "credit_memo_draft"],
   ["model", "pd_lgd_scorecard"],
@@ -367,12 +621,42 @@ const monitoringDashboard = () => ({
 });
 
 const INCIDENTS: Array<[string, string, string, string]> = [
-  ["embedding_drift", "Embedding drift on annual-report corpus exceeded 0.05 threshold after FY25 filings ingested.", "medium", "open"],
-  ["latency_breach", "P95 RAG answer latency crossed 1200ms during committee-packet batch generation.", "high", "open"],
-  ["hallucination", "Grounding check flagged an unsupported figure in a Swiggy credit-memo draft.", "high", "acknowledged"],
-  ["retrieval_quality", "Retrieval recall dropped on RBI-circular queries after re-chunking.", "medium", "open"],
-  ["feedback_drop", "Analyst feedback score fell below 0.80 on covenant-narrative prompt v4.", "low", "resolved"],
-  ["cost_spike", "Token cost per report rose 22% week-over-week on board-deck generation.", "low", "resolved"],
+  [
+    "embedding_drift",
+    "Embedding drift on annual-report corpus exceeded 0.05 threshold after FY25 filings ingested.",
+    "medium",
+    "open",
+  ],
+  [
+    "latency_breach",
+    "P95 RAG answer latency crossed 1200ms during committee-packet batch generation.",
+    "high",
+    "open",
+  ],
+  [
+    "hallucination",
+    "Grounding check flagged an unsupported figure in a Swiggy credit-memo draft.",
+    "high",
+    "acknowledged",
+  ],
+  [
+    "retrieval_quality",
+    "Retrieval recall dropped on RBI-circular queries after re-chunking.",
+    "medium",
+    "open",
+  ],
+  [
+    "feedback_drop",
+    "Analyst feedback score fell below 0.80 on covenant-narrative prompt v4.",
+    "low",
+    "resolved",
+  ],
+  [
+    "cost_spike",
+    "Token cost per report rose 22% week-over-week on board-deck generation.",
+    "low",
+    "resolved",
+  ],
 ];
 const incidentsList = () => ({
   incidents: INCIDENTS.map(([type, description, severity, status], i) => ({

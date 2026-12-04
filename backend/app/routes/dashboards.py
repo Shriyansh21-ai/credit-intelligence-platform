@@ -46,25 +46,28 @@ def admin(
 @router.get("/analyst")
 def analyst(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     user: User = Depends(require_permission("tasks.view")),
 ):
-    return dashboards.analyst_dashboard(db, user.id)
+    return dashboards.analyst_dashboard(db, user.id, tenant_id=tenant_id)
 
 
 @router.get("/manager")
 def manager(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("approvals.view")),
 ):
-    return dashboards.manager_dashboard(db)
+    return dashboards.manager_dashboard(db, tenant_id=tenant_id)
 
 
 @router.get("/portfolio")
 def portfolio(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("portfolio.view")),
 ):
-    return dashboards.portfolio_dashboard(db)
+    return dashboards.portfolio_dashboard(db, tenant_id=tenant_id)
 
 
 @router.get("/compliance")
@@ -79,6 +82,7 @@ def compliance(
 @router.get("/monitoring")
 def monitoring(
     db: Session = Depends(get_db),
+    tenant_id: int = Depends(get_current_tenant_id),
     _user: User = Depends(require_permission("monitoring.view")),
 ):
-    return dashboards.monitoring_dashboard(db)
+    return dashboards.monitoring_dashboard(db, tenant_id=tenant_id)

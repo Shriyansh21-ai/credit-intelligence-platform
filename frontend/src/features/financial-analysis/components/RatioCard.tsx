@@ -12,12 +12,22 @@ export function RatioCard({ ratio }: { ratio: Ratio }) {
     <div className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-card">
       <div className="flex items-start justify-between gap-2">
         <span className="text-sm font-medium text-foreground">{ratio.label}</span>
-        <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide", cls.badge)}>
+        <span
+          className={cn(
+            "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
+            cls.badge,
+          )}
+        >
           {ratio.status === "unavailable" ? "N/A" : titleCase(ratio.status)}
         </span>
       </div>
 
-      <div className={cn("mt-2 text-2xl font-semibold tracking-tight", unavailable ? "text-muted-foreground" : "text-foreground")}>
+      <div
+        className={cn(
+          "mt-2 text-2xl font-semibold tracking-tight",
+          unavailable ? "text-muted-foreground" : "text-foreground",
+        )}
+      >
         {formatRatioValue(ratio.value, ratio.unit)}
       </div>
 

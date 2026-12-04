@@ -22,14 +22,24 @@ const str = (v: unknown): string => (typeof v === "string" ? v : "");
 const arr = (v: unknown): Json[] => (Array.isArray(v) ? (v as Json[]) : []);
 
 const GRADE_TONE: Record<string, string> = {
-  "A+": "text-emerald-500", A: "text-emerald-500", "A-": "text-emerald-500",
-  "B+": "text-lime-500", B: "text-lime-500", "B-": "text-lime-500",
-  "C+": "text-amber-500", C: "text-amber-500", D: "text-orange-500", F: "text-red-500",
+  "A+": "text-emerald-500",
+  A: "text-emerald-500",
+  "A-": "text-emerald-500",
+  "B+": "text-lime-500",
+  B: "text-lime-500",
+  "B-": "text-lime-500",
+  "C+": "text-amber-500",
+  C: "text-amber-500",
+  D: "text-orange-500",
+  F: "text-red-500",
 };
 
 const SEV_TONE: Record<string, string> = {
-  critical: "text-red-500", high: "text-orange-500", medium: "text-amber-500",
-  low: "text-lime-500", info: "text-muted-foreground",
+  critical: "text-red-500",
+  high: "text-orange-500",
+  medium: "text-amber-500",
+  low: "text-lime-500",
+  info: "text-muted-foreground",
 };
 
 function scoreTone(score: number): string {
@@ -77,7 +87,9 @@ function SecurityDashboardPage() {
             <MetricCard
               label="Security Posture"
               value={`${overall.toFixed(1)}`}
-              sub={<span className={GRADE_TONE[grade] ?? "text-muted-foreground"}>Grade {grade}</span>}
+              sub={
+                <span className={GRADE_TONE[grade] ?? "text-muted-foreground"}>Grade {grade}</span>
+              }
               tone={GRADE_TONE[grade]}
             />
             <MetricCard
@@ -104,7 +116,17 @@ function SecurityDashboardPage() {
 
           {/* Action bar */}
           <div className="flex flex-wrap items-center gap-2">
-            {["full", "owasp", "authz", "tenant", "secrets", "supply_chain", "container", "ai_security", "ml_security"].map((t) => (
+            {[
+              "full",
+              "owasp",
+              "authz",
+              "tenant",
+              "secrets",
+              "supply_chain",
+              "container",
+              "ai_security",
+              "ml_security",
+            ].map((t) => (
               <button
                 key={t}
                 onClick={() => runScan.mutate(t)}
@@ -118,7 +140,10 @@ function SecurityDashboardPage() {
           </div>
 
           {/* Posture dimensions */}
-          <SectionCard title="Posture by dimension" description="Weighted contribution of each security domain to the overall score.">
+          <SectionCard
+            title="Posture by dimension"
+            description="Weighted contribution of each security domain to the overall score."
+          >
             <div className="grid gap-3 md:grid-cols-2">
               {Object.entries(dimensions).map(([name, value]) => {
                 const v = num(value);
@@ -149,7 +174,10 @@ function SecurityDashboardPage() {
             </SectionCard>
 
             {/* Top risks */}
-            <SectionCard title="Top risk register entries" description="Highest inherent-risk items.">
+            <SectionCard
+              title="Top risk register entries"
+              description="Highest inherent-risk items."
+            >
               {topRisks.length === 0 ? (
                 <p className="text-sm text-muted-foreground">No open risks recorded.</p>
               ) : (
@@ -168,7 +196,10 @@ function SecurityDashboardPage() {
           </div>
 
           {/* Compliance matrix */}
-          <SectionCard title="Compliance readiness" description="Readiness across mapped frameworks (SOC 2, ISO 27001, GDPR, PCI DSS, RBI, NIST CSF).">
+          <SectionCard
+            title="Compliance readiness"
+            description="Readiness across mapped frameworks (SOC 2, ISO 27001, GDPR, PCI DSS, RBI, NIST CSF)."
+          >
             <div className="grid gap-3 md:grid-cols-2">
               {frameworks.map((f, i) => {
                 const v = num(f.score);
@@ -200,7 +231,9 @@ function SecurityDashboardPage() {
           {/* Recent scans */}
           <SectionCard title="Recent security scans">
             {recentScans.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No scans run yet. Use the actions above to run one.</p>
+              <p className="text-sm text-muted-foreground">
+                No scans run yet. Use the actions above to run one.
+              </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -219,13 +252,17 @@ function SecurityDashboardPage() {
                         <td className="py-2 pr-3 font-mono text-xs text-muted-foreground">
                           {str(s.created_at) ? new Date(str(s.created_at)).toLocaleString() : "-"}
                         </td>
-                        <td className="py-2 pr-3">{titleCase(str(s.scan_type).replace("_", " "))}</td>
+                        <td className="py-2 pr-3">
+                          {titleCase(str(s.scan_type).replace("_", " "))}
+                        </td>
                         <td className="py-2 pr-3 font-mono">{num(s.score).toFixed(0)}</td>
                         <td className="py-2 pr-3">{str(s.grade)}</td>
                         <td className="py-2">
                           {num(s.findings_count)}
                           {num(s.critical_count) > 0 && (
-                            <span className="ml-1 text-red-500">({num(s.critical_count)} crit)</span>
+                            <span className="ml-1 text-red-500">
+                              ({num(s.critical_count)} crit)
+                            </span>
                           )}
                         </td>
                       </tr>

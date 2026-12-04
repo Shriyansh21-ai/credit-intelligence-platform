@@ -19,7 +19,13 @@ interface Datum {
 }
 
 /** Horizontal-friendly vertical bar chart for categorical counts. */
-export function CountBarChart({ data, color = CHART_COLORS[0] }: { data: Datum[]; color?: string }) {
+export function CountBarChart({
+  data,
+  color = CHART_COLORS[0],
+}: {
+  data: Datum[];
+  color?: string;
+}) {
   if (!data.length) {
     return <p className="text-sm text-muted-foreground">No data.</p>;
   }
@@ -52,7 +58,14 @@ export function CategoryPie({ data }: { data: Datum[] }) {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <PieChart>
-        <Pie data={data} dataKey="value" nameKey="label" innerRadius={45} outerRadius={80} paddingAngle={2}>
+        <Pie
+          data={data}
+          dataKey="value"
+          nameKey="label"
+          innerRadius={45}
+          outerRadius={80}
+          paddingAngle={2}
+        >
           {data.map((_, i) => (
             <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
           ))}

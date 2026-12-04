@@ -17,6 +17,7 @@ from backend.app.models import enterprise_assessment  # noqa: F401
 from backend.app.models import rbac as rbac_model  # noqa: F401
 from backend.app.models.application import Application
 from backend.app.models.application import ApplicationStatusHistory
+from backend.app.models.enterprise_assessment import EnterpriseAssessment
 from backend.app.models.tenancy import Organization, Tenant, TenantMembership
 from backend.app.models.user import User
 from backend.app.routes import applications as application_routes
@@ -248,6 +249,54 @@ class ApplicationApiTest(unittest.TestCase):
             .count(),
             1,
         )
+        db.close()
+
+    def test_foreign_assessment_cannot_be_linked_to_application(self):
+        owner_id = self._user("assessment-owner-a@x.com", "relationship_manager")
+        foreign_id = self._user("assessment-owner-b@x.com", "relationship_manager")
+        db = self.Session()
+        tenant_a = ensure_test_membership(db, owner_id, "assessment-owner-a@x.com")
+        tenant_b = ensure_test_membership(db, foreign_id, "assessment-owner-b@x.com")
+        assessment = EnterpriseAssessment(
+            user_id=foreign_id,
+            company_name="Foreign Assessment",
+            industry="Finance",
+            business_type="Private",
+            years_in_business=5,
+            employee_count=20,
+            enterprise_credit_score=700,
+            probability_of_default=0.05,
+            loss_given_default=0.40,
+            expected_loss=0.02,
+            risk_rating="A",
+            loan_recommendation="Approve",
+            interest_rate_recommendation="10%",
+            loan_tenure_recommendation="36 months",
+            collateral_recommendation="Not required",
+            ai_analysis="tenant-b-only",
+        )
+        db.add(assessment)
+        db.commit()
+        db.refresh(assessment)
+
+        foreign_assessment_id = assessment.id
+        db.close()
+
+        client = self._client(owner_id)
+        response = client.post(
+            "/api/applications",
+            json={
+                "company_name": "Tenant A",
+                "assessment_id": foreign_assessment_id,
+            },
+        )
+        self.assertEqual(response.status_code, 404)
+
+        db = self.Session()
+        tenant_a_apps = db.query(Application).filter(Application.tenant_id == tenant_a).count()
+        tenant_b_apps = db.query(Application).filter(Application.tenant_id == tenant_b).count()
+        self.assertEqual(tenant_a_apps, 0)
+        self.assertEqual(tenant_b_apps, 0)
         db.close()
 
     def test_client_tenant_id_cannot_override_server_membership(self):

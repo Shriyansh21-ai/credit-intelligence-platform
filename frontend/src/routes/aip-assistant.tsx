@@ -5,7 +5,12 @@ import { OpsLayout, SectionCard, useChatAsk, useCreateConversation } from "@/fea
 
 export const Route = createFileRoute("/aip-assistant")({ component: AssistantPage });
 
-interface Turn { role: string; content: string; intent?: string; citations?: any[]; }
+interface Turn {
+  role: string;
+  content: string;
+  intent?: string;
+  citations?: any[];
+}
 
 function AssistantPage() {
   const createConv = useCreateConversation();
@@ -17,8 +22,15 @@ function AssistantPage() {
 
   const ensureConv = (cb: (id: number) => void) => {
     if (conv) return cb(conv);
-    createConv.mutate({ title: "Chat", bindings: company ? { company_ref: company } : {} },
-      { onSuccess: (r) => { setConv(r.conversation_id); cb(r.conversation_id); } });
+    createConv.mutate(
+      { title: "Chat", bindings: company ? { company_ref: company } : {} },
+      {
+        onSuccess: (r) => {
+          setConv(r.conversation_id);
+          cb(r.conversation_id);
+        },
+      },
+    );
   };
 
   const send = () => {
@@ -26,8 +38,18 @@ function AssistantPage() {
     const question = q;
     setTurns((t) => [...t, { role: "user", content: question }]);
     setQ("");
-    ensureConv((id) => ask.mutate({ conversation_id: id, message: question },
-      { onSuccess: (r) => setTurns((t) => [...t, { role: "assistant", content: r.answer, intent: r.intent, citations: r.citations }]) }));
+    ensureConv((id) =>
+      ask.mutate(
+        { conversation_id: id, message: question },
+        {
+          onSuccess: (r) =>
+            setTurns((t) => [
+              ...t,
+              { role: "assistant", content: r.answer, intent: r.intent, citations: r.citations },
+            ]),
+        },
+      ),
+    );
   };
 
   return (
@@ -37,22 +59,47 @@ function AssistantPage() {
     >
       <div className="space-y-4">
         <SectionCard title="Bind a company (optional)">
-          <input className="w-full rounded border bg-background px-3 py-2 text-sm" placeholder="company ref" value={company} onChange={(e) => setCompany(e.target.value)} disabled={!!conv} />
+          <input
+            className="w-full rounded border bg-background px-3 py-2 text-sm"
+            placeholder="company ref"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            disabled={!!conv}
+          />
         </SectionCard>
         <SectionCard title="Conversation">
           <div className="mb-3 max-h-96 space-y-2 overflow-y-auto">
             {turns.map((t, i) => (
               <div key={i} className={t.role === "user" ? "text-right" : ""}>
-                <div className={`inline-block max-w-[85%] rounded-lg px-3 py-2 text-sm ${t.role === "user" ? "bg-primary/20" : "bg-muted"}`}>
+                <div
+                  className={`inline-block max-w-[85%] rounded-lg px-3 py-2 text-sm ${t.role === "user" ? "bg-primary/20" : "bg-muted"}`}
+                >
                   <div className="whitespace-pre-wrap">{t.content}</div>
-                  {t.intent && <div className="mt-1 text-[10px] text-muted-foreground">intent: {t.intent}{t.citations?.length ? ` · ${t.citations.length} citation(s)` : ""}</div>}
+                  {t.intent && (
+                    <div className="mt-1 text-[10px] text-muted-foreground">
+                      intent: {t.intent}
+                      {t.citations?.length ? ` · ${t.citations.length} citation(s)` : ""}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
           </div>
           <div className="flex gap-2">
-            <input className="flex-1 rounded border bg-background px-3 py-2 text-sm" placeholder="Ask anything…" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} />
-            <button className="rounded bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50" disabled={ask.isPending} onClick={send}>Send</button>
+            <input
+              className="flex-1 rounded border bg-background px-3 py-2 text-sm"
+              placeholder="Ask anything…"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && send()}
+            />
+            <button
+              className="rounded bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50"
+              disabled={ask.isPending}
+              onClick={send}
+            >
+              Send
+            </button>
           </div>
         </SectionCard>
       </div>

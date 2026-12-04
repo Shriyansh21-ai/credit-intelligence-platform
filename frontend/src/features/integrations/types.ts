@@ -164,7 +164,17 @@ export interface Customer360 {
   payments: Record<string, unknown> | null;
   bank_analytics: Record<string, unknown> | null;
   collateral: { summary?: CoverageSummary; items?: CollateralItem[] };
-  relationship_network: { nodes: unknown[]; edges: unknown[]; node_count: number; edge_count: number };
+  relationship_network: {
+    nodes: unknown[];
+    edges: unknown[];
+    node_count: number;
+    edge_count: number;
+  };
   timeline: Array<{ at: string; type: string; detail: string }>;
-  completeness: { sources_present: number; sources_total: number; score: number; detail: Record<string, boolean> };
+  completeness: {
+    sources_present: number;
+    sources_total: number;
+    score: number;
+    detail: Record<string, boolean>;
+  };
 }

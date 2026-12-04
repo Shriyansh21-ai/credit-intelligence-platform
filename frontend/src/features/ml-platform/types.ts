@@ -80,13 +80,31 @@ export interface PredictionLog {
 }
 
 export interface MonitoringSummary {
-  prediction_volume: { total: number; success: number; failed: number; cached: number; by_type: Record<string, number> };
+  prediction_volume: {
+    total: number;
+    success: number;
+    failed: number;
+    cached: number;
+    by_type: Record<string, number>;
+  };
   success_rate: number | null;
   failure_rate: number | null;
-  latency_ms: { count: number; avg: number | null; p50: number | null; p95: number | null; p99: number | null; max: number | null };
+  latency_ms: {
+    count: number;
+    avg: number | null;
+    p50: number | null;
+    p95: number | null;
+    p99: number | null;
+    max: number | null;
+  };
   model_confidence: { avg: number | null; low_confidence_share: number | null };
   pd_distribution: { avg: number | null; p50: number | null; p95: number | null };
-  class_distribution: { approved: number; declined: number; approval_rate: number | null; grade_distribution: Record<string, number> };
+  class_distribution: {
+    approved: number;
+    declined: number;
+    approval_rate: number | null;
+    grade_distribution: Record<string, number>;
+  };
   data_quality: { populated_rate: number | null; missing_rate: number | null };
 }
 

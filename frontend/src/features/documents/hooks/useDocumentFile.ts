@@ -26,7 +26,9 @@ export function useDocumentFile(id: number | null) {
         objectUrl = next;
         setUrl(next);
       })
-      .catch((err) => !cancelled && setError(err instanceof Error ? err.message : "Failed to load file"))
+      .catch(
+        (err) => !cancelled && setError(err instanceof Error ? err.message : "Failed to load file"),
+      )
       .finally(() => !cancelled && setLoading(false));
 
     return () => {

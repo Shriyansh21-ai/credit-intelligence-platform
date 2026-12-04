@@ -15,7 +15,13 @@ interface AssessmentFormProps {
   error: string | null;
 }
 
-export function AssessmentForm({ register, errors, onSubmit, loading, error }: AssessmentFormProps) {
+export function AssessmentForm({
+  register,
+  errors,
+  onSubmit,
+  loading,
+  error,
+}: AssessmentFormProps) {
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
@@ -28,7 +34,9 @@ export function AssessmentForm({ register, errors, onSubmit, loading, error }: A
       {(error || hasErrors) && (
         <div className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{error ?? "Please correct the highlighted fields before running the assessment."}</span>
+          <span>
+            {error ?? "Please correct the highlighted fields before running the assessment."}
+          </span>
         </div>
       )}
 

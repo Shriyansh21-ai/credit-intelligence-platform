@@ -14,7 +14,14 @@ interface DocumentCardProps {
   onDelete: () => void;
 }
 
-export function DocumentCard({ document, active, busy, onSelect, onExtract, onDelete }: DocumentCardProps) {
+export function DocumentCard({
+  document,
+  active,
+  busy,
+  onSelect,
+  onExtract,
+  onDelete,
+}: DocumentCardProps) {
   return (
     <div
       onClick={onSelect}
@@ -28,9 +35,12 @@ export function DocumentCard({ document, active, busy, onSelect, onExtract, onDe
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-medium text-foreground">{document.original_filename}</div>
+          <div className="truncate text-sm font-medium text-foreground">
+            {document.original_filename}
+          </div>
           <div className="mt-0.5 text-[11px] text-muted-foreground">
-            {DOCUMENT_TYPE_LABELS[document.document_type]} · {formatBytes(document.size_bytes)} · {formatDate(document.created_at)}
+            {DOCUMENT_TYPE_LABELS[document.document_type]} · {formatBytes(document.size_bytes)} ·{" "}
+            {formatDate(document.created_at)}
           </div>
           <div className="mt-2 flex items-center justify-between">
             <StatusBadge status={document.status} />

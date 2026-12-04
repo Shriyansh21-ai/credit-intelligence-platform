@@ -51,8 +51,13 @@ function AdminDashboardPage() {
               </SectionCard>
             </div>
 
-            <SectionCard title="Audit outcomes" description={`${data.audit.total} total audited events.`}>
-              <CountList data={data.audit.by_status.map((s) => ({ label: s.status, value: s.count }))} />
+            <SectionCard
+              title="Audit outcomes"
+              description={`${data.audit.total} total audited events.`}
+            >
+              <CountList
+                data={data.audit.by_status.map((s) => ({ label: s.status, value: s.count }))}
+              />
             </SectionCard>
           </div>
         )}

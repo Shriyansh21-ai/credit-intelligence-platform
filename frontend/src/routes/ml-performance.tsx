@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/ml-performance")({ component: MLPerforman
 
 function MLPerformancePage() {
   const { data: modelsData, isLoading, error } = useModels();
-  const models = modelsData?.models ?? [];
+  const models = useMemo(() => modelsData?.models ?? [], [modelsData]);
   const [modelId, setModelId] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,8 +38,12 @@ function MLPerformancePage() {
       title="Performance Dashboard"
       description="Model quality against realised outcomes — discrimination, calibration and business KPIs, tracked over time."
     >
-      <StateWrap loading={isLoading} error={(error as Error)?.message ?? null}
-        empty={!isLoading && !models.length} emptyMessage="No models to evaluate yet.">
+      <StateWrap
+        loading={isLoading}
+        error={(error as Error)?.message ?? null}
+        empty={!isLoading && !models.length}
+        emptyMessage="No models to evaluate yet."
+      >
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <select
@@ -65,7 +69,11 @@ function MLPerformancePage() {
           {latest && (
             <>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <MetricCard label="ROC-AUC" value={pct(latest.metrics.roc_auc as number, 1)} tone="text-emerald-500" />
+                <MetricCard
+                  label="ROC-AUC"
+                  value={pct(latest.metrics.roc_auc as number, 1)}
+                  tone="text-emerald-500"
+                />
                 <MetricCard label="KS" value={num(latest.metrics.ks_statistic as number, 3)} />
                 <MetricCard label="Gini" value={num(latest.metrics.gini as number, 3)} />
                 <MetricCard label="Brier" value={num(latest.metrics.brier_score as number, 4)} />
@@ -79,10 +87,19 @@ function MLPerformancePage() {
                 <SectionCard title="Business KPIs (latest evaluation)">
                   <dl className="space-y-2 text-sm">
                     <Row k="Approval rate" v={pct(latest.business_kpis.approval_rate)} />
-                    <Row k="Observed default rate" v={pct(latest.business_kpis.observed_default_rate)} />
-                    <Row k="Bad rate in approved" v={pct(latest.business_kpis.bad_rate_in_approved)} />
+                    <Row
+                      k="Observed default rate"
+                      v={pct(latest.business_kpis.observed_default_rate)}
+                    />
+                    <Row
+                      k="Bad rate in approved"
+                      v={pct(latest.business_kpis.bad_rate_in_approved)}
+                    />
                     <Row k="Expected loss" v={fmtCurrency(latest.business_kpis.expected_loss)} />
-                    <Row k="EL per obligor" v={fmtCurrency(latest.business_kpis.expected_loss_per_obligor)} />
+                    <Row
+                      k="EL per obligor"
+                      v={fmtCurrency(latest.business_kpis.expected_loss_per_obligor)}
+                    />
                     <Row k="Evaluation size" v={String(latest.n_samples)} />
                   </dl>
                 </SectionCard>
@@ -98,7 +115,9 @@ function MLPerformancePage() {
                           <span className="text-muted-foreground">
                             {r.note ? titleCase(r.note.slice(0, 32)) : `#${r.id}`}
                           </span>
-                          <span className="font-mono text-foreground">{pct(r.metrics.roc_auc as number, 1)}</span>
+                          <span className="font-mono text-foreground">
+                            {pct(r.metrics.roc_auc as number, 1)}
+                          </span>
                         </li>
                       ))}
                     </ul>

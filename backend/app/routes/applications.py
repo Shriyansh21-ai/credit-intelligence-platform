@@ -33,6 +33,7 @@ from backend.app.services import lifecycle
 from backend.app.services.lifecycle.service import (
     find_application_for_tenant,
     get_timeline,
+    ApplicationOwnershipError,
     serialize,
 )
 from backend.app.services.lifecycle.state_machine import (
@@ -63,21 +64,27 @@ def create_application(
     tenant_id: int = Depends(get_current_tenant_id),
     actor: User = Depends(require_permission("applications.create")),
 ):
-    app = lifecycle.create_application(
-        db,
-        actor=actor,
-        tenant_id=tenant_id,
-        company_name=payload.company_name,
-        industry=payload.industry,
-        gstin=payload.gstin,
-        pan=payload.pan,
-        requested_amount=payload.requested_amount,
-        loan_purpose=payload.loan_purpose,
-        tenure_months=payload.tenure_months,
-        assessment_id=payload.assessment_id,
-        assigned_to=payload.assigned_to,
-        request=request,
-    )
+    try:
+        app = lifecycle.create_application(
+            db,
+            actor=actor,
+            tenant_id=tenant_id,
+            company_name=payload.company_name,
+            industry=payload.industry,
+            gstin=payload.gstin,
+            pan=payload.pan,
+            requested_amount=payload.requested_amount,
+            loan_purpose=payload.loan_purpose,
+            tenure_months=payload.tenure_months,
+            assessment_id=payload.assessment_id,
+            assigned_to=payload.assigned_to,
+            request=request,
+        )
+    except ApplicationOwnershipError as exc:
+        raise HTTPException(
+            status_code=http_status.HTTP_404_NOT_FOUND,
+            detail="Assessment not found",
+        ) from exc
     return serialize(app)
 
 
@@ -160,6 +167,18 @@ def update_application(
 ):
     app = _get_app(db, application_id, tenant_id)
     updates = payload.model_dump(exclude_unset=True)
+    if "assessment_id" in updates:
+        try:
+            lifecycle.require_assessment_for_tenant(
+                db,
+                assessment_id=updates["assessment_id"],
+                tenant_id=tenant_id,
+            )
+        except ApplicationOwnershipError as exc:
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="Assessment not found",
+            ) from exc
     for field, value in updates.items():
         setattr(app, field, value)
     db.commit()

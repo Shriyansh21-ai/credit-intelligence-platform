@@ -32,10 +32,16 @@ function MLInferencePage() {
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <MetricCard label="Predictions" value={s.prediction_volume.total} />
-              <MetricCard label="Success Rate" value={pct(s.success_rate, 1)}
-                tone={s.success_rate === 1 ? "text-emerald-500" : "text-amber-500"} />
+              <MetricCard
+                label="Success Rate"
+                value={pct(s.success_rate, 1)}
+                tone={s.success_rate === 1 ? "text-emerald-500" : "text-amber-500"}
+              />
               <MetricCard label="Latency p95" value={ms(s.latency_ms.p95)} />
-              <MetricCard label="Approval Rate" value={pct(s.class_distribution.approval_rate, 1)} />
+              <MetricCard
+                label="Approval Rate"
+                value={pct(s.class_distribution.approval_rate, 1)}
+              />
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
@@ -86,7 +92,9 @@ function MLInferencePage() {
                           <td className="py-2 pr-3 font-mono">{p.risk_score ?? "-"}</td>
                           <td className="py-2 pr-3">{p.risk_grade ?? "-"}</td>
                           <td className="py-2 pr-3">{ms(p.latency_ms)}</td>
-                          <td className="py-2 pr-3 text-xs text-muted-foreground">{p.inference_mode}</td>
+                          <td className="py-2 pr-3 text-xs text-muted-foreground">
+                            {p.inference_mode}
+                          </td>
                         </tr>
                       ))}
                     </tbody>

@@ -25,7 +25,9 @@ export function AssessmentResult({ result }: { result: EnterpriseAssessmentResul
     <div id="assessment-result" className="space-y-5">
       <div className="flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-success" />
-        <h2 className="text-base font-semibold tracking-tight text-foreground">Assessment Result</h2>
+        <h2 className="text-base font-semibold tracking-tight text-foreground">
+          Assessment Result
+        </h2>
       </div>
 
       {/* KPI header */}
@@ -91,9 +93,14 @@ export function AssessmentResult({ result }: { result: EnterpriseAssessmentResul
             {Object.entries(RATIO_LABELS).map(([key, label]) => {
               const value = key_ratios[key];
               if (value === undefined) return null;
-              const display = PERCENT_RATIOS.has(key) ? formatPercent(value, 1) : `${value.toFixed(2)}x`;
+              const display = PERCENT_RATIOS.has(key)
+                ? formatPercent(value, 1)
+                : `${value.toFixed(2)}x`;
               return (
-                <div key={key} className="flex items-center justify-between border-b border-border/60 pb-2 text-sm">
+                <div
+                  key={key}
+                  className="flex items-center justify-between border-b border-border/60 pb-2 text-sm"
+                >
                   <dt className="text-muted-foreground">{label}</dt>
                   <dd className="font-semibold text-foreground">{display}</dd>
                 </div>
@@ -106,7 +113,9 @@ export function AssessmentResult({ result }: { result: EnterpriseAssessmentResul
       {/* Deep-dive link into the Phase 3 financial analysis dashboard. */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-5 shadow-card">
         <div>
-          <h3 className="text-sm font-semibold tracking-tight text-foreground">Full Financial Analysis</h3>
+          <h3 className="text-sm font-semibold tracking-tight text-foreground">
+            Full Financial Analysis
+          </h3>
           <p className="mt-1 text-xs text-muted-foreground">
             20 ratios, seven health dimensions, insights, risk flags and recommendations.
           </p>

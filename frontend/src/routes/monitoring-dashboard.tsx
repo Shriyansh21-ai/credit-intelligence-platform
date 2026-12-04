@@ -12,7 +12,9 @@ import {
   useMonitoringOps,
 } from "@/features/operations";
 
-export const Route = createFileRoute("/monitoring-dashboard")({ component: MonitoringDashboardPage });
+export const Route = createFileRoute("/monitoring-dashboard")({
+  component: MonitoringDashboardPage,
+});
 
 function MonitoringDashboardPage() {
   const { data, isLoading, error } = useMonitoringOps();
@@ -26,15 +28,21 @@ function MonitoringDashboardPage() {
         {data && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
-              <MetricCard label="Open Alerts" value={data.totals.open_alerts}
-                tone={data.totals.open_alerts ? "text-red-500" : undefined} />
+              <MetricCard
+                label="Open Alerts"
+                value={data.totals.open_alerts}
+                tone={data.totals.open_alerts ? "text-red-500" : undefined}
+              />
               <MetricCard label="Alert Categories" value={data.by_category.length} />
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
               <SectionCard title="By category">
                 <CategoryPie
-                  data={data.by_category.map((c) => ({ label: titleCase(c.category), value: c.count }))}
+                  data={data.by_category.map((c) => ({
+                    label: titleCase(c.category),
+                    value: c.count,
+                  }))}
                 />
               </SectionCard>
               <SectionCard title="By severity">

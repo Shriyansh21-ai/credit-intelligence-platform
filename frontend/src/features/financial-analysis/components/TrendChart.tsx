@@ -95,11 +95,17 @@ export function TrendChart({ trends }: { trends: Trends }) {
         <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
           {metric.cagr !== null && (
             <span>
-              CAGR: <span className="font-medium text-foreground">{(metric.cagr * 100).toFixed(1)}%</span>
+              CAGR:{" "}
+              <span className="font-medium text-foreground">{(metric.cagr * 100).toFixed(1)}%</span>
             </span>
           )}
-          <span className={cn("capitalize", metric.direction === "declining" && "text-destructive")}>
-            Direction: <span className="font-medium text-foreground">{metric.direction.replace(/_/g, " ")}</span>
+          <span
+            className={cn("capitalize", metric.direction === "declining" && "text-destructive")}
+          >
+            Direction:{" "}
+            <span className="font-medium text-foreground">
+              {metric.direction.replace(/_/g, " ")}
+            </span>
           </span>
         </div>
       )}

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { API_BASE } from "@/lib/http";
 
-export const Route = createFileRoute('/login')({
+export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
@@ -73,7 +73,10 @@ function LoginPage() {
           Login
         </button>
         <p className="text-sm text-muted-foreground">
-          Don’t have an account? <a href="/signup" className="text-primary underline">Sign up</a>
+          Don’t have an account?{" "}
+          <a href="/signup" className="text-primary underline">
+            Sign up
+          </a>
         </p>
       </div>
     </div>

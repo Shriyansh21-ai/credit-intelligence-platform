@@ -26,9 +26,7 @@ export function useFinancialAnalysis(assessmentId?: number): State {
     let cancelled = false;
     setState((s) => ({ ...s, loading: true, error: null }));
 
-    const analysisPromise = assessmentId
-      ? getAnalysis(assessmentId)
-      : getLatestAnalysis();
+    const analysisPromise = assessmentId ? getAnalysis(assessmentId) : getLatestAnalysis();
 
     Promise.all([
       analysisPromise,

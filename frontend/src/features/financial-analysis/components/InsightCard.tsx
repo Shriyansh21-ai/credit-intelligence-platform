@@ -18,7 +18,12 @@ export function InsightCard({ insight }: { insight: Insight }) {
 
   return (
     <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-card">
-      <div className={cn("mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", cls.badge)}>
+      <div
+        className={cn(
+          "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+          cls.badge,
+        )}
+      >
         <Icon className="h-4 w-4" />
       </div>
       <div className="min-w-0">

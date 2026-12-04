@@ -51,9 +51,13 @@ function MLStressPage() {
           <SectionCard title="How to run a stress test">
             <p className="text-sm text-muted-foreground">
               Stress tests run over a portfolio of positions via{" "}
-              <code className="rounded bg-muted px-1 py-0.5 text-xs">POST /api/ml/stress-ml/run</code> (single
-              scenario across severities) or{" "}
-              <code className="rounded bg-muted px-1 py-0.5 text-xs">POST /api/ml/stress-ml/run-all</code>{" "}
+              <code className="rounded bg-muted px-1 py-0.5 text-xs">
+                POST /api/ml/stress-ml/run
+              </code>{" "}
+              (single scenario across severities) or{" "}
+              <code className="rounded bg-muted px-1 py-0.5 text-xs">
+                POST /api/ml/stress-ml/run-all
+              </code>{" "}
               (every scenario, ranked by projected expected-loss impact). Each returns the baseline
               portfolio default rate and expected loss alongside the stressed cases.
             </p>

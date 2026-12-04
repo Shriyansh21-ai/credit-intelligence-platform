@@ -253,13 +253,7 @@ export const kpiSparklines: Record<string, number[]> = {
 /** Human-readable comparison window shown under each KPI value. */
 export const KPI_COMPARE_LABEL = "vs prior 30 days";
 
-export type ActivityKind =
-  | "decision"
-  | "fraud"
-  | "workflow"
-  | "model"
-  | "alert"
-  | "report";
+export type ActivityKind = "decision" | "fraud" | "workflow" | "model" | "alert" | "report";
 
 export interface ActivityItem {
   id: string;

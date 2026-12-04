@@ -44,8 +44,10 @@ function FeatureImportancePage() {
       description="The model's global feature importances and the configurable model registry. No model is trained yet — every model runs a deterministic, explainable estimator until real ML is plugged in."
     >
       <div className="space-y-6">
-        <SectionCard title="Model registry"
-          description="Selectable risk models. Business logic depends only on the interface, so new algorithms drop in without code changes.">
+        <SectionCard
+          title="Model registry"
+          description="Selectable risk models. Business logic depends only on the interface, so new algorithms drop in without code changes."
+        >
           <StateWrap loading={models.isLoading} error={(models.error as Error)?.message || null}>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {(models.data?.models ?? []).map((m) => (
@@ -59,10 +61,24 @@ function FeatureImportancePage() {
                     )}
                   </div>
                   <div className="mt-2 flex gap-2 text-[11px]">
-                    <span className={cn("rounded px-1.5 py-0.5", m.trained ? "bg-emerald-500/15 text-emerald-500" : "bg-muted text-muted-foreground")}>
+                    <span
+                      className={cn(
+                        "rounded px-1.5 py-0.5",
+                        m.trained
+                          ? "bg-emerald-500/15 text-emerald-500"
+                          : "bg-muted text-muted-foreground",
+                      )}
+                    >
                       {m.trained ? "Trained" : "Deterministic"}
                     </span>
-                    <span className={cn("rounded px-1.5 py-0.5", m.backend_available ? "bg-sky-500/15 text-sky-500" : "bg-muted text-muted-foreground")}>
+                    <span
+                      className={cn(
+                        "rounded px-1.5 py-0.5",
+                        m.backend_available
+                          ? "bg-sky-500/15 text-sky-500"
+                          : "bg-muted text-muted-foreground",
+                      )}
+                    >
                       backend {m.backend_available ? "available" : "absent"}
                     </span>
                   </div>
@@ -72,8 +88,10 @@ function FeatureImportancePage() {
           </StateWrap>
         </SectionCard>
 
-        <SectionCard title="Global feature importance"
-          description="Relative influence of each driver on the risk model.">
+        <SectionCard
+          title="Global feature importance"
+          description="Relative influence of each driver on the risk model."
+        >
           <StateWrap
             loading={idLoading || prediction.isLoading}
             error={idError || (prediction.error as Error)?.message || null}
@@ -81,7 +99,12 @@ function FeatureImportancePage() {
           >
             <div className="space-y-3">
               {ranked.map(([feature, v]) => (
-                <Bar key={feature} label={titleCase(feature)} display={pct(v, 1)} fraction={v / max} />
+                <Bar
+                  key={feature}
+                  label={titleCase(feature)}
+                  display={pct(v, 1)}
+                  fraction={v / max}
+                />
               ))}
             </div>
           </StateWrap>

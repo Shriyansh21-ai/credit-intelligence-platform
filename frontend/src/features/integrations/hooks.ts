@@ -10,8 +10,7 @@ export const useConnectors = () =>
 export const useOverview = () =>
   useQuery({ queryKey: [KEY, "overview"], queryFn: api.getOverview });
 
-export const useHealth = () =>
-  useQuery({ queryKey: [KEY, "health"], queryFn: api.getHealth });
+export const useHealth = () => useQuery({ queryKey: [KEY, "health"], queryFn: api.getHealth });
 
 export const useCallLogs = (limit = 100) =>
   useQuery({ queryKey: [KEY, "call-logs", limit], queryFn: () => api.getCallLogs(limit) });
@@ -71,8 +70,7 @@ export const useCustomer360 = (entityRef: string | null) =>
     enabled: !!entityRef,
   });
 
-export const useApiKeys = () =>
-  useQuery({ queryKey: [KEY, "api-keys"], queryFn: api.getApiKeys });
+export const useApiKeys = () => useQuery({ queryKey: [KEY, "api-keys"], queryFn: api.getApiKeys });
 
 export const useCreateApiKey = () => {
   const qc = useQueryClient();

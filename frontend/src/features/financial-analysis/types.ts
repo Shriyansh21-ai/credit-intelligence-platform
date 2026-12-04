@@ -6,13 +6,7 @@
  * `/analysis/*` routes.
  */
 
-export type HealthStatus =
-  | "excellent"
-  | "good"
-  | "moderate"
-  | "weak"
-  | "critical"
-  | "unavailable";
+export type HealthStatus = "excellent" | "good" | "moderate" | "weak" | "critical" | "unavailable";
 
 export type Sentiment = "positive" | "neutral" | "negative";
 export type Severity = "critical" | "high" | "medium" | "low";

@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, titleCase,
-  useCommitteeAnalytics, useCommittees, useMeetings,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  titleCase,
+  useCommitteeAnalytics,
+  useCommittees,
+  useMeetings,
 } from "@/features/banking-os";
 
 export const Route = createFileRoute("/committee-workspace")({ component: CommitteeWorkspacePage });
@@ -17,7 +23,11 @@ function CommitteeWorkspacePage() {
   const a = analytics.data as any;
 
   const statusTone = (s: string) =>
-    s === "closed" ? "text-muted-foreground" : s === "in_session" ? "text-emerald-500" : "text-amber-500";
+    s === "closed"
+      ? "text-muted-foreground"
+      : s === "in_session"
+        ? "text-emerald-500"
+        : "text-amber-500";
 
   return (
     <OpsLayout
@@ -25,7 +35,10 @@ function CommitteeWorkspacePage() {
       description="Collaborative committee review — committees, meetings, agendas, weighted voting with digital signatures, minutes and decision analytics."
     >
       <div className="space-y-6">
-        <StateWrap loading={analytics.isLoading} error={(analytics.error as Error)?.message ?? null}>
+        <StateWrap
+          loading={analytics.isLoading}
+          error={(analytics.error as Error)?.message ?? null}
+        >
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <MetricCard label="Committees" value={String(a?.committees ?? 0)} />
             <MetricCard label="Meetings" value={String(a?.meetings ?? 0)} />
@@ -42,9 +55,14 @@ function CommitteeWorkspacePage() {
               <div className="space-y-2 text-sm">
                 {cs.length === 0 && <p className="text-muted-foreground">No committees yet.</p>}
                 {cs.map((c: any) => (
-                  <div key={c.id} className="flex justify-between rounded-md border border-border/60 p-2">
+                  <div
+                    key={c.id}
+                    className="flex justify-between rounded-md border border-border/60 p-2"
+                  >
                     <span className="font-medium text-foreground">{c.name}</span>
-                    <span className="text-xs text-muted-foreground">quorum {c.quorum} · {(c.members ?? []).length} members</span>
+                    <span className="text-xs text-muted-foreground">
+                      quorum {c.quorum} · {(c.members ?? []).length} members
+                    </span>
                   </div>
                 ))}
               </div>
@@ -54,9 +72,14 @@ function CommitteeWorkspacePage() {
               <div className="space-y-2 text-sm">
                 {ms.length === 0 && <p className="text-muted-foreground">No meetings scheduled.</p>}
                 {ms.map((m: any) => (
-                  <div key={m.id} className="flex justify-between rounded-md border border-border/60 p-2">
+                  <div
+                    key={m.id}
+                    className="flex justify-between rounded-md border border-border/60 p-2"
+                  >
                     <span className="font-medium text-foreground">{m.title}</span>
-                    <span className={`text-xs ${statusTone(m.status)}`}>{titleCase(m.status.replace(/_/g, " "))}</span>
+                    <span className={`text-xs ${statusTone(m.status)}`}>
+                      {titleCase(m.status.replace(/_/g, " "))}
+                    </span>
                   </div>
                 ))}
               </div>

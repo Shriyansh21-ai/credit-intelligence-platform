@@ -18,7 +18,8 @@ export const takeSnapshot = () => apiPost<Json>("/api/sec/posture/snapshot", {})
 export const getThreatModel = () => apiGet<Json>("/api/sec/threat");
 export const getStride = () => apiGet<Json>("/api/sec/threat/stride");
 export const getAttackSurface = () => apiGet<Json>("/api/sec/threat/attack-surface");
-export const getAttackTrees = () => apiGet<{ attack_trees: Json[] }>("/api/sec/threat/attack-trees");
+export const getAttackTrees = () =>
+  apiGet<{ attack_trees: Json[] }>("/api/sec/threat/attack-trees");
 
 // -- OWASP (M2) -------------------------------------------------------------
 export const getOwasp = () => apiGet<Json>("/api/sec/owasp");

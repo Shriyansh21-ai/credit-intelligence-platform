@@ -1,12 +1,6 @@
 /** Presentation helpers for the financial analysis dashboard. */
 
-import type {
-  HealthStatus,
-  Priority,
-  RatioUnit,
-  Sentiment,
-  Severity,
-} from "./types";
+import type { HealthStatus, Priority, RatioUnit, Sentiment, Severity } from "./types";
 
 export type Tone = "positive" | "warning" | "negative" | "neutral";
 
@@ -75,9 +69,7 @@ export const TONE_CLASS: Record<Tone, { text: string; bg: string; badge: string 
 };
 
 export function titleCase(value: string): string {
-  return value
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 export function formatCurrency(value: number): string {

@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { MetricCard, OpsLayout, SectionCard, StateWrap, useIncidents, useMonitoringDashboard, useRunMonitoring } from "@/features/ai-platform";
+import {
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  useIncidents,
+  useMonitoringDashboard,
+  useRunMonitoring,
+} from "@/features/ai-platform";
 import { Button } from "@/components/ui/button";
 import { statusText } from "@/lib/status";
 
@@ -24,7 +32,12 @@ function MonitoringPage() {
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <div className="text-sm">Health: <span className={`font-semibold ${statusText((dash.data as any)?.health)}`}>{(dash.data as any)?.health ?? "—"}</span></div>
+          <div className="text-sm">
+            Health:{" "}
+            <span className={`font-semibold ${statusText((dash.data as any)?.health)}`}>
+              {(dash.data as any)?.health ?? "—"}
+            </span>
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <MetricCard label="Hallucination" value={m.hallucination ?? "—"} />
@@ -34,15 +47,29 @@ function MonitoringPage() {
           <MetricCard label="Cost (USD)" value={m.cost ?? "—"} />
           <MetricCard label="Feedback score" value={m.feedback_score ?? "—"} />
           <MetricCard label="Drift" value={m.drift ?? "—"} />
-          <MetricCard label="Open incidents" value={(dash.data as any)?.open_incident_count ?? "—"} />
+          <MetricCard
+            label="Open incidents"
+            value={(dash.data as any)?.open_incident_count ?? "—"}
+          />
         </div>
         <SectionCard title="Incidents">
-          <StateWrap loading={incidents.isLoading} empty={!(incidents.data as any)?.incidents?.length} emptyMessage="No AI incidents.">
+          <StateWrap
+            loading={incidents.isLoading}
+            empty={!(incidents.data as any)?.incidents?.length}
+            emptyMessage="No AI incidents."
+          >
             <ul className="space-y-1 text-sm">
               {((incidents.data as any)?.incidents ?? []).map((i: any) => (
-                <li key={i.incident_id} className="flex justify-between border-b border-border/50 py-1">
-                  <span>{i.type} <span className="text-xs text-muted-foreground">{i.description}</span></span>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px]">{i.severity} · {i.status}</span>
+                <li
+                  key={i.incident_id}
+                  className="flex justify-between border-b border-border/50 py-1"
+                >
+                  <span>
+                    {i.type} <span className="text-xs text-muted-foreground">{i.description}</span>
+                  </span>
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px]">
+                    {i.severity} · {i.status}
+                  </span>
                 </li>
               ))}
             </ul>

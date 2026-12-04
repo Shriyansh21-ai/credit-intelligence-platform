@@ -51,25 +51,42 @@ function RiskIntelligencePage() {
         {p && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <MetricCard label="Risk Score" value={p.risk_score} tone={scoreTone(p.risk_score)}
-                sub={`Grade ${p.risk_grade}`} />
-              <MetricCard label="Probability of Default" value={pct(p.probability_of_default, 2)}
-                tone={gradeTone(p.risk_grade)} />
-              <MetricCard label="Decision" value={p.approval ? "Approve" : "Refer / Decline"}
-                tone={p.approval ? "text-emerald-500" : "text-red-500"} />
-              <MetricCard label="Model" value={p.model_metadata.algorithm}
-                sub={p.model_metadata.inference_mode.replace(/_/g, " ")} />
+              <MetricCard
+                label="Risk Score"
+                value={p.risk_score}
+                tone={scoreTone(p.risk_score)}
+                sub={`Grade ${p.risk_grade}`}
+              />
+              <MetricCard
+                label="Probability of Default"
+                value={pct(p.probability_of_default, 2)}
+                tone={gradeTone(p.risk_grade)}
+              />
+              <MetricCard
+                label="Decision"
+                value={p.approval ? "Approve" : "Refer / Decline"}
+                tone={p.approval ? "text-emerald-500" : "text-red-500"}
+              />
+              <MetricCard
+                label="Model"
+                value={p.model_metadata.algorithm}
+                sub={p.model_metadata.inference_mode.replace(/_/g, " ")}
+              />
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              <SectionCard title="Top risk drivers"
-                description="Signals increasing this borrower's risk.">
+              <SectionCard
+                title="Top risk drivers"
+                description="Signals increasing this borrower's risk."
+              >
                 <ul className="space-y-3">
                   {(explanation.data?.top_positive_contributors ?? []).slice(0, 5).map((c) => (
                     <li key={c.feature} className="text-sm">
                       <div className="flex justify-between gap-2">
                         <span className="text-foreground">{c.label}</span>
-                        <span className="font-mono text-red-500">+{Math.abs(c.impact_pp).toFixed(1)}%</span>
+                        <span className="font-mono text-red-500">
+                          +{Math.abs(c.impact_pp).toFixed(1)}%
+                        </span>
                       </div>
                       <p className="text-xs text-muted-foreground">{c.narrative}</p>
                     </li>
@@ -80,14 +97,18 @@ function RiskIntelligencePage() {
                 </ul>
               </SectionCard>
 
-              <SectionCard title="Top mitigants"
-                description="Signals reducing this borrower's risk.">
+              <SectionCard
+                title="Top mitigants"
+                description="Signals reducing this borrower's risk."
+              >
                 <ul className="space-y-3">
                   {(explanation.data?.top_negative_contributors ?? []).slice(0, 5).map((c) => (
                     <li key={c.feature} className="text-sm">
                       <div className="flex justify-between gap-2">
                         <span className="text-foreground">{c.label}</span>
-                        <span className="font-mono text-emerald-500">−{Math.abs(c.impact_pp).toFixed(1)}%</span>
+                        <span className="font-mono text-emerald-500">
+                          −{Math.abs(c.impact_pp).toFixed(1)}%
+                        </span>
                       </div>
                       <p className="text-xs text-muted-foreground">{c.narrative}</p>
                     </li>
@@ -96,14 +117,19 @@ function RiskIntelligencePage() {
               </SectionCard>
             </div>
 
-            <SectionCard title="Early-warning alerts"
-              description="Deterioration signals detected on this exposure.">
+            <SectionCard
+              title="Early-warning alerts"
+              description="Deterioration signals detected on this exposure."
+            >
               {(alerts.data?.alerts ?? []).length === 0 ? (
                 <p className="text-sm text-muted-foreground">No active alerts.</p>
               ) : (
                 <ul className="space-y-2">
                   {(alerts.data?.alerts ?? []).map((a, i) => (
-                    <li key={i} className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
+                    <li
+                      key={i}
+                      className="flex items-start justify-between gap-3 rounded-lg border border-border p-3"
+                    >
                       <div>
                         <div className="text-sm font-medium text-foreground">{a.title}</div>
                         <div className="text-xs text-muted-foreground">{a.business_impact}</div>

@@ -123,13 +123,22 @@ export function NotificationsMenu() {
                     isUnread && "bg-accent/30",
                   )}
                 >
-                  <span className={cn("mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", SEVERITY_STYLE[n.severity])}>
+                  <span
+                    className={cn(
+                      "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                      SEVERITY_STYLE[n.severity],
+                    )}
+                  >
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm font-medium text-foreground">{n.title}</span>
-                      <span className="shrink-0 text-[10px] text-muted-foreground">{timeAgo(n.created_at)}</span>
+                      <span className="truncate text-sm font-medium text-foreground">
+                        {n.title}
+                      </span>
+                      <span className="shrink-0 text-[10px] text-muted-foreground">
+                        {timeAgo(n.created_at)}
+                      </span>
                     </div>
                     <p className="mt-0.5 text-xs text-muted-foreground">{n.detail}</p>
                   </div>

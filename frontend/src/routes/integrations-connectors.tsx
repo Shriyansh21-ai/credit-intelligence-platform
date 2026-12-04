@@ -33,19 +33,31 @@ function ConnectorsPage() {
   const setMode = useSetMode();
 
   const totals = overview.data?.totals ?? {};
-  const healthByKey = new Map((health.data?.health ?? []).map((h) => [h.category + ":" + h.provider, h]));
+  const healthByKey = new Map(
+    (health.data?.health ?? []).map((h) => [h.category + ":" + h.provider, h]),
+  );
 
   return (
     <OpsLayout
       title="Connector Framework"
       description="Every external system is reached through one common connector interface with authentication, retries, rate limiting, timeouts, a circuit breaker, caching, audit logging and health checks. Switch mock → sandbox → production per connector — no code changes."
     >
-      <StateWrap loading={connectors.isLoading} error={(connectors.error as Error)?.message ?? null}>
+      <StateWrap
+        loading={connectors.isLoading}
+        error={(connectors.error as Error)?.message ?? null}
+      >
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <MetricCard label="Connectors" value={String(connectors.data?.connectors.length ?? 0)} />
+            <MetricCard
+              label="Connectors"
+              value={String(connectors.data?.connectors.length ?? 0)}
+            />
             <MetricCard label="Total Calls" value={String(totals.calls ?? 0)} />
-            <MetricCard label="Success Rate" value={`${((totals.success_rate ?? 0) * 100).toFixed(1)}%`} tone="text-emerald-500" />
+            <MetricCard
+              label="Success Rate"
+              value={`${((totals.success_rate ?? 0) * 100).toFixed(1)}%`}
+              tone="text-emerald-500"
+            />
             <MetricCard label="Cache Hits" value={String(totals.cache_hits ?? 0)} />
           </div>
 
@@ -65,14 +77,21 @@ function ConnectorsPage() {
                   {(connectors.data?.connectors ?? []).map((c) => {
                     const cfg = connectors.data?.configs.find((x) => x.connector_key === c.key);
                     const mode = cfg?.provider_mode ?? "mock";
-                    const h = healthByKey.get((c.category ?? "") + ":" + `${mode}_${c.key.split("_")[0]}`);
+                    const h = healthByKey.get(
+                      (c.category ?? "") + ":" + `${mode}_${c.key.split("_")[0]}`,
+                    );
                     const hStatus =
-                      (health.data?.health ?? []).find((x) => x.provider.includes(c.key.split("_")[0]))?.status ??
-                      "unknown";
+                      (health.data?.health ?? []).find((x) =>
+                        x.provider.includes(c.key.split("_")[0]),
+                      )?.status ?? "unknown";
                     return (
                       <tr key={c.key} className="border-b border-border/50">
-                        <td className="py-2.5 pr-4 font-medium text-foreground">{titleCase(c.key)}</td>
-                        <td className="py-2.5 pr-4 text-muted-foreground">{titleCase(c.category ?? "")}</td>
+                        <td className="py-2.5 pr-4 font-medium text-foreground">
+                          {titleCase(c.key)}
+                        </td>
+                        <td className="py-2.5 pr-4 text-muted-foreground">
+                          {titleCase(c.category ?? "")}
+                        </td>
                         <td className={`py-2.5 pr-4 font-mono ${MODE_TONE[mode] ?? ""}`}>{mode}</td>
                         <td className={`py-2.5 pr-4 ${STATUS_TONE[hStatus] ?? ""}`}>{hStatus}</td>
                         <td className="py-2.5 pr-4">
@@ -119,7 +138,9 @@ function ConnectorsPage() {
                     <tr key={m.provider} className="border-b border-border/50">
                       <td className="py-2 pr-4 font-mono text-foreground">{m.provider}</td>
                       <td className="py-2 pr-4">{m.calls}</td>
-                      <td className="py-2 pr-4 text-emerald-500">{(m.success_rate * 100).toFixed(1)}%</td>
+                      <td className="py-2 pr-4 text-emerald-500">
+                        {(m.success_rate * 100).toFixed(1)}%
+                      </td>
                       <td className="py-2 pr-4">{m.retries}</td>
                       <td className="py-2 pr-4">{m.avg_latency_ms.toFixed(2)}</td>
                       <td className="py-2 pr-4">{m.p95_latency_ms.toFixed(2)}</td>

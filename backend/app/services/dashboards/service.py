@@ -6,7 +6,7 @@ grouped/counted in SQL where practical.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -33,9 +33,12 @@ _PENDING_APPROVAL_STATUSES = [
 _OPEN_TASK_STATUSES = ["open", "in_progress", "blocked"]
 
 
-def _status_counts(db: Session) -> List[Dict[str, Any]]:
+def _status_counts(db: Session, *, tenant_id: Optional[int] = None) -> List[Dict[str, Any]]:
+    q = db.query(Application.status, func.count(Application.id))
+    if tenant_id is not None:
+        q = q.filter(Application.tenant_id == tenant_id)
     rows = (
-        db.query(Application.status, func.count(Application.id))
+        q
         .group_by(Application.status)
         .all()
     )
@@ -46,9 +49,12 @@ def _count(query) -> int:
     return query.count()
 
 
-def _recent_applications(db: Session, limit: int = 8) -> List[Dict[str, Any]]:
+def _recent_applications(db: Session, *, tenant_id: Optional[int] = None, limit: int = 8) -> List[Dict[str, Any]]:
+    q = db.query(Application)
+    if tenant_id is not None:
+        q = q.filter(Application.tenant_id == tenant_id)
     rows = (
-        db.query(Application)
+        q
         .order_by(Application.updated_at.desc(), Application.id.desc())
         .limit(limit)
         .all()
@@ -56,33 +62,46 @@ def _recent_applications(db: Session, limit: int = 8) -> List[Dict[str, Any]]:
     return [serialize_application(a) for a in rows]
 
 
-def _total_exposure(db: Session) -> float:
-    return float(db.query(func.coalesce(func.sum(Application.requested_amount), 0.0)).scalar() or 0.0)
+def _total_exposure(db: Session, *, tenant_id: Optional[int] = None) -> float:
+    q = db.query(func.coalesce(func.sum(Application.requested_amount), 0.0))
+    if tenant_id is not None:
+        q = q.filter(Application.tenant_id == tenant_id)
+    return float(q.scalar() or 0.0)
 
 
 def operations_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
-    total_apps = db.query(func.count(Application.id)).scalar() or 0
+    total_apps = db.query(func.count(Application.id)).filter(Application.tenant_id == tenant_id).scalar() or 0
     pending = (
         db.query(func.count(Application.id))
-        .filter(Application.status.in_(_PENDING_APPROVAL_STATUSES))
+        .filter(Application.tenant_id == tenant_id, Application.status.in_(_PENDING_APPROVAL_STATUSES))
         .scalar()
         or 0
     )
     open_tasks = (
-        db.query(func.count(Task.id)).filter(Task.status.in_(_OPEN_TASK_STATUSES)).scalar() or 0
+        db.query(func.count(Task.id))
+        .join(Application, Task.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id, Task.status.in_(_OPEN_TASK_STATUSES))
+        .scalar()
+        or 0
     )
     open_cov = covenants.count_alerts(db, tenant_id=tenant_id, status="open")
-    open_mon = db.query(func.count(MonitoringAlert.id)).filter(MonitoringAlert.status == "open").scalar() or 0
+    open_mon = (
+        db.query(func.count(MonitoringAlert.id))
+        .join(Application, MonitoringAlert.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id, MonitoringAlert.status == "open")
+        .scalar()
+        or 0
+    )
     return {
         "totals": {
             "applications": total_apps,
             "pending_approvals": pending,
             "open_tasks": open_tasks,
             "open_alerts": open_cov + open_mon,
-            "total_exposure": _total_exposure(db),
+            "total_exposure": _total_exposure(db, tenant_id=tenant_id),
         },
-        "status_breakdown": _status_counts(db),
-        "recent_applications": _recent_applications(db),
+        "status_breakdown": _status_counts(db, tenant_id=tenant_id),
+        "recent_applications": _recent_applications(db, tenant_id=tenant_id),
     }
 
 
@@ -99,15 +118,20 @@ def admin_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     }
 
 
-def analyst_dashboard(db: Session, user_id: int) -> Dict[str, Any]:
-    my_tasks = db.query(Task).filter(Task.owner_id == user_id).all()
+def analyst_dashboard(db: Session, user_id: int, *, tenant_id: Optional[int] = None) -> Dict[str, Any]:
+    task_q = db.query(Task).filter(Task.owner_id == user_id)
+    if tenant_id is not None:
+        task_q = task_q.join(Application, Task.application_id == Application.id).filter(Application.tenant_id == tenant_id)
+    my_tasks = task_q.all()
     by_status: Dict[str, int] = {}
     for t in my_tasks:
         by_status[t.status] = by_status.get(t.status, 0) + 1
 
+    app_q = db.query(Application).filter((Application.assigned_to == user_id) | (Application.user_id == user_id))
+    if tenant_id is not None:
+        app_q = app_q.filter(Application.tenant_id == tenant_id)
     my_apps = (
-        db.query(Application)
-        .filter((Application.assigned_to == user_id) | (Application.user_id == user_id))
+        app_q
         .order_by(Application.updated_at.desc())
         .limit(10)
         .all()
@@ -131,10 +155,10 @@ def analyst_dashboard(db: Session, user_id: int) -> Dict[str, Any]:
     }
 
 
-def manager_dashboard(db: Session) -> Dict[str, Any]:
+def manager_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     pending = (
         db.query(Application)
-        .filter(Application.status.in_(_PENDING_APPROVAL_STATUSES))
+        .filter(Application.tenant_id == tenant_id, Application.status.in_(_PENDING_APPROVAL_STATUSES))
         .order_by(Application.updated_at.desc())
         .all()
     )
@@ -150,13 +174,14 @@ def manager_dashboard(db: Session) -> Dict[str, Any]:
     )
     exposure_by_rating = (
         db.query(Application.risk_rating, func.coalesce(func.sum(Application.requested_amount), 0.0))
+        .filter(Application.tenant_id == tenant_id)
         .group_by(Application.risk_rating)
         .all()
     )
     return {
         "totals": {
             "pending_approvals": len(pending),
-            "total_exposure": _total_exposure(db),
+            "total_exposure": _total_exposure(db, tenant_id=tenant_id),
         },
         "pending_by_stage": [{"stage": k, "count": v} for k, v in pending_by_stage.items()],
         "approval_actions": [{"action": a, "count": c} for a, c in action_rows],
@@ -167,10 +192,11 @@ def manager_dashboard(db: Session) -> Dict[str, Any]:
     }
 
 
-def portfolio_dashboard(db: Session) -> Dict[str, Any]:
+def portfolio_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     def group(column):
         rows = (
             db.query(column, func.count(Application.id), func.coalesce(func.sum(Application.requested_amount), 0.0))
+            .filter(Application.tenant_id == tenant_id)
             .group_by(column)
             .all()
         )
@@ -181,8 +207,8 @@ def portfolio_dashboard(db: Session) -> Dict[str, Any]:
 
     return {
         "totals": {
-            "applications": db.query(func.count(Application.id)).scalar() or 0,
-            "total_exposure": _total_exposure(db),
+            "applications": db.query(func.count(Application.id)).filter(Application.tenant_id == tenant_id).scalar() or 0,
+            "total_exposure": _total_exposure(db, tenant_id=tenant_id),
         },
         "by_status": group(Application.status),
         "by_industry": group(Application.industry),
@@ -231,20 +257,29 @@ def compliance_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
     }
 
 
-def monitoring_dashboard(db: Session) -> Dict[str, Any]:
-    open_mon = db.query(func.count(MonitoringAlert.id)).filter(MonitoringAlert.status == "open").scalar() or 0
+def monitoring_dashboard(db: Session, *, tenant_id: int) -> Dict[str, Any]:
+    scoped = (
+        db.query(MonitoringAlert)
+        .join(Application, MonitoringAlert.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id)
+    )
+    open_mon = scoped.filter(MonitoringAlert.status == "open").with_entities(func.count(MonitoringAlert.id)).scalar() or 0
     by_category = (
         db.query(MonitoringAlert.category, func.count(MonitoringAlert.id))
+        .join(Application, MonitoringAlert.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id)
         .group_by(MonitoringAlert.category)
         .all()
     )
     by_severity = (
         db.query(MonitoringAlert.severity, func.count(MonitoringAlert.id))
+        .join(Application, MonitoringAlert.application_id == Application.id)
+        .filter(Application.tenant_id == tenant_id)
         .group_by(MonitoringAlert.severity)
         .all()
     )
     recent = (
-        db.query(MonitoringAlert).order_by(MonitoringAlert.created_at.desc()).limit(15).all()
+        scoped.order_by(MonitoringAlert.created_at.desc()).limit(15).all()
     )
     return {
         "totals": {"open_alerts": open_mon},

@@ -1,10 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, titleCase, usePortfolioAnalysis,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  titleCase,
+  usePortfolioAnalysis,
 } from "@/features/autonomous-intelligence";
 
-export const Route = createFileRoute("/portfolio-optimization")({ component: PortfolioOptimizationPage });
+export const Route = createFileRoute("/portfolio-optimization")({
+  component: PortfolioOptimizationPage,
+});
 
 function fmt(v: unknown) {
   return typeof v === "number" ? v.toLocaleString(undefined, { maximumFractionDigits: 0 }) : "—";
@@ -45,12 +52,18 @@ function PortfolioOptimizationPage() {
               </SectionCard>
               <SectionCard title="Concentration">
                 <div className="space-y-1 text-sm">
-                  <div className="flex justify-between"><span className="text-muted-foreground">HHI</span>
-                    <span className="font-mono">{r.concentration?.hhi}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Top-name share</span>
-                    <span className="font-mono">{pct(r.concentration?.top_name_share)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Effective names</span>
-                    <span className="font-mono">{r.concentration?.effective_names}</span></div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">HHI</span>
+                    <span className="font-mono">{r.concentration?.hhi}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Top-name share</span>
+                    <span className="font-mono">{pct(r.concentration?.top_name_share)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Effective names</span>
+                    <span className="font-mono">{r.concentration?.effective_names}</span>
+                  </div>
                 </div>
               </SectionCard>
             </div>
@@ -61,9 +74,16 @@ function PortfolioOptimizationPage() {
               ) : (
                 <ul className="space-y-1 text-sm">
                   {(r.limit_breaches as Array<Record<string, any>>).map((b, i) => (
-                    <li key={i} className="flex justify-between rounded-md border border-red-500/30 px-3 py-1.5">
-                      <span>{titleCase(b.type)}: {b.entity}</span>
-                      <span className="font-mono text-red-500">{pct(b.share)} / {pct(b.limit)}</span>
+                    <li
+                      key={i}
+                      className="flex justify-between rounded-md border border-red-500/30 px-3 py-1.5"
+                    >
+                      <span>
+                        {titleCase(b.type)}: {b.entity}
+                      </span>
+                      <span className="font-mono text-red-500">
+                        {pct(b.share)} / {pct(b.limit)}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -72,7 +92,9 @@ function PortfolioOptimizationPage() {
 
             <SectionCard title="Recommendations">
               <ul className="list-disc space-y-1 pl-5 text-sm">
-                {(r.recommendations as string[]).map((rec, i) => <li key={i}>{rec}</li>)}
+                {(r.recommendations as string[]).map((rec, i) => (
+                  <li key={i}>{rec}</li>
+                ))}
               </ul>
             </SectionCard>
           </div>

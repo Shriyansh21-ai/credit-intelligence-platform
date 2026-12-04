@@ -2,7 +2,12 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  MetricCard, OpsLayout, SectionCard, StateWrap, titleCase, useCommandDashboard,
+  MetricCard,
+  OpsLayout,
+  SectionCard,
+  StateWrap,
+  titleCase,
+  useCommandDashboard,
 } from "@/features/autonomous-intelligence";
 
 export const Route = createFileRoute("/command-center")({ component: CommandCenterPage });
@@ -33,9 +38,15 @@ function CommandCenterPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap gap-2">
           {PERSONAS.map((p) => (
-            <button key={p.key} onClick={() => setPersona(p.key)}
-              className={`rounded-full px-4 py-1.5 text-sm ${persona === p.key
-                ? "bg-primary text-primary-foreground" : "border border-border hover:bg-muted"}`}>
+            <button
+              key={p.key}
+              onClick={() => setPersona(p.key)}
+              className={`rounded-full px-4 py-1.5 text-sm ${
+                persona === p.key
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-border hover:bg-muted"
+              }`}
+            >
               {p.label}
             </button>
           ))}
@@ -47,17 +58,32 @@ function CommandCenterPage() {
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <MetricCard label="Companies" value={String(k?.companies ?? 0)} />
                 <MetricCard label="Total exposure" value={fmt(k?.total_exposure)} />
-                <MetricCard label="Expected loss" value={fmt(k?.expected_loss)} tone="text-orange-500" />
-                <MetricCard label="High-risk" value={String(k?.high_risk_count ?? 0)} tone="text-red-500" />
+                <MetricCard
+                  label="Expected loss"
+                  value={fmt(k?.expected_loss)}
+                  tone="text-orange-500"
+                />
+                <MetricCard
+                  label="High-risk"
+                  value={String(k?.high_risk_count ?? 0)}
+                  tone="text-red-500"
+                />
               </div>
 
               {d.watchlist && (
                 <SectionCard title="Watchlist">
                   <ul className="space-y-1 text-sm">
                     {(d.watchlist as Array<Record<string, any>>).map((w, i) => (
-                      <li key={i} className="flex justify-between rounded-md border border-border/60 px-3 py-1.5">
-                        <span>{w.company_ref} · {titleCase(w.industry ?? "")}</span>
-                        <span className="font-mono">{w.rating} · PD {((w.pd ?? 0) * 100).toFixed(1)}%</span>
+                      <li
+                        key={i}
+                        className="flex justify-between rounded-md border border-border/60 px-3 py-1.5"
+                      >
+                        <span>
+                          {w.company_ref} · {titleCase(w.industry ?? "")}
+                        </span>
+                        <span className="font-mono">
+                          {w.rating} · PD {((w.pd ?? 0) * 100).toFixed(1)}%
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -70,7 +96,9 @@ function CommandCenterPage() {
                     {(d.industry_exposure as Array<Record<string, any>>).map((it, i) => (
                       <div key={i} className="flex justify-between">
                         <span className="text-muted-foreground">{titleCase(it.industry)}</span>
-                        <span className="font-mono">{fmt(it.exposure)} ({(it.share * 100).toFixed(0)}%)</span>
+                        <span className="font-mono">
+                          {fmt(it.exposure)} ({(it.share * 100).toFixed(0)}%)
+                        </span>
                       </div>
                     ))}
                   </div>

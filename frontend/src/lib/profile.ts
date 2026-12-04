@@ -120,7 +120,11 @@ function titleCaseFromUsername(username: string): string {
 // Mapping + hook.
 // ---------------------------------------------------------------------------
 
-function buildProfile(data: ProfileResponse | undefined, email: string | null, loading: boolean): Profile {
+function buildProfile(
+  data: ProfileResponse | undefined,
+  email: string | null,
+  loading: boolean,
+): Profile {
   const username = usernameFromEmail(email);
 
   if (data) {
