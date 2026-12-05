@@ -9,6 +9,7 @@
 | [ENTERPRISE_RELEASE_CERTIFICATION](ENTERPRISE_RELEASE_CERTIFICATION.md) | Repository-wide release certification and sign-off. |
 | [RELEASE_READINESS](RELEASE_READINESS.md) | Overall v1.0 release-readiness assessment. |
 | [TEST_REPORT](TEST_REPORT.md) | Full test validation and coverage areas. |
+| [MANUAL_E2E_TEST_REPORT_2026-12-05](MANUAL_E2E_TEST_REPORT_2026-12-05.md) | Manual end-to-end run using a disposable account and synthetic data. |
 | [BENCHMARK_REPORT](BENCHMARK_REPORT.md) | Consolidated performance benchmarks. |
 | [PERFORMANCE_REPORT](PERFORMANCE_REPORT.md) | API and engine latency analysis. |
 | [LOAD_TEST_REPORT](LOAD_TEST_REPORT.md) | Concurrent load testing results. |
