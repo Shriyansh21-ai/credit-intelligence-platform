@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useOnboarding } from "./useOnboarding";
 
@@ -71,7 +71,9 @@ export function OnboardingDialog() {
 
   return (
     <Dialog open={open} onOpenChange={(v) => (v ? setOpen(true) : close())}>
-      <DialogContent className="max-w-lg overflow-hidden p-0" aria-describedby={undefined}>
+      <DialogContent className="max-w-lg overflow-hidden p-0">
+        <DialogTitle className="sr-only">{step.title}</DialogTitle>
+        <DialogDescription className="sr-only">{step.body}</DialogDescription>
         {/* Banner */}
         <div className="bg-gradient-hero px-6 pb-5 pt-7">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-primary shadow-glow">

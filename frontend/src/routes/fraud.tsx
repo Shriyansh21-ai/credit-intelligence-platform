@@ -153,21 +153,31 @@ function FraudDetectionPage() {
                   <div className="text-xs font-medium text-muted-foreground mb-1">Risk Level</div>
                   <div
                     className={cn("inline-flex rounded-md border px-3 py-1 text-sm font-medium", {
-                      "bg-success/10 text-success border-success/20": result.fraud_score < 0.3,
+                      "bg-success/10 text-success border-success/20":
+                        result.fraud_risk === "Low",
                       "bg-warning/10 text-warning border-warning/20":
-                        result.fraud_score >= 0.3 && result.fraud_score < 0.7,
+                        result.fraud_risk === "Medium",
                       "bg-destructive/10 text-destructive border-destructive/20":
-                        result.fraud_score >= 0.7,
+                        result.fraud_risk === "High",
                     })}
                   >
-                    {result.fraud_score < 0.3
-                      ? "Low"
-                      : result.fraud_score < 0.7
-                        ? "Medium"
-                        : "High"}
+                    {result.fraud_risk}
                   </div>
                 </div>
               </div>
+
+              {result.risk_reasons?.length > 0 && (
+                <div>
+                  <div className="text-xs font-medium text-muted-foreground mb-2">
+                    Detection Signals
+                  </div>
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
+                    {result.risk_reasons.map((reason) => (
+                      <li key={reason}>{reason}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {result.ai_analysis && (
                 <div>

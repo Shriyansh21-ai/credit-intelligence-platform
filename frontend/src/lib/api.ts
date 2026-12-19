@@ -358,6 +358,8 @@ export interface FraudCheckResponse {
   fraud_detected: boolean;
   fraud_score: number;
   anomaly_score: number;
+  fraud_risk: "Low" | "Medium" | "High";
+  risk_reasons: string[];
   ai_analysis: string;
 }
 
