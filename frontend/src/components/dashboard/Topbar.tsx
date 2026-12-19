@@ -50,7 +50,24 @@ export function Topbar({ title = "", onMenu }: TopbarProps) {
         </button>
 
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold tracking-tight text-foreground">{title}</div>
+          <div className="flex items-center gap-2">
+            <div className="truncate text-sm font-semibold tracking-tight text-foreground">
+              {title}
+            </div>
+            {/* Always-visible (all breakpoints) indicator so demonstration data
+                is never mistaken for live data. Rendered only when demo mode is
+                on; outside the desktop-only cluster so it is never hidden. */}
+            {demo && (
+              <span
+                role="status"
+                title="Demo mode is on — all dashboards show sample data, not live backend data."
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400"
+              >
+                <FlaskConical className="h-3 w-3" />
+                Demo data
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="hidden items-center gap-3 md:flex">

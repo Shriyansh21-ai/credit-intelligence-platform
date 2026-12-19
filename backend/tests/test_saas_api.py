@@ -5,6 +5,7 @@ import warnings
 
 warnings.filterwarnings("ignore")
 
+from backend.app.models.user import User
 from backend.app.services.saas import tenancy as tsvc
 from backend.tests._saas_helpers import client_for, fresh_session, make_user, seed_all
 
@@ -84,19 +85,38 @@ class SaasApiTest(unittest.TestCase):
         self.assertEqual(r.status_code, 403)
 
     # -- Feature flags -------------------------------------------------
+    def _resolved_tenant(self, uid):
+        """The tenant the auth layer resolves for a user (H-1 isolation key)."""
+        from backend.app.services.saas.provisioning import resolve_user_tenant
+        db = self.Session()
+        try:
+            u = db.query(User).filter(User.id == uid).first()
+            tid = resolve_user_tenant(db, u).id
+            db.commit()
+            return tid
+        finally:
+            db.close()
+
     def test_flags_list_and_evaluate(self):
         c = client_for(self.Session, self.admin)
         self.assertEqual(c.get("/api/saas/flags").status_code, 200)
-        ev = c.get(f"/api/saas/flags/evaluate?tenant_id={self.tid}")
+        # Evaluation resolves the caller's own tenant server-side (H-1); it no
+        # longer accepts a caller-supplied tenant_id.
+        ev = c.get("/api/saas/flags/evaluate")
         self.assertEqual(ev.status_code, 200)
         self.assertIn("white_label", ev.json())
 
     def test_flag_override_api(self):
         c = client_for(self.Session, self.admin)
+        admin_tid = self._resolved_tenant(self.admin)
+        # Setting an override is a privileged flags.manage operation that names
+        # the target tenant explicitly; here we target the admin's own tenant.
         r = c.post("/api/saas/flags/customer360_v2/override",
-                   json={"tenant_id": self.tid, "enabled": True})
+                   json={"tenant_id": admin_tid, "enabled": True})
         self.assertEqual(r.status_code, 200)
-        g = c.get(f"/api/saas/flags/customer360_v2?tenant_id={self.tid}")
+        # The override is observed because evaluation resolves the caller's own
+        # tenant (H-1) — no tenant_id query param is supplied or honored.
+        g = c.get("/api/saas/flags/customer360_v2")
         self.assertTrue(g.json()["enabled"])
 
     # -- Jobs ----------------------------------------------------------

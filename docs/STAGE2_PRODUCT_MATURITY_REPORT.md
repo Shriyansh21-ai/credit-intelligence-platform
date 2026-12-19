@@ -44,7 +44,7 @@ change propagates correctly across the whole app:
 | M5 | Empty States | Reusable **`EmptyState`** (illustration + CTA + docs shortcut); removed a misleading hardcoded line shown on all 99 pages. |
 | M6 | Error Experience | **`classifyError`** (8 categories) + **`ErrorState`** with retry, support link and quotable **reference id**; polished root 404/error boundaries. |
 | M7 | Onboarding | Additive first-run **`OnboardingDialog`** (guided tour, role/feature discovery, first-assessment CTA), mounted globally, re-openable. |
-| M8 | Demo Data Platform | Client-side **Demo Mode** (off by default): sample banking datasets populate the primary dashboards with **zero backend/DB change**. |
+| M8 | Demo Data Platform | Client-side **Demo Mode** (**OFF by default** — a normal install shows live backend data): an explicit opt-in (Topbar toggle, persisted per browser, or a `VITE_DEMO_MODE=1` build-time default) short-circuits a curated set of **read** endpoints with sample banking datasets, with **zero backend/DB change**. Writes are never faked. When on, an always-visible **"Demo data"** indicator is shown so sample data is never mistaken for live data. |
 | M9 | Dashboard Polish | Landing dashboard brought onto the standard system (skeleton, `ErrorState` + retry, width alignment; fixed a dark-mode-broken error box). |
 | M10 | Visualization | Shared **`chart-theme`** (token palette + tooltip/axis/grid); fixed an unthemed white tooltip that broke in dark mode; unified chart palette. |
 | M11 | Accessibility | **Reduced-motion** (framer `MotionConfig` + CSS), **skip-to-content** link, labeled landmarks, focus states, ARIA. |

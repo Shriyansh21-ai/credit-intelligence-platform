@@ -361,15 +361,22 @@ def list_flags(db: Session = Depends(get_db), _u=Depends(require_permission("fla
 
 
 @flags_router.get("/evaluate")
-def evaluate(tenant_id: Optional[int] = None, db: Session = Depends(get_db),
-             user: User = Depends(get_current_user)):
+def evaluate(db: Session = Depends(get_db),
+             user: User = Depends(get_current_user),
+             tenant_id: int = Depends(get_current_tenant_id)):
+    # Tenant is resolved from the authenticated user's membership
+    # (get_current_tenant_id), never from a caller-supplied value, so a user can
+    # only ever evaluate their own tenant's flags. (H-1)
     roles = user_role_names(user)
     return flags_svc.evaluate_all(db, tenant_id=tenant_id, roles=roles)
 
 
 @flags_router.get("/{key}")
-def get_flag(key: str, tenant_id: Optional[int] = None, db: Session = Depends(get_db),
-             user: User = Depends(get_current_user)):
+def get_flag(key: str, db: Session = Depends(get_db),
+             user: User = Depends(get_current_user),
+             tenant_id: int = Depends(get_current_tenant_id)):
+    # Tenant is resolved server-side (H-1); the caller cannot target another
+    # tenant's flag state via a query parameter.
     roles = user_role_names(user)
     return {"key": key, "enabled": flags_svc.is_enabled(db, key, tenant_id=tenant_id, roles=roles)}
 
